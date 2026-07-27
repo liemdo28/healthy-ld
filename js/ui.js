@@ -175,12 +175,12 @@ export function confirmDialog({ title = "Xác nhận", message, confirmLabel = "
     overlay.innerHTML = `
       <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
         <div class="modal__header">
-          <h2 class="modal__title" id="confirm-title">${title}</h2>
+          <h2 class="modal__title" id="confirm-title">${escapeHtml(title)}</h2>
         </div>
-        <p id="confirm-desc">${message}</p>
+        <p id="confirm-desc">${escapeHtml(message)}</p>
         <div class="modal__actions">
-          <button type="button" class="btn btn--outline" data-cancel>${cancelLabel}</button>
-          <button type="button" class="btn ${danger ? "btn--danger" : "btn--primary"}" data-confirm>${confirmLabel}</button>
+          <button type="button" class="btn btn--outline" data-cancel>${escapeHtml(cancelLabel)}</button>
+          <button type="button" class="btn ${danger ? "btn--danger" : "btn--primary"}" data-confirm>${escapeHtml(confirmLabel)}</button>
         </div>
       </div>`;
     document.body.appendChild(overlay);

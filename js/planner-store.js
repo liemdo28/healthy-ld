@@ -1,5 +1,5 @@
 // Single source of truth for reading/writing the user's meal plan.
-import { get, set } from "./storage.js";
+import { get, set, VALID_SLOT_KEYS, validatePlanner } from "./storage.js";
 import { addDaysISO } from "./data-service.js";
 
 export function getPlanner() {
@@ -7,14 +7,15 @@ export function getPlanner() {
 }
 
 export function savePlanner(planner) {
-  set("planner", planner);
-  return planner;
+  const clean = validatePlanner(planner);
+  set("planner", clean);
+  return clean;
 }
 
 export function createPlanner(startDate, durationDays) {
   const days = [];
   for (let i = 0; i < durationDays; i++) {
-    days.push({ date: addDaysISO(startDate, i), dinner: null, lunchNextDay: null });
+    days.push({ date: addDaysISO(startDate, i), breakfast: null, lunch: null, dinner: null, snack: null, lunchNextDay: null });
   }
   return savePlanner({ startDate, durationDays, days });
 }
@@ -33,10 +34,14 @@ export function loadSamplePlan(sample) {
 }
 
 export function setSlot(planner, date, slotKey, value) {
+  if (!VALID_SLOT_KEYS.includes(slotKey)) return planner;
   const day = planner.days.find((d) => d.date === date);
   if (!day) return planner;
-  day[slotKey] = value;
-  return savePlanner(planner);
+  const next = {
+    ...planner,
+    days: planner.days.map((d) => (d.date === date ? { ...d, [slotKey]: value } : { ...d })),
+  };
+  return savePlanner(next);
 }
 
 export function clearSlot(planner, date, slotKey) {
@@ -47,15 +52,23 @@ export function copyDay(planner, fromDate, toDate) {
   const from = planner.days.find((d) => d.date === fromDate);
   const to = planner.days.find((d) => d.date === toDate);
   if (!from || !to) return planner;
-  to.dinner = from.dinner ? { ...from.dinner } : null;
-  to.lunchNextDay = from.lunchNextDay ? { ...from.lunchNextDay } : null;
-  return savePlanner(planner);
+  const next = {
+    ...planner,
+    days: planner.days.map((day) => {
+      if (day.date !== toDate) return { ...day };
+      return Object.fromEntries([
+        ["date", day.date],
+        ...VALID_SLOT_KEYS.map((slotKey) => [slotKey, from[slotKey] ? { ...from[slotKey] } : null]),
+      ]);
+    }),
+  };
+  return savePlanner(next);
 }
 
 export function recipeUsageCounts(planner) {
   const counts = {};
   (planner?.days || []).forEach((d) => {
-    [d.dinner, d.lunchNextDay].forEach((s) => {
+    VALID_SLOT_KEYS.map((slotKey) => d[slotKey]).forEach((s) => {
       if (s && s.recipeId) counts[s.recipeId] = (counts[s.recipeId] || 0) + 1;
     });
   });

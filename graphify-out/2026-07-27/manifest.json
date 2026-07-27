@@ -30,9 +30,9 @@
     "semantic_hash": "9997798df570745d5710975beb855e78"
   },
   "data/recipes.json": {
-    "mtime": 1785130370.7648368,
-    "ast_hash": "0030461637b488da2a52a4aa54594e37",
-    "semantic_hash": "0030461637b488da2a52a4aa54594e37"
+    "mtime": 1785143808.644457,
+    "ast_hash": "0b505f19f44cd8c492bbb40bf4390081",
+    "semantic_hash": ""
   },
   "eslint.config.js": {
     "mtime": 1785132057.0584035,
@@ -50,14 +50,14 @@
     "semantic_hash": "5e50884b870d018eab4c7770dc042a8c"
   },
   "js/dashboard.js": {
-    "mtime": 1785135134.033898,
-    "ast_hash": "5c2b0d105a2d160f5c1f3a8cae369c1a",
-    "semantic_hash": "5c2b0d105a2d160f5c1f3a8cae369c1a"
+    "mtime": 1785143906.8943894,
+    "ast_hash": "2a04c2632dd4f430547f26060203e617",
+    "semantic_hash": ""
   },
   "js/data-service.js": {
-    "mtime": 1785131220.9039023,
-    "ast_hash": "311ff5eb571fe5fd1ff52e8bae580372",
-    "semantic_hash": "311ff5eb571fe5fd1ff52e8bae580372"
+    "mtime": 1785144102.849837,
+    "ast_hash": "653f8642d5743a55f48f249e656aaa96",
+    "semantic_hash": ""
   },
   "js/favorites.js": {
     "mtime": 1785131624.269516,
@@ -65,9 +65,9 @@
     "semantic_hash": "deacfc8191a52589b26bb3aa826d9af4"
   },
   "js/pages.js": {
-    "mtime": 1785134973.8114705,
-    "ast_hash": "d299ea1262e8677b347c259e323d71f1",
-    "semantic_hash": "d299ea1262e8677b347c259e323d71f1"
+    "mtime": 1785143839.8940465,
+    "ast_hash": "5aece1db8629baee84d81dbc5f681a57",
+    "semantic_hash": ""
   },
   "js/planner-store.js": {
     "mtime": 1785131618.506678,
@@ -75,9 +75,9 @@
     "semantic_hash": "fe587a69ae3db68414dfe94fcdc24861"
   },
   "js/recipes.js": {
-    "mtime": 1785132412.1445985,
-    "ast_hash": "e79b5387ad41dbb7535da0c8bda4fdb6",
-    "semantic_hash": "e79b5387ad41dbb7535da0c8bda4fdb6"
+    "mtime": 1785143839.8930476,
+    "ast_hash": "dd9f1c8835f975a94443aedc49bbafef",
+    "semantic_hash": ""
   },
   "js/shell.js": {
     "mtime": 1785131123.2093577,
@@ -95,14 +95,14 @@
     "semantic_hash": "bbaf2001e626a72513714de699481f6b"
   },
   "package.json": {
-    "mtime": 1785134886.6917558,
-    "ast_hash": "f52b4e1e5876fb67c32407692c17faa5",
-    "semantic_hash": "f52b4e1e5876fb67c32407692c17faa5"
+    "mtime": 1785143936.7687502,
+    "ast_hash": "d7e524375605df6d3c9eb1e3a54a9860",
+    "semantic_hash": ""
   },
   "sw.js": {
-    "mtime": 1785141027.0645504,
-    "ast_hash": "824814531e56b8b979501beb0cd760f2",
-    "semantic_hash": "824814531e56b8b979501beb0cd760f2"
+    "mtime": 1785143936.7570682,
+    "ast_hash": "6cc8d210f92138b775e6977a7c79f6f0",
+    "semantic_hash": ""
   },
   "tests/unit/data-service.test.mjs": {
     "mtime": 1785132057.0614004,
@@ -110,9 +110,9 @@
     "semantic_hash": "1ec20ad1901eb5baaf1871d8c971d6bf"
   },
   "tests/validate-json.mjs": {
-    "mtime": 1785132057.0603995,
-    "ast_hash": "160604eac49beff8e3d6b0b9aa0c8b02",
-    "semantic_hash": "160604eac49beff8e3d6b0b9aa0c8b02"
+    "mtime": 1785143936.7580683,
+    "ast_hash": "8a095220c7b45748024475f274719912",
+    "semantic_hash": ""
   },
   "tests/validate-links.mjs": {
     "mtime": 1785132395.6126206,
@@ -138,5 +138,170 @@
     "mtime": 1785135238.955644,
     "ast_hash": "abbeb2408656c5b8531485eaf1a34d96",
     "semantic_hash": "abbeb2408656c5b8531485eaf1a34d96"
+  },
+  "scripts/prepare-deploy.mjs": {
+    "mtime": 1785143936.76775,
+    "ast_hash": "3c8d8c5423bd56916e59da0cd985ef56",
+    "semantic_hash": ""
+  },
+  "404.html": {
+    "mtime": 1785144142.608757,
+    "ast_hash": "cd6a8daf97913ab29098d81ec7788636",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1785103986.0,
+    "ast_hash": "b5bf4abc1c8fe99df7f03902b3a722f0",
+    "semantic_hash": ""
+  },
+  "health.html": {
+    "mtime": 1785144142.608757,
+    "ast_hash": "c687dff0b94646c2b6b98099924a24fd",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1785144254.2376897,
+    "ast_hash": "620e90d62b33ed59ca4f1017171c2da2",
+    "semantic_hash": ""
+  },
+  "ingredients.html": {
+    "mtime": 1785144142.6097543,
+    "ast_hash": "85e2ad314bd10e09ffdbe01fa0bf5479",
+    "semantic_hash": ""
+  },
+  "pantry.html": {
+    "mtime": 1785144142.6097543,
+    "ast_hash": "09f80b9f1ddf770837e5dd3916a2c77e",
+    "semantic_hash": ""
+  },
+  "planner.html": {
+    "mtime": 1785144142.6097543,
+    "ast_hash": "087e61c2d22c6749ec741cf17f496a6b",
+    "semantic_hash": ""
+  },
+  "progress.html": {
+    "mtime": 1785144142.6097543,
+    "ast_hash": "6c1772f07cd9e2710100c2864e2f23ad",
+    "semantic_hash": ""
+  },
+  "recipe.html": {
+    "mtime": 1785144142.610756,
+    "ast_hash": "70fc94228f197b6f94b21992073691f1",
+    "semantic_hash": ""
+  },
+  "recipes.html": {
+    "mtime": 1785144142.610756,
+    "ast_hash": "650b32fdf6412784072053e40014558d",
+    "semantic_hash": ""
+  },
+  "reference.html": {
+    "mtime": 1785144142.610756,
+    "ast_hash": "d9847a1f450dd91541aec582a390149a",
+    "semantic_hash": ""
+  },
+  "robots.txt": {
+    "mtime": 1785132057.0594006,
+    "ast_hash": "a9450acfaf4c165b1a1a601e4ad84319",
+    "semantic_hash": ""
+  },
+  "settings.html": {
+    "mtime": 1785144142.6117537,
+    "ast_hash": "956b73857f98b84e670fad5b677c7f58",
+    "semantic_hash": ""
+  },
+  "shopping.html": {
+    "mtime": 1785144142.6117537,
+    "ast_hash": "de877a2ff96844b70f51b4008626f978",
+    "semantic_hash": ""
+  },
+  "assets/favicon/favicon.svg": {
+    "mtime": 1785131097.8703625,
+    "ast_hash": "549146286786dab89310c0af0f73a964",
+    "semantic_hash": ""
+  },
+  "assets/icons/icon.svg": {
+    "mtime": 1785131108.1592758,
+    "ast_hash": "1701c2329298eeb3a33b0e631a112921",
+    "semantic_hash": ""
+  },
+  "assets/illustrations/beef-cartoon.webp": {
+    "mtime": 1785143799.0413063,
+    "ast_hash": "f74a33b4e61239ce08e43cd6df39fbb2",
+    "semantic_hash": ""
+  },
+  "assets/illustrations/chicken-cartoon.webp": {
+    "mtime": 1785143798.586919,
+    "ast_hash": "d05c0348059e47a2570d676168261515",
+    "semantic_hash": ""
+  },
+  "assets/illustrations/fish-cartoon.webp": {
+    "mtime": 1785143798.3609111,
+    "ast_hash": "178b93e3353afb587d603f29610645bf",
+    "semantic_hash": ""
+  },
+  "assets/illustrations/kitchen-os-cartoon.webp": {
+    "mtime": 1785143799.7346847,
+    "ast_hash": "e94f08bbd137ff45f881fa2c90e326cb",
+    "semantic_hash": ""
+  },
+  "assets/illustrations/pork-cartoon.webp": {
+    "mtime": 1785143798.8002214,
+    "ast_hash": "585bc86a29eb4887e8b3608c098da3bb",
+    "semantic_hash": ""
+  },
+  "assets/illustrations/tofu-egg-cartoon.webp": {
+    "mtime": 1785143799.276429,
+    "ast_hash": "83bdd216d110d49ea172e60b72d6b066",
+    "semantic_hash": ""
+  },
+  "assets/illustrations/vegetable-soup-cartoon.webp": {
+    "mtime": 1785143799.516283,
+    "ast_hash": "2bfc28c96aaa594f2117f2f00c9139a4",
+    "semantic_hash": ""
+  },
+  "reports/beef-asset.png": {
+    "mtime": 1785144076.9373882,
+    "ast_hash": "550a1177f36ef268aa450e856f6fd02d",
+    "semantic_hash": ""
+  },
+  "reports/dashboard-final.png": {
+    "mtime": 1785144376.797917,
+    "ast_hash": "9e3ba36196b4a730bb7ccb9ff504646f",
+    "semantic_hash": ""
+  },
+  "reports/dashboard-node.png": {
+    "mtime": 1785144206.2552857,
+    "ast_hash": "e95540fbee48b1982d9d018a47facee5",
+    "semantic_hash": ""
+  },
+  "reports/dashboard.png": {
+    "mtime": 1785144056.4153824,
+    "ast_hash": "633d0f0e1904a8421605527214b0cb32",
+    "semantic_hash": ""
+  },
+  "reports/recipe-beef-node.png": {
+    "mtime": 1785144191.1192422,
+    "ast_hash": "3efbd280b3c5a9dd78395d7a76e2ef04",
+    "semantic_hash": ""
+  },
+  "reports/recipe-beef.png": {
+    "mtime": 1785144149.647908,
+    "ast_hash": "2cdb7d0428cee021a4d90fafaafa41c1",
+    "semantic_hash": ""
+  },
+  "reports/recipes-grid-node.png": {
+    "mtime": 1785144208.0184839,
+    "ast_hash": "2fc5bc13a27d82b7b6a842c3b9a0fec3",
+    "semantic_hash": ""
+  },
+  "reports/recipes-grid.png": {
+    "mtime": 1785144056.5373826,
+    "ast_hash": "80e864e025313651e8aa0f441e6e95f2",
+    "semantic_hash": ""
+  },
+  "reports/screenshots/recipes-live-fixed.png": {
+    "mtime": 1785141229.7854283,
+    "ast_hash": "08876a8d4a779e9a67e544dcb5cef439",
+    "semantic_hash": ""
   }
 }

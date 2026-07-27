@@ -249,10 +249,13 @@ function renderProgress(progress) {
             <span>${vol.name}</span>
             <span class="text-muted">${pct}%</span>
           </div>
-          <div class="progress-bar"><div class="progress-bar__fill" style="width:${pct}%"></div></div>
+          <div class="progress-bar"><div class="progress-bar__fill" data-progress="${pct}"></div></div>
         </div>`;
     })
     .join("");
+  container.querySelectorAll("[data-progress]").forEach((bar) => {
+    bar.style.width = `${Math.max(0, Math.min(100, Number(bar.dataset.progress) || 0))}%`;
+  });
 }
 
 function renderRecommended(recipes, planner) {

@@ -1,6 +1,6 @@
 export default [
   {
-    files: ["js/**/*.js", "tests/**/*.mjs"],
+    files: ["js/**/*.js", "tests/**/*.js", "tests/**/*.mjs", "sw.js"],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "module",
@@ -13,10 +13,16 @@ export default [
         document: "readonly",
         fetch: "readonly",
         location: "readonly",
+        localStorage: "readonly",
         navigator: "readonly",
         window: "readonly",
         setTimeout: "readonly",
         clearTimeout: "readonly",
+        Buffer: "readonly",
+        Response: "readonly",
+        caches: "readonly",
+        self: "readonly",
+        process: "readonly",
       },
     },
     rules: {

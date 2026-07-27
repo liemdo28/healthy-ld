@@ -1,11 +1,16 @@
 import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import lighthouse from "lighthouse";
 
 const urls = [
   "http://127.0.0.1:8080/index.html",
   "http://127.0.0.1:8080/recipes.html",
+  "http://127.0.0.1:8080/recipe.html?id=bo-ham-bi-do-ca-rot",
   "http://127.0.0.1:8080/planner.html",
+  "http://127.0.0.1:8080/shopping.html",
+  "http://127.0.0.1:8080/pantry.html",
 ];
 
 const thresholds = {
@@ -14,6 +19,27 @@ const thresholds = {
   "best-practices": 0.95,
   seo: 0.95,
 };
+
+async function waitForServer(url, timeoutMs = 120000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) return;
+    } catch {
+      // Keep waiting.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new Error(`Server did not become ready: ${url}`);
+}
+
+const server = spawn("npm run dev", {
+  cwd: fileURLToPath(new URL("../", import.meta.url)),
+  shell: true,
+  stdio: "ignore",
+});
+await waitForServer(urls[0]);
 
 const browser = await chromium.launch({
   args: ["--remote-debugging-port=9222"],
@@ -50,4 +76,5 @@ try {
   }
 } finally {
   await browser.close();
+  server.kill();
 }

@@ -56,6 +56,17 @@ test("planner shopping item builder reads dinner and next-day lunch slots", () =
   assert.equal(items[0].quantity, 300);
 });
 
+test("planner shopping item builder reads all supported meal slots", () => {
+  const recipe = {
+    id: "r1",
+    baseServings: 2,
+    ingredients: [{ ingredientId: "ga", name: "Gà", quantity: 200, unit: "g", scalable: true }],
+    seasonings: [],
+  };
+  const items = buildShoppingItemsFromPlanner({ days: [{ breakfast: { recipeId: "r1", servings: 1 }, snack: { recipeId: "r1", servings: 1 } }] }, [recipe]);
+  assert.equal(items[0].quantity, 200);
+});
+
 test("quantity formatter produces readable fractions", () => {
   assert.equal(formatQuantity(1.5), "1½");
   assert.equal(formatQuantity(0.25), "¼");

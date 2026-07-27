@@ -19,7 +19,23 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
+      testIgnore: /offline\.spec\.js/,
       use: { ...devices["Desktop Chrome"], serviceWorkers: "block" },
+    },
+    {
+      name: "mobile-chrome",
+      testIgnore: /offline\.spec\.js/,
+      use: { ...devices["Pixel 7"], serviceWorkers: "block" },
+    },
+    {
+      name: "webkit",
+      testIgnore: /offline\.spec\.js/,
+      use: { ...devices["Desktop Safari"], serviceWorkers: "block" },
+    },
+    {
+      name: "offline-chromium",
+      testMatch: /offline\.spec\.js/,
+      use: { ...devices["Desktop Chrome"], serviceWorkers: "allow" },
     },
   ],
 });

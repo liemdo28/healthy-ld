@@ -1,0 +1,39 @@
+import { expect, test } from "@playwright/test";
+
+test("PWA shell, recipe data and planner still work after offline reload", async ({ context, page }) => {
+  await page.goto("/index.html");
+  await page.waitForFunction(() => navigator.serviceWorker?.controller || navigator.serviceWorker?.ready);
+  await page.goto("/recipes.html");
+  await expect(page.getByRole("heading", { name: "Kho công thức" })).toBeVisible();
+  await page.goto("/planner.html");
+  await expect(page.getByRole("button", { name: /7 ngày/ })).toBeVisible();
+  await page.goto("/shopping.html");
+  await expect(page.getByRole("heading", { name: "Danh sách mua sắm" })).toBeVisible();
+  await page.goto("/pantry.html");
+  await expect(page.getByRole("heading", { name: "Pantry" })).toBeVisible();
+  await page.goto("/recipes.html");
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: "Kho công thức" })).toBeVisible();
+  await expect(page.getByText("Cá basa kho tiêu")).toBeVisible();
+
+  await page.goto("/planner.html");
+  await page.getByRole("button", { name: /7 ngày/ }).click();
+  await page.locator('[data-slot="dinner"]').first().selectOption("ca-basa-kho-tieu");
+  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
+
+  await context.setOffline(false);
+});
+
+test("JSON requests are not fulfilled with HTML while offline", async ({ context, page }) => {
+  await page.goto("/index.html");
+  await page.waitForFunction(() => navigator.serviceWorker?.controller || navigator.serviceWorker?.ready);
+  await page.goto("/data/recipes.json");
+  await expect(page.locator("body")).toContainText("ca-basa-kho-tieu");
+
+  await context.setOffline(true);
+  const response = await page.goto("/data/not-found.json").catch((err) => err);
+  expect(String(response)).not.toContain("<!DOCTYPE html>");
+  await context.setOffline(false);
+});

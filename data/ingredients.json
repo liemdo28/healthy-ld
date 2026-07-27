@@ -1,56 +1,1280 @@
 [
-  { "id": "ca-basa", "name": "Cá basa (phi lê)", "group": "fish", "season": "quanh-nam", "priceRef": { "amount": 65000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát dùng trong 1-2 ngày, ngăn đá tối đa 2 tháng", "shelfLifeDays": 2, "freezable": true, "substitutes": ["ca-dieu-hong", "ca-thu"], "healthTags": ["giau-protein", "it-beo-bao-hoa"] },
-  { "id": "ca-nuc", "name": "Cá nục", "group": "fish", "season": "quanh-nam", "priceRef": { "amount": 55000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát 1 ngày, ngăn đá tối đa 6 tuần", "shelfLifeDays": 1, "freezable": true, "substitutes": ["ca-thu", "ca-basa"], "healthTags": ["giau-protein", "omega-3"] },
-  { "id": "ca-thu", "name": "Cá thu", "group": "fish", "season": "quanh-nam", "priceRef": { "amount": 120000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "sieu-thi", "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 2 tháng", "shelfLifeDays": 2, "freezable": true, "substitutes": ["ca-hoi", "ca-nuc"], "healthTags": ["giau-protein", "omega-3"] },
-  { "id": "ca-dieu-hong", "name": "Cá diêu hồng", "group": "fish", "season": "quanh-nam", "priceRef": { "amount": 60000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 2 tháng", "shelfLifeDays": 2, "freezable": true, "substitutes": ["ca-basa"], "healthTags": ["giau-protein", "it-beo-bao-hoa"] },
-  { "id": "tom-the", "name": "Tôm thẻ", "group": "fish", "season": "quanh-nam", "priceRef": { "amount": 150000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát dùng trong ngày, ngăn đá tối đa 1 tháng", "shelfLifeDays": 1, "freezable": true, "substitutes": [], "healthTags": ["giau-protein", "it-calo"] },
-  { "id": "ca-hoi", "name": "Cá hồi phi lê", "group": "fish", "season": "quanh-nam", "priceRef": { "amount": 280000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "sieu-thi", "storage": "Ngăn mát 1 ngày, ngăn đá tối đa 2 tháng", "shelfLifeDays": 1, "freezable": true, "substitutes": ["ca-thu"], "healthTags": ["omega-3", "giau-protein"] },
-
-  { "id": "uc-ga", "name": "Ức gà", "group": "poultry", "season": "quanh-nam", "priceRef": { "amount": 75000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng", "shelfLifeDays": 2, "freezable": true, "substitutes": ["dui-ga"], "healthTags": ["giau-protein", "it-beo-bao-hoa"] },
-  { "id": "dui-ga", "name": "Đùi gà (lóc xương)", "group": "poultry", "season": "quanh-nam", "priceRef": { "amount": 65000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng", "shelfLifeDays": 2, "freezable": true, "substitutes": ["uc-ga"], "healthTags": ["giau-protein"] },
-  { "id": "ga-ta", "name": "Gà ta chặt miếng", "group": "poultry", "season": "quanh-nam", "priceRef": { "amount": 110000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng", "shelfLifeDays": 2, "freezable": true, "substitutes": ["dui-ga"], "healthTags": ["giau-protein"] },
-
-  { "id": "thit-heo-nac-vai", "name": "Thịt heo nạc vai", "group": "pork", "season": "quanh-nam", "priceRef": { "amount": 130000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng", "shelfLifeDays": 2, "freezable": true, "substitutes": ["thit-heo-xay"], "healthTags": ["giau-protein"] },
-  { "id": "thit-ba-roi", "name": "Thịt ba rọi", "group": "pork", "season": "quanh-nam", "priceRef": { "amount": 140000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng", "shelfLifeDays": 2, "freezable": true, "substitutes": ["thit-heo-nac-vai"], "healthTags": [] },
-  { "id": "suon-non", "name": "Sườn non", "group": "pork", "season": "quanh-nam", "priceRef": { "amount": 150000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng", "shelfLifeDays": 2, "freezable": true, "substitutes": [], "healthTags": ["giau-protein"] },
-  { "id": "thit-heo-xay", "name": "Thịt heo xay", "group": "pork", "season": "quanh-nam", "priceRef": { "amount": 120000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát 1 ngày, ngăn đá tối đa 2 tháng", "shelfLifeDays": 1, "freezable": true, "substitutes": ["thit-heo-nac-vai"], "healthTags": ["giau-protein"] },
-
-  { "id": "thit-bo-than", "name": "Thịt bò thăn", "group": "beef", "season": "quanh-nam", "priceRef": { "amount": 260000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng", "shelfLifeDays": 2, "freezable": true, "substitutes": ["bap-bo"], "healthTags": ["giau-protein", "giau-sat"] },
-  { "id": "bap-bo", "name": "Bắp bò", "group": "beef", "season": "quanh-nam", "priceRef": { "amount": 230000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng", "shelfLifeDays": 2, "freezable": true, "substitutes": ["thit-bo-than"], "healthTags": ["giau-protein", "giau-sat"] },
-
-  { "id": "dau-hu", "name": "Đậu hũ", "group": "tofu-egg", "season": "quanh-nam", "priceRef": { "amount": 6000, "unit": "mieng", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngâm nước, đổi nước mỗi ngày, dùng trong 3 ngày", "shelfLifeDays": 3, "freezable": false, "substitutes": ["dau-hu-non"], "healthTags": ["ho-tro-gan", "giau-protein"] },
-  { "id": "dau-hu-non", "name": "Đậu hũ non", "group": "tofu-egg", "season": "quanh-nam", "priceRef": { "amount": 7000, "unit": "hop", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 2 ngày sau khi mở", "shelfLifeDays": 2, "freezable": false, "substitutes": ["dau-hu"], "healthTags": ["ho-tro-gan"] },
-  { "id": "trung-ga", "name": "Trứng gà", "group": "tofu-egg", "season": "quanh-nam", "priceRef": { "amount": 3500, "unit": "qua", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát tối đa 3 tuần", "shelfLifeDays": 21, "freezable": false, "substitutes": ["trung-vit"], "healthTags": ["giau-protein"] },
-  { "id": "trung-vit", "name": "Trứng vịt", "group": "tofu-egg", "season": "quanh-nam", "priceRef": { "amount": 4500, "unit": "qua", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát tối đa 3 tuần", "shelfLifeDays": 21, "freezable": false, "substitutes": ["trung-ga"], "healthTags": ["giau-protein"] },
-
-  { "id": "rau-muong", "name": "Rau muống", "group": "vegetable", "season": "thang-3-thang-9", "priceRef": { "amount": 10000, "unit": "bo", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 2 ngày", "shelfLifeDays": 2, "freezable": false, "substitutes": ["cai-bo-xoi"], "healthTags": ["giau-chat-xo"] },
-  { "id": "cai-thia", "name": "Cải thìa", "group": "vegetable", "season": "quanh-nam", "priceRef": { "amount": 12000, "unit": "bo", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 3 ngày", "shelfLifeDays": 3, "freezable": false, "substitutes": ["cai-bo-xoi"], "healthTags": ["giau-chat-xo", "it-natri"] },
-  { "id": "bong-cai-xanh", "name": "Bông cải xanh", "group": "vegetable", "season": "thang-10-thang-2", "priceRef": { "amount": 30000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 4 ngày", "shelfLifeDays": 4, "freezable": true, "substitutes": [], "healthTags": ["giau-chat-xo", "ho-tro-ldl"] },
-  { "id": "ca-rot", "name": "Cà rốt", "group": "vegetable", "season": "quanh-nam", "priceRef": { "amount": 20000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 2 tuần", "shelfLifeDays": 14, "freezable": true, "substitutes": [], "healthTags": ["giau-chat-xo"] },
-  { "id": "bi-do", "name": "Bí đỏ", "group": "vegetable", "season": "quanh-nam", "priceRef": { "amount": 15000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Nơi khô ráo cả quả 2 tuần, cắt rồi để ngăn mát 3 ngày", "shelfLifeDays": 3, "freezable": true, "substitutes": [], "healthTags": ["giau-chat-xo"] },
-  { "id": "bi-xanh", "name": "Bí xanh", "group": "vegetable", "season": "quanh-nam", "priceRef": { "amount": 14000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 1 tuần", "shelfLifeDays": 7, "freezable": true, "substitutes": [], "healthTags": ["it-calo"] },
-  { "id": "dau-que", "name": "Đậu que", "group": "vegetable", "season": "quanh-nam", "priceRef": { "amount": 25000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 4 ngày", "shelfLifeDays": 4, "freezable": true, "substitutes": [], "healthTags": ["giau-chat-xo"] },
-  { "id": "gia-do", "name": "Giá đỗ", "group": "vegetable", "season": "quanh-nam", "priceRef": { "amount": 8000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 2 ngày", "shelfLifeDays": 2, "freezable": false, "substitutes": [], "healthTags": ["it-calo"] },
-  { "id": "cai-bo-xoi", "name": "Cải bó xôi", "group": "vegetable", "season": "thang-10-thang-3", "priceRef": { "amount": 22000, "unit": "bo", "currency": "VND", "isEstimate": true }, "availability": "sieu-thi", "storage": "Ngăn mát, dùng trong 3 ngày", "shelfLifeDays": 3, "freezable": true, "substitutes": ["rau-muong"], "healthTags": ["giau-chat-xo", "giau-sat"] },
-  { "id": "dua-leo", "name": "Dưa leo", "group": "vegetable", "season": "quanh-nam", "priceRef": { "amount": 12000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 1 tuần", "shelfLifeDays": 7, "freezable": false, "substitutes": [], "healthTags": ["it-calo"] },
-
-  { "id": "toi", "name": "Tỏi", "group": "herb-spice", "season": "quanh-nam", "priceRef": { "amount": 60000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Nơi khô thoáng, dùng trong 1-2 tháng", "shelfLifeDays": 45, "freezable": false, "substitutes": [], "healthTags": [] },
-  { "id": "hanh-tim", "name": "Hành tím", "group": "herb-spice", "season": "quanh-nam", "priceRef": { "amount": 45000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Nơi khô thoáng, dùng trong 1 tháng", "shelfLifeDays": 30, "freezable": false, "substitutes": [], "healthTags": [] },
-  { "id": "gung", "name": "Gừng", "group": "herb-spice", "season": "quanh-nam", "priceRef": { "amount": 50000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 3 tuần", "shelfLifeDays": 21, "freezable": true, "substitutes": [], "healthTags": [] },
-  { "id": "nghe", "name": "Nghệ tươi", "group": "herb-spice", "season": "quanh-nam", "priceRef": { "amount": 40000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 3 tuần", "shelfLifeDays": 21, "freezable": true, "substitutes": [], "healthTags": ["ho-tro-gan"] },
-  { "id": "sa", "name": "Sả", "group": "herb-spice", "season": "quanh-nam", "priceRef": { "amount": 15000, "unit": "bo", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 2 tuần", "shelfLifeDays": 14, "freezable": true, "substitutes": [], "healthTags": [] },
-  { "id": "ot", "name": "Ớt", "group": "herb-spice", "season": "quanh-nam", "priceRef": { "amount": 40000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 1 tuần", "shelfLifeDays": 7, "freezable": true, "substitutes": [], "healthTags": [] },
-
-  { "id": "nuoc-mam", "name": "Nước mắm", "group": "pantry-sauce", "season": "quanh-nam", "priceRef": { "amount": 45000, "unit": "chai-500ml", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Nơi khô thoáng, dùng được nhiều tháng sau khi mở", "shelfLifeDays": 365, "freezable": false, "substitutes": ["nuoc-tuong-it-natri"], "healthTags": [] },
-  { "id": "nuoc-tuong-it-natri", "name": "Nước tương ít natri", "group": "pantry-sauce", "season": "quanh-nam", "priceRef": { "amount": 35000, "unit": "chai-300ml", "currency": "VND", "isEstimate": true }, "availability": "sieu-thi", "storage": "Nơi khô thoáng, dùng được nhiều tháng sau khi mở", "shelfLifeDays": 365, "freezable": false, "substitutes": ["nuoc-mam"], "healthTags": ["it-natri"] },
-  { "id": "dau-canola", "name": "Dầu canola", "group": "pantry-sauce", "season": "quanh-nam", "priceRef": { "amount": 65000, "unit": "chai-1l", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Nơi khô thoáng, tránh ánh nắng", "shelfLifeDays": 180, "freezable": false, "substitutes": [], "healthTags": ["it-beo-bao-hoa"] },
-  { "id": "tieu", "name": "Tiêu xay", "group": "pantry-sauce", "season": "quanh-nam", "priceRef": { "amount": 90000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Nơi khô thoáng, hũ kín", "shelfLifeDays": 365, "freezable": false, "substitutes": [], "healthTags": [] },
-
-  { "id": "gao-lut", "name": "Gạo lứt", "group": "grain-starch", "season": "quanh-nam", "priceRef": { "amount": 35000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Nơi khô thoáng, hũ kín, dùng trong 6 tháng", "shelfLifeDays": 180, "freezable": false, "substitutes": [], "healthTags": ["giau-chat-xo", "ho-tro-duong-huyet"] },
-
-  { "id": "ca-chua", "name": "Cà chua", "group": "vegetable", "season": "quanh-nam", "priceRef": { "amount": 18000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 1 tuần", "shelfLifeDays": 7, "freezable": false, "substitutes": [], "healthTags": ["giau-chat-xo"] },
-  { "id": "hanh-la", "name": "Hành lá", "group": "herb-spice", "season": "quanh-nam", "priceRef": { "amount": 20000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 4 ngày", "shelfLifeDays": 4, "freezable": false, "substitutes": [], "healthTags": [] },
-  { "id": "chanh", "name": "Chanh", "group": "herb-spice", "season": "quanh-nam", "priceRef": { "amount": 35000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Nhiệt độ phòng 1 tuần, ngăn mát 3 tuần", "shelfLifeDays": 21, "freezable": false, "substitutes": [], "healthTags": [] },
-  { "id": "nam-rom", "name": "Nấm rơm", "group": "vegetable", "season": "quanh-nam", "priceRef": { "amount": 60000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "pho-bien", "storage": "Ngăn mát, dùng trong 2 ngày", "shelfLifeDays": 2, "freezable": false, "substitutes": ["nam-huong-tuoi"], "healthTags": ["it-calo"] },
-  { "id": "nam-huong-tuoi", "name": "Nấm hương tươi", "group": "vegetable", "season": "quanh-nam", "priceRef": { "amount": 90000, "unit": "kg", "currency": "VND", "isEstimate": true }, "availability": "sieu-thi", "storage": "Ngăn mát, dùng trong 3 ngày", "shelfLifeDays": 3, "freezable": false, "substitutes": ["nam-rom"], "healthTags": ["it-calo"] }
+  {
+    "id": "ca-basa",
+    "name": "Cá basa (phi lê)",
+    "group": "fish",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 65000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát dùng trong 1-2 ngày, ngăn đá tối đa 2 tháng",
+    "shelfLifeDays": 2,
+    "freezable": true,
+    "substitutes": [
+      "ca-dieu-hong",
+      "ca-thu"
+    ],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát dùng trong 1-2 ngày, ngăn đá tối đa 2 tháng"
+    ],
+    "substitutions": [
+      "ca-dieu-hong",
+      "ca-thu"
+    ],
+    "allergens": [
+      "fish"
+    ]
+  },
+  {
+    "id": "ca-nuc",
+    "name": "Cá nục",
+    "group": "fish",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 55000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát 1 ngày, ngăn đá tối đa 6 tuần",
+    "shelfLifeDays": 1,
+    "freezable": true,
+    "substitutes": [
+      "ca-thu",
+      "ca-basa"
+    ],
+    "healthTags": [
+      "giau-protein",
+      "omega-3"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1 ngày, ngăn đá tối đa 6 tuần"
+    ],
+    "substitutions": [
+      "ca-thu",
+      "ca-basa"
+    ],
+    "allergens": [
+      "fish"
+    ]
+  },
+  {
+    "id": "ca-thu",
+    "name": "Cá thu",
+    "group": "fish",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 120000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 2 tháng",
+    "shelfLifeDays": 2,
+    "freezable": true,
+    "substitutes": [
+      "ca-hoi",
+      "ca-nuc"
+    ],
+    "healthTags": [
+      "giau-protein",
+      "omega-3"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1-2 ngày, ngăn đá tối đa 2 tháng"
+    ],
+    "substitutions": [
+      "ca-hoi",
+      "ca-nuc"
+    ],
+    "allergens": [
+      "fish"
+    ]
+  },
+  {
+    "id": "ca-dieu-hong",
+    "name": "Cá diêu hồng",
+    "group": "fish",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 60000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 2 tháng",
+    "shelfLifeDays": 2,
+    "freezable": true,
+    "substitutes": [
+      "ca-basa"
+    ],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1-2 ngày, ngăn đá tối đa 2 tháng"
+    ],
+    "substitutions": [
+      "ca-basa"
+    ],
+    "allergens": [
+      "fish"
+    ]
+  },
+  {
+    "id": "tom-the",
+    "name": "Tôm thẻ",
+    "group": "fish",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 150000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát dùng trong ngày, ngăn đá tối đa 1 tháng",
+    "shelfLifeDays": 1,
+    "freezable": true,
+    "substitutes": [],
+    "healthTags": [
+      "giau-protein",
+      "it-calo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát dùng trong ngày, ngăn đá tối đa 1 tháng"
+    ],
+    "substitutions": [],
+    "allergens": [
+      "fish"
+    ]
+  },
+  {
+    "id": "ca-hoi",
+    "name": "Cá hồi phi lê",
+    "group": "fish",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 280000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Ngăn mát 1 ngày, ngăn đá tối đa 2 tháng",
+    "shelfLifeDays": 1,
+    "freezable": true,
+    "substitutes": [
+      "ca-thu"
+    ],
+    "healthTags": [
+      "omega-3",
+      "giau-protein"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1 ngày, ngăn đá tối đa 2 tháng"
+    ],
+    "substitutions": [
+      "ca-thu"
+    ],
+    "allergens": [
+      "fish"
+    ]
+  },
+  {
+    "id": "uc-ga",
+    "name": "Ức gà",
+    "group": "poultry",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 75000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng",
+    "shelfLifeDays": 2,
+    "freezable": true,
+    "substitutes": [
+      "dui-ga"
+    ],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng"
+    ],
+    "substitutions": [
+      "dui-ga"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "dui-ga",
+    "name": "Đùi gà (lóc xương)",
+    "group": "poultry",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 65000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng",
+    "shelfLifeDays": 2,
+    "freezable": true,
+    "substitutes": [
+      "uc-ga"
+    ],
+    "healthTags": [
+      "giau-protein"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng"
+    ],
+    "substitutions": [
+      "uc-ga"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "ga-ta",
+    "name": "Gà ta chặt miếng",
+    "group": "poultry",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 110000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng",
+    "shelfLifeDays": 2,
+    "freezable": true,
+    "substitutes": [
+      "dui-ga"
+    ],
+    "healthTags": [
+      "giau-protein"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng"
+    ],
+    "substitutions": [
+      "dui-ga"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "thit-heo-nac-vai",
+    "name": "Thịt heo nạc vai",
+    "group": "pork",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 130000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng",
+    "shelfLifeDays": 2,
+    "freezable": true,
+    "substitutes": [
+      "thit-heo-xay"
+    ],
+    "healthTags": [
+      "giau-protein"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng"
+    ],
+    "substitutions": [
+      "thit-heo-xay"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "thit-ba-roi",
+    "name": "Thịt ba rọi",
+    "group": "pork",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 140000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng",
+    "shelfLifeDays": 2,
+    "freezable": true,
+    "substitutes": [
+      "thit-heo-nac-vai"
+    ],
+    "healthTags": [],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng"
+    ],
+    "substitutions": [
+      "thit-heo-nac-vai"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "suon-non",
+    "name": "Sườn non",
+    "group": "pork",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 150000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng",
+    "shelfLifeDays": 2,
+    "freezable": true,
+    "substitutes": [],
+    "healthTags": [
+      "giau-protein"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "thit-heo-xay",
+    "name": "Thịt heo xay",
+    "group": "pork",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 120000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát 1 ngày, ngăn đá tối đa 2 tháng",
+    "shelfLifeDays": 1,
+    "freezable": true,
+    "substitutes": [
+      "thit-heo-nac-vai"
+    ],
+    "healthTags": [
+      "giau-protein"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1 ngày, ngăn đá tối đa 2 tháng"
+    ],
+    "substitutions": [
+      "thit-heo-nac-vai"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "thit-bo-than",
+    "name": "Thịt bò thăn",
+    "group": "beef",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 260000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng",
+    "shelfLifeDays": 2,
+    "freezable": true,
+    "substitutes": [
+      "bap-bo"
+    ],
+    "healthTags": [
+      "giau-protein",
+      "giau-sat"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng"
+    ],
+    "substitutions": [
+      "bap-bo"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "bap-bo",
+    "name": "Bắp bò",
+    "group": "beef",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 230000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng",
+    "shelfLifeDays": 2,
+    "freezable": true,
+    "substitutes": [
+      "thit-bo-than"
+    ],
+    "healthTags": [
+      "giau-protein",
+      "giau-sat"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng"
+    ],
+    "substitutions": [
+      "thit-bo-than"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "dau-hu",
+    "name": "Đậu hũ",
+    "group": "tofu-egg",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 6000,
+      "unit": "mieng",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngâm nước, đổi nước mỗi ngày, dùng trong 3 ngày",
+    "shelfLifeDays": 3,
+    "freezable": false,
+    "substitutes": [
+      "dau-hu-non"
+    ],
+    "healthTags": [
+      "ho-tro-gan",
+      "giau-protein"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngâm nước, đổi nước mỗi ngày, dùng trong 3 ngày"
+    ],
+    "substitutions": [
+      "dau-hu-non"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "dau-hu-non",
+    "name": "Đậu hũ non",
+    "group": "tofu-egg",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 7000,
+      "unit": "hop",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 2 ngày sau khi mở",
+    "shelfLifeDays": 2,
+    "freezable": false,
+    "substitutes": [
+      "dau-hu"
+    ],
+    "healthTags": [
+      "ho-tro-gan"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 2 ngày sau khi mở"
+    ],
+    "substitutions": [
+      "dau-hu"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "trung-ga",
+    "name": "Trứng gà",
+    "group": "tofu-egg",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 3500,
+      "unit": "qua",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát tối đa 3 tuần",
+    "shelfLifeDays": 21,
+    "freezable": false,
+    "substitutes": [
+      "trung-vit"
+    ],
+    "healthTags": [
+      "giau-protein"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát tối đa 3 tuần"
+    ],
+    "substitutions": [
+      "trung-vit"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "trung-vit",
+    "name": "Trứng vịt",
+    "group": "tofu-egg",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 4500,
+      "unit": "qua",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát tối đa 3 tuần",
+    "shelfLifeDays": 21,
+    "freezable": false,
+    "substitutes": [
+      "trung-ga"
+    ],
+    "healthTags": [
+      "giau-protein"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát tối đa 3 tuần"
+    ],
+    "substitutions": [
+      "trung-ga"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "rau-muong",
+    "name": "Rau muống",
+    "group": "vegetable",
+    "season": "thang-3-thang-9",
+    "priceRef": {
+      "amount": 10000,
+      "unit": "bo",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 2 ngày",
+    "shelfLifeDays": 2,
+    "freezable": false,
+    "substitutes": [
+      "cai-bo-xoi"
+    ],
+    "healthTags": [
+      "giau-chat-xo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 2 ngày"
+    ],
+    "substitutions": [
+      "cai-bo-xoi"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "cai-thia",
+    "name": "Cải thìa",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 12000,
+      "unit": "bo",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 3 ngày",
+    "shelfLifeDays": 3,
+    "freezable": false,
+    "substitutes": [
+      "cai-bo-xoi"
+    ],
+    "healthTags": [
+      "giau-chat-xo",
+      "it-natri"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 3 ngày"
+    ],
+    "substitutions": [
+      "cai-bo-xoi"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "bong-cai-xanh",
+    "name": "Bông cải xanh",
+    "group": "vegetable",
+    "season": "thang-10-thang-2",
+    "priceRef": {
+      "amount": 30000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 4 ngày",
+    "shelfLifeDays": 4,
+    "freezable": true,
+    "substitutes": [],
+    "healthTags": [
+      "giau-chat-xo",
+      "ho-tro-ldl"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 4 ngày"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "ca-rot",
+    "name": "Cà rốt",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 20000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 2 tuần",
+    "shelfLifeDays": 14,
+    "freezable": true,
+    "substitutes": [],
+    "healthTags": [
+      "giau-chat-xo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 2 tuần"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "bi-do",
+    "name": "Bí đỏ",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 15000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Nơi khô ráo cả quả 2 tuần, cắt rồi để ngăn mát 3 ngày",
+    "shelfLifeDays": 3,
+    "freezable": true,
+    "substitutes": [],
+    "healthTags": [
+      "giau-chat-xo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Nơi khô ráo cả quả 2 tuần, cắt rồi để ngăn mát 3 ngày"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "bi-xanh",
+    "name": "Bí xanh",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 14000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 1 tuần",
+    "shelfLifeDays": 7,
+    "freezable": true,
+    "substitutes": [],
+    "healthTags": [
+      "it-calo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 1 tuần"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "dau-que",
+    "name": "Đậu que",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 25000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 4 ngày",
+    "shelfLifeDays": 4,
+    "freezable": true,
+    "substitutes": [],
+    "healthTags": [
+      "giau-chat-xo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 4 ngày"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "gia-do",
+    "name": "Giá đỗ",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 8000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 2 ngày",
+    "shelfLifeDays": 2,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [
+      "it-calo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 2 ngày"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "cai-bo-xoi",
+    "name": "Cải bó xôi",
+    "group": "vegetable",
+    "season": "thang-10-thang-3",
+    "priceRef": {
+      "amount": 22000,
+      "unit": "bo",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Ngăn mát, dùng trong 3 ngày",
+    "shelfLifeDays": 3,
+    "freezable": true,
+    "substitutes": [
+      "rau-muong"
+    ],
+    "healthTags": [
+      "giau-chat-xo",
+      "giau-sat"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 3 ngày"
+    ],
+    "substitutions": [
+      "rau-muong"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "dua-leo",
+    "name": "Dưa leo",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 12000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 1 tuần",
+    "shelfLifeDays": 7,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [
+      "it-calo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 1 tuần"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "toi",
+    "name": "Tỏi",
+    "group": "herb-spice",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 60000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Nơi khô thoáng, dùng trong 1-2 tháng",
+    "shelfLifeDays": 45,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [],
+    "aliases": [],
+    "storageTips": [
+      "Nơi khô thoáng, dùng trong 1-2 tháng"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "hanh-tim",
+    "name": "Hành tím",
+    "group": "herb-spice",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 45000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Nơi khô thoáng, dùng trong 1 tháng",
+    "shelfLifeDays": 30,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [],
+    "aliases": [],
+    "storageTips": [
+      "Nơi khô thoáng, dùng trong 1 tháng"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "gung",
+    "name": "Gừng",
+    "group": "herb-spice",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 50000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 3 tuần",
+    "shelfLifeDays": 21,
+    "freezable": true,
+    "substitutes": [],
+    "healthTags": [],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 3 tuần"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "nghe",
+    "name": "Nghệ tươi",
+    "group": "herb-spice",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 40000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 3 tuần",
+    "shelfLifeDays": 21,
+    "freezable": true,
+    "substitutes": [],
+    "healthTags": [
+      "ho-tro-gan"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 3 tuần"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "sa",
+    "name": "Sả",
+    "group": "herb-spice",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 15000,
+      "unit": "bo",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 2 tuần",
+    "shelfLifeDays": 14,
+    "freezable": true,
+    "substitutes": [],
+    "healthTags": [],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 2 tuần"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "ot",
+    "name": "Ớt",
+    "group": "herb-spice",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 40000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 1 tuần",
+    "shelfLifeDays": 7,
+    "freezable": true,
+    "substitutes": [],
+    "healthTags": [],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 1 tuần"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "nuoc-mam",
+    "name": "Nước mắm",
+    "group": "pantry-sauce",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 45000,
+      "unit": "chai-500ml",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Nơi khô thoáng, dùng được nhiều tháng sau khi mở",
+    "shelfLifeDays": 365,
+    "freezable": false,
+    "substitutes": [
+      "nuoc-tuong-it-natri"
+    ],
+    "healthTags": [],
+    "aliases": [],
+    "storageTips": [
+      "Nơi khô thoáng, dùng được nhiều tháng sau khi mở"
+    ],
+    "substitutions": [
+      "nuoc-tuong-it-natri"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "nuoc-tuong-it-natri",
+    "name": "Nước tương ít natri",
+    "group": "pantry-sauce",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 35000,
+      "unit": "chai-300ml",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Nơi khô thoáng, dùng được nhiều tháng sau khi mở",
+    "shelfLifeDays": 365,
+    "freezable": false,
+    "substitutes": [
+      "nuoc-mam"
+    ],
+    "healthTags": [
+      "it-natri"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Nơi khô thoáng, dùng được nhiều tháng sau khi mở"
+    ],
+    "substitutions": [
+      "nuoc-mam"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "dau-canola",
+    "name": "Dầu canola",
+    "group": "pantry-sauce",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 65000,
+      "unit": "chai-1l",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Nơi khô thoáng, tránh ánh nắng",
+    "shelfLifeDays": 180,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [
+      "it-beo-bao-hoa"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Nơi khô thoáng, tránh ánh nắng"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "tieu",
+    "name": "Tiêu xay",
+    "group": "pantry-sauce",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 90000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Nơi khô thoáng, hũ kín",
+    "shelfLifeDays": 365,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [],
+    "aliases": [],
+    "storageTips": [
+      "Nơi khô thoáng, hũ kín"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "gao-lut",
+    "name": "Gạo lứt",
+    "group": "grain-starch",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 35000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Nơi khô thoáng, hũ kín, dùng trong 6 tháng",
+    "shelfLifeDays": 180,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [
+      "giau-chat-xo",
+      "ho-tro-duong-huyet"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Nơi khô thoáng, hũ kín, dùng trong 6 tháng"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "ca-chua",
+    "name": "Cà chua",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 18000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 1 tuần",
+    "shelfLifeDays": 7,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [
+      "giau-chat-xo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 1 tuần"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "hanh-la",
+    "name": "Hành lá",
+    "group": "herb-spice",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 20000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 4 ngày",
+    "shelfLifeDays": 4,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 4 ngày"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "chanh",
+    "name": "Chanh",
+    "group": "herb-spice",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 35000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Nhiệt độ phòng 1 tuần, ngăn mát 3 tuần",
+    "shelfLifeDays": 21,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [],
+    "aliases": [],
+    "storageTips": [
+      "Nhiệt độ phòng 1 tuần, ngăn mát 3 tuần"
+    ],
+    "substitutions": [],
+    "allergens": []
+  },
+  {
+    "id": "nam-rom",
+    "name": "Nấm rơm",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 60000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 2 ngày",
+    "shelfLifeDays": 2,
+    "freezable": false,
+    "substitutes": [
+      "nam-huong-tuoi"
+    ],
+    "healthTags": [
+      "it-calo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 2 ngày"
+    ],
+    "substitutions": [
+      "nam-huong-tuoi"
+    ],
+    "allergens": []
+  },
+  {
+    "id": "nam-huong-tuoi",
+    "name": "Nấm hương tươi",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 90000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Ngăn mát, dùng trong 3 ngày",
+    "shelfLifeDays": 3,
+    "freezable": false,
+    "substitutes": [
+      "nam-rom"
+    ],
+    "healthTags": [
+      "it-calo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Ngăn mát, dùng trong 3 ngày"
+    ],
+    "substitutions": [
+      "nam-rom"
+    ],
+    "allergens": []
+  }
 ]

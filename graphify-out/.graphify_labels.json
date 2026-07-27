@@ -16,5 +16,15 @@
   "14": "eslint.config.js",
   "15": "STORAGE_KEYS",
   "16": "playwright.config.js",
-  "17": "kitchen-workflow.spec.js"
+  "17": "kitchen-workflow.spec.js",
+  "18": "Deployment",
+  "19": "CONTRIBUTING.md",
+  "20": "ARCHITECTURE.md",
+  "21": "CONTENT_GUIDE.md",
+  "22": "RELEASE_CHECKLIST.md",
+  "23": "PRIVACY.md",
+  "24": "SECURITY.md",
+  "25": "DATA_VERSION",
+  "26": "offline.spec.js",
+  "27": "security.spec.js"
 }

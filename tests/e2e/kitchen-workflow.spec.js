@@ -68,3 +68,22 @@ test("recipe detail add-to-planner modal creates a plan from scratch", async ({ 
   await page.goto("/planner.html");
   await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
 });
+
+test("invalid import is rejected without replacing current planner", async ({ page }) => {
+  await page.goto("/planner.html");
+  await page.getByRole("button", { name: /7 ngày/ }).click();
+  await page.locator('[data-slot="dinner"]').first().selectOption("ca-basa-kho-tieu");
+  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
+
+  const badPayload = Buffer.from(JSON.stringify({ planner: { days: [{ date: "not-a-date" }] } }));
+  await page.goto("/settings.html");
+  await page.setInputFiles('[data-import]', {
+    name: "bad-import.json",
+    mimeType: "application/json",
+    buffer: badPayload,
+  });
+  await expect(page.getByText(/không đúng định dạng|không phải ngày|phải là object|phải là số hợp lệ/)).toBeVisible();
+
+  await page.goto("/planner.html");
+  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
+});

@@ -1,18 +1,241 @@
-// localStorage wrapper — namespaced keys, safe JSON parsing, import/export.
+// localStorage wrapper: namespaced keys, safe JSON parsing, schema-checked import/export.
 const PREFIX = "hvmps.";
-export const DATA_VERSION = 1;
+export const CURRENT_DATA_VERSION = 2;
+export const DATA_VERSION = CURRENT_DATA_VERSION;
+export const SCHEMA_VERSION = 2;
+export const APP_VERSION = "1.0.0";
 
-const KNOWN_KEYS = [
-  "settings",
-  "favorites",
-  "planner",
-  "shopping",
-  "pantry",
-  "progress",
-];
+const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+const ID_PATTERN = /^[a-z0-9-]{1,80}$/;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+export const VALID_SLOT_KEYS = ["breakfast", "lunch", "dinner", "snack", "lunchNextDay"];
+
+const KNOWN_KEYS = ["settings", "favorites", "planner", "shopping", "pantry", "progress"];
+const ROOT_KEYS = new Set(["dataVersion", "schemaVersion", "appVersion", "exportedAt", ...KNOWN_KEYS]);
 
 function fullKey(key) {
   return `${PREFIX}${key}`;
+}
+
+function isPlainObject(value) {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function hasOnlyKeys(value, keys, label) {
+  const allowed = new Set(keys);
+  for (const key of Object.keys(value)) {
+    if (!allowed.has(key)) throw new Error(`${label} có trường không hỗ trợ: ${key}.`);
+  }
+}
+
+function assertString(value, label, { optional = false, pattern, max = 240 } = {}) {
+  if (value == null && optional) return undefined;
+  if (typeof value !== "string" || !value.trim() || value.length > max) {
+    throw new Error(`${label} phải là chuỗi hợp lệ.`);
+  }
+  if (pattern && !pattern.test(value)) throw new Error(`${label} không đúng định dạng.`);
+  return value;
+}
+
+function assertNumber(value, label, { min = 0, max = 100000, optional = false, integer = false } = {}) {
+  if (value == null && optional) return undefined;
+  if (!Number.isFinite(value) || value < min || value > max || (integer && !Number.isInteger(value))) {
+    throw new Error(`${label} phải là số hợp lệ.`);
+  }
+  return value;
+}
+
+function assertBoolean(value, label, optional = false) {
+  if (value == null && optional) return undefined;
+  if (typeof value !== "boolean") throw new Error(`${label} phải là true/false.`);
+  return value;
+}
+
+function assertDate(value, label) {
+  assertString(value, label, { pattern: DATE_PATTERN, max: 10 });
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+    throw new Error(`${label} không phải ngày hợp lệ.`);
+  }
+  return value;
+}
+
+function validateSlot(value, label) {
+  if (value === null) return null;
+  if (!isPlainObject(value)) throw new Error(`${label} phải là object hoặc null.`);
+  hasOnlyKeys(value, ["recipeId", "servings"], label);
+  return {
+    recipeId: assertString(value.recipeId, `${label}.recipeId`, { pattern: ID_PATTERN }),
+    servings: assertNumber(value.servings, `${label}.servings`, { min: 1, max: 12, integer: true }),
+  };
+}
+
+export function validatePlanner(value) {
+  if (value == null) return null;
+  if (!isPlainObject(value)) throw new Error("Planner phải là object.");
+  hasOnlyKeys(value, ["startDate", "durationDays", "days"], "Planner");
+  const durationDays = assertNumber(value.durationDays, "Planner.durationDays", { min: 1, max: 60, integer: true });
+  const days = value.days;
+  if (!Array.isArray(days) || days.length !== durationDays) {
+    throw new Error("Planner.days phải là mảng khớp số ngày.");
+  }
+  return {
+    startDate: assertDate(value.startDate, "Planner.startDate"),
+    durationDays,
+    days: days.map((day, index) => {
+      if (!isPlainObject(day)) throw new Error(`Planner.days[${index}] phải là object.`);
+      hasOnlyKeys(day, ["date", ...VALID_SLOT_KEYS], `Planner.days[${index}]`);
+      const clean = { date: assertDate(day.date, `Planner.days[${index}].date`) };
+      for (const slotKey of VALID_SLOT_KEYS) {
+        clean[slotKey] = validateSlot(day[slotKey] ?? null, `Planner.days[${index}].${slotKey}`);
+      }
+      return clean;
+    }),
+  };
+}
+
+function validateSettings(value) {
+  if (value == null) return null;
+  if (!isPlainObject(value)) throw new Error("Settings phải là object.");
+  hasOnlyKeys(value, ["theme", "defaultServings", "defaultPlannerDuration", "currency"], "Settings");
+  const theme = value.theme ?? "system";
+  if (!["system", "light", "dark"].includes(theme)) throw new Error("Settings.theme không hợp lệ.");
+  const currency = value.currency ?? "VND";
+  if (currency !== "VND") throw new Error("Settings.currency hiện chỉ hỗ trợ VND.");
+  return {
+    theme,
+    defaultServings: assertNumber(value.defaultServings ?? 2, "Settings.defaultServings", { min: 1, max: 12, integer: true }),
+    defaultPlannerDuration: assertNumber(value.defaultPlannerDuration ?? 7, "Settings.defaultPlannerDuration", {
+      min: 1,
+      max: 60,
+      integer: true,
+    }),
+    currency,
+  };
+}
+
+function validateFavorites(value) {
+  if (value == null) return null;
+  if (!Array.isArray(value) || value.length > 500) throw new Error("Favorites phải là mảng ID.");
+  return [...new Set(value.map((id, index) => assertString(id, `Favorites[${index}]`, { pattern: ID_PATTERN })))];
+}
+
+function validateShopping(value) {
+  if (value == null) return null;
+  if (!isPlainObject(value)) throw new Error("Shopping phải là object.");
+  hasOnlyKeys(value, ["updatedAt", "items"], "Shopping");
+  if (!Array.isArray(value.items) || value.items.length > 1000) throw new Error("Shopping.items phải là mảng hợp lệ.");
+  return {
+    updatedAt: assertString(value.updatedAt, "Shopping.updatedAt", { optional: true, max: 40 }) || new Date().toISOString(),
+    items: value.items.map((item, index) => {
+      if (!isPlainObject(item)) throw new Error(`Shopping.items[${index}] phải là object.`);
+      hasOnlyKeys(
+        item,
+        ["ingredientId", "name", "quantity", "unit", "sources", "sourceRecipeIds", "checked", "category"],
+        `Shopping.items[${index}]`
+      );
+      const sources = item.sourceRecipeIds ?? item.sources ?? [];
+      return {
+        ingredientId: assertString(item.ingredientId, `Shopping.items[${index}].ingredientId`, {
+          optional: true,
+          pattern: ID_PATTERN,
+        }),
+        name: assertString(item.name, `Shopping.items[${index}].name`),
+        quantity: assertNumber(item.quantity, `Shopping.items[${index}].quantity`, { min: 0, max: 100000 }),
+        unit: assertString(item.unit, `Shopping.items[${index}].unit`, { max: 40 }),
+        sourceRecipeIds: Array.isArray(sources)
+          ? sources.slice(0, 50).map((s) => assertString(s, "Shopping.sourceRecipeIds", { max: 120, pattern: ID_PATTERN }))
+          : [],
+        checked: assertBoolean(item.checked ?? false, `Shopping.items[${index}].checked`),
+        category: assertString(item.category, `Shopping.items[${index}].category`, { optional: true, max: 40 }),
+      };
+    }),
+  };
+}
+
+function validatePantry(value) {
+  if (value == null) return null;
+  if (!Array.isArray(value) || value.length > 1000) throw new Error("Pantry phải là mảng hợp lệ.");
+  return value.map((item, index) => {
+    if (!isPlainObject(item)) throw new Error(`Pantry[${index}] phải là object.`);
+    hasOnlyKeys(
+      item,
+      [
+        "id",
+        "name",
+        "quantity",
+        "unit",
+        "minStock",
+        "storage",
+        "lastUpdated",
+        "category",
+        "expiryDate",
+        "shelfLifeDays",
+        "freezable",
+        "substitutes",
+        "healthTags",
+      ],
+      `Pantry[${index}]`
+    );
+    return {
+      id: assertString(item.id, `Pantry[${index}].id`, { pattern: ID_PATTERN }),
+      name: assertString(item.name, `Pantry[${index}].name`),
+      quantity: assertNumber(item.quantity, `Pantry[${index}].quantity`, { min: 0, max: 100000 }),
+      unit: assertString(item.unit, `Pantry[${index}].unit`, { max: 40 }),
+      minStock: assertNumber(item.minStock ?? 0, `Pantry[${index}].minStock`, { min: 0, max: 100000 }),
+      storage: assertString(item.storage ?? "Không ghi chú", `Pantry[${index}].storage`),
+      lastUpdated: item.lastUpdated ? assertDate(item.lastUpdated, `Pantry[${index}].lastUpdated`) : undefined,
+      category: assertString(item.category, `Pantry[${index}].category`, { optional: true, max: 80 }),
+      expiryDate: item.expiryDate ? assertDate(item.expiryDate, `Pantry[${index}].expiryDate`) : undefined,
+      shelfLifeDays: assertNumber(item.shelfLifeDays, `Pantry[${index}].shelfLifeDays`, { min: 0, max: 3650, optional: true }),
+      freezable: assertBoolean(item.freezable, `Pantry[${index}].freezable`, true),
+      substitutes: Array.isArray(item.substitutes) ? item.substitutes.map((id) => assertString(id, "Pantry.substitutes", { pattern: ID_PATTERN })) : [],
+      healthTags: Array.isArray(item.healthTags) ? item.healthTags.map((id) => assertString(id, "Pantry.healthTags", { pattern: ID_PATTERN })) : [],
+    };
+  });
+}
+
+function validateProgress(value) {
+  if (value == null) return null;
+  if (!isPlainObject(value)) throw new Error("Progress phải là object.");
+  if (JSON.stringify(value).length > 500000) throw new Error("Progress quá lớn.");
+  return value;
+}
+
+function migratePayload(payload) {
+  const version = payload.dataVersion ?? 1;
+  if (!Number.isInteger(version) || version < 1) throw new Error("dataVersion không hợp lệ.");
+  if (version > CURRENT_DATA_VERSION) throw new Error("File đến từ phiên bản mới hơn app hiện tại.");
+  return { ...payload, dataVersion: CURRENT_DATA_VERSION };
+}
+
+export function validateImportPayload(payload) {
+  if (!isPlainObject(payload)) throw new Error("File không đúng định dạng dữ liệu Healthy LD.");
+  const size = new Blob([JSON.stringify(payload)]).size;
+  if (size > MAX_IMPORT_BYTES) throw new Error("File quá lớn (giới hạn 5MB).");
+  for (const key of Object.keys(payload)) {
+    if (!ROOT_KEYS.has(key)) throw new Error(`File có trường không hỗ trợ: ${key}.`);
+  }
+  const migrated = migratePayload(payload);
+  const clean = {};
+  if ("settings" in migrated) clean.settings = validateSettings(migrated.settings);
+  if ("favorites" in migrated) clean.favorites = validateFavorites(migrated.favorites);
+  if ("planner" in migrated) clean.planner = validatePlanner(migrated.planner);
+  if ("shopping" in migrated) clean.shopping = validateShopping(migrated.shopping);
+  if ("pantry" in migrated) clean.pantry = validatePantry(migrated.pantry);
+  if ("progress" in migrated) clean.progress = validateProgress(migrated.progress);
+  const importedKeys = Object.keys(clean).filter((key) => clean[key] !== null);
+  if (!importedKeys.length) throw new Error("Không tìm thấy dữ liệu Healthy LD hợp lệ trong file.");
+  return { data: clean, importedKeys };
+}
+
+function backupCorruptKey(key, raw) {
+  try {
+    window.localStorage.setItem(`${fullKey(key)}.corrupt.${Date.now()}`, raw);
+    window.localStorage.removeItem(fullKey(key));
+  } catch {
+    // Best-effort recovery only.
+  }
 }
 
 export function get(key, fallback) {
@@ -21,6 +244,8 @@ export function get(key, fallback) {
     if (raw === null) return fallback;
     return JSON.parse(raw);
   } catch (err) {
+    const raw = window.localStorage.getItem(fullKey(key));
+    if (raw !== null) backupCorruptKey(key, raw);
     console.warn(`[storage] Corrupt data for "${key}", using fallback.`, err);
     return fallback;
   }
@@ -41,7 +266,12 @@ export function remove(key) {
 }
 
 export function exportAll() {
-  const data = { dataVersion: DATA_VERSION, exportedAt: new Date().toISOString() };
+  const data = {
+    dataVersion: CURRENT_DATA_VERSION,
+    schemaVersion: SCHEMA_VERSION,
+    appVersion: APP_VERSION,
+    exportedAt: new Date().toISOString(),
+  };
   KNOWN_KEYS.forEach((key) => {
     const value = get(key, null);
     if (value !== null) data[key] = value;
@@ -49,27 +279,21 @@ export function exportAll() {
   return data;
 }
 
-const MAX_IMPORT_BYTES = 5 * 1024 * 1024; // 5MB safety cap
-
 export function importAll(payload) {
-  if (!payload || typeof payload !== "object") {
-    throw new Error("File không đúng định dạng dữ liệu HVMPS.");
+  const { data, importedKeys } = validateImportPayload(payload);
+  const previous = new Map(importedKeys.map((key) => [key, window.localStorage.getItem(fullKey(key))]));
+  try {
+    importedKeys.forEach((key) => {
+      if (!set(key, data[key])) throw new Error(`Không thể ghi ${key} vào bộ nhớ trình duyệt.`);
+    });
+  } catch (err) {
+    previous.forEach((raw, key) => {
+      if (raw === null) remove(key);
+      else window.localStorage.setItem(fullKey(key), raw);
+    });
+    throw err;
   }
-  const size = new Blob([JSON.stringify(payload)]).size;
-  if (size > MAX_IMPORT_BYTES) {
-    throw new Error("File quá lớn (giới hạn 5MB).");
-  }
-  let imported = 0;
-  KNOWN_KEYS.forEach((key) => {
-    if (Object.prototype.hasOwnProperty.call(payload, key)) {
-      set(key, payload[key]);
-      imported += 1;
-    }
-  });
-  if (imported === 0) {
-    throw new Error("Không tìm thấy dữ liệu HVMPS hợp lệ trong file.");
-  }
-  return imported;
+  return importedKeys.length;
 }
 
 export function clearAll() {

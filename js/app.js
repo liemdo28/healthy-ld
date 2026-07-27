@@ -1,5 +1,5 @@
 // Shared shell bootstrap — runs on every page.
-import { initTheme, initMobileNav, setActiveNav, debounce } from "./ui.js";
+import { initTheme, initMobileNav, setActiveNav, debounce, toast } from "./ui.js";
 import { renderShellNav } from "./shell.js";
 
 function initHeaderSearch() {
@@ -37,7 +37,7 @@ function initDataStatus() {
   } catch {
     ok = false;
   }
-  el.innerHTML = `<span class="data-status__dot" style="${ok ? "" : "background: var(--color-danger);"}"></span>${
+  el.innerHTML = `<span class="data-status__dot ${ok ? "" : "data-status__dot--danger"}"></span>${
     ok ? "Dữ liệu lưu cục bộ" : "Không thể lưu cục bộ"
   }`;
 }
@@ -46,10 +46,28 @@ function registerServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
   if (location.protocol === "file:") return;
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch((err) => {
-      console.warn("[sw] registration failed", err);
-    });
+    navigator.serviceWorker
+      .register("sw.js")
+      .then((registration) => {
+        if (!registration?.addEventListener) return;
+        registration.addEventListener("updatefound", () => {
+          const worker = registration.installing;
+          worker?.addEventListener("statechange", () => {
+            if (worker.state === "installed" && navigator.serviceWorker.controller) {
+              toast("Có phiên bản mới. Reload khi bạn đã lưu xong thay đổi.", "success", 7000);
+            }
+          });
+        });
+      })
+      .catch((err) => {
+        console.warn("[sw] registration failed", err);
+      });
   });
+}
+
+function initNetworkStatus() {
+  window.addEventListener("offline", () => toast("Bạn đang offline. App sẽ dùng dữ liệu đã lưu trên máy.", "default", 6000));
+  window.addEventListener("online", () => toast("Đã online lại. Dữ liệu mới sẽ được đồng bộ khi mở trang.", "success"));
 }
 
 function init() {
@@ -60,6 +78,7 @@ function init() {
   initHeaderSearch();
   initKeyboardShortcut();
   initDataStatus();
+  initNetworkStatus();
   registerServiceWorker();
 }
 

@@ -2,7 +2,8 @@
 // wherever possible so they can be unit tested without a DOM/fetch.
 
 const cache = new Map();
-const DATA_VERSION = "v3";
+const DATA_VERSION = "v4";
+export const VALID_PLANNER_SLOT_KEYS = ["breakfast", "lunch", "dinner", "snack", "lunchNextDay"];
 
 async function loadJSON(path) {
   if (cache.has(path)) return cache.get(path);
@@ -246,7 +247,7 @@ export function aggregateShoppingItems(items) {
 export function buildShoppingItemsFromPlanner(planner, recipes) {
   const raw = [];
   (planner?.days || []).forEach((day) => {
-    [day.dinner, day.lunchNextDay].forEach((slot) => {
+    VALID_PLANNER_SLOT_KEYS.map((slotKey) => day[slotKey]).forEach((slot) => {
       if (!slot || !slot.recipeId) return;
       const recipe = recipes.find((r) => r.id === slot.recipeId);
       if (!recipe) return;

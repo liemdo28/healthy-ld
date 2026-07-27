@@ -1,1 +1,20 @@
-{"0": "data-service.js", "1": "ui.js", "2": "recipes.js", "3": "scripts", "4": "dashboard.js", "5": "pages.js", "6": "storage.js", "7": "planner-store.js", "8": "devDependencies", "9": "validate-json.mjs", "10": "validate-links.mjs", "11": "lighthouse.mjs", "12": "sw.js", "13": "accessibility.spec.js", "14": "eslint.config.js", "15": "STORAGE_KEYS", "16": "playwright.config.js", "17": "kitchen-workflow.spec.js"}
+{
+  "0": "data-service.js",
+  "1": "ui.js",
+  "2": "recipes.js",
+  "3": "scripts",
+  "4": "dashboard.js",
+  "5": "pages.js",
+  "6": "storage.js",
+  "7": "planner-store.js",
+  "8": "devDependencies",
+  "9": "validate-json.mjs",
+  "10": "validate-links.mjs",
+  "11": "lighthouse.mjs",
+  "12": "sw.js",
+  "13": "accessibility.spec.js",
+  "14": "eslint.config.js",
+  "15": "STORAGE_KEYS",
+  "16": "playwright.config.js",
+  "17": "kitchen-workflow.spec.js"
+}

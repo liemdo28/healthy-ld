@@ -45,7 +45,18 @@ function recipeOptionHtml(recipes, selected = "") {
 async function renderRecipeDetail() {
   const params = new URLSearchParams(location.search);
   const [recipes, ingredients, healthTagsData] = await Promise.all([loadRecipes(), loadIngredients(), loadHealthTags()]);
-  const recipe = getRecipeById(recipes, params.get("id")) || recipes[0];
+  const requestedId = params.get("id");
+  const recipe = getRecipeById(recipes, requestedId) || (!requestedId ? recipes[0] : null);
+  if (!recipe) {
+    el("recipe-detail-region").innerHTML = `
+      <div class="state-block">
+        <span class="state-block__icon">${icon("alert")}</span>
+        <p class="state-block__title">Không tìm thấy công thức</p>
+        <p>Mã công thức không tồn tại hoặc đã được đổi. Hãy quay lại kho công thức để chọn món khác.</p>
+        <a class="btn btn--primary" href="recipes.html">Mở kho công thức</a>
+      </div>`;
+    return;
+  }
   const tagMap = Object.fromEntries(healthTagsData.tags.map((tag) => [tag.id, tag.name]));
   let servings = recipe.baseServings;
 
@@ -86,7 +97,7 @@ async function renderRecipeDetail() {
             <div class="recipe-detail__actions u-mt-4">
               <button class="btn btn--primary" type="button" data-add-plan>${icon("plus")}Kế hoạch</button>
               <button class="btn btn--outline" type="button" data-favorite aria-pressed="${isFavorite(recipe.id)}">${icon(isFavorite(recipe.id) ? "heart-filled" : "heart")}Yêu thích</button>
-              <button class="btn btn--outline" type="button" onclick="window.print()">${icon("print")}In</button>
+              <button class="btn btn--outline" type="button" data-print>${icon("print")}In</button>
             </div>
           </section>
 
@@ -148,6 +159,7 @@ async function renderRecipeDetail() {
       toggleFavorite(recipe.id);
       render();
     });
+    el("recipe-detail-region").querySelector("[data-print]").addEventListener("click", () => window.print());
   }
 
   document.title = `${recipe.name} — HVMPS`;
@@ -169,7 +181,7 @@ async function renderPlanner() {
       </div>
       <div class="planner-slot__actions">
         <select class="select" data-date="${day.date}" data-slot="${slotKey}" aria-label="Chọn ${slotLabel(slotKey)}">${recipeOptionHtml(recipes, slot?.recipeId)}</select>
-        <input class="input" style="width:76px" type="number" min="1" max="6" value="${slot?.servings || 2}" data-servings="${day.date}:${slotKey}" aria-label="Khẩu phần">
+        <input class="input input--servings" type="number" min="1" max="6" value="${slot?.servings || 2}" data-servings="${day.date}:${slotKey}" aria-label="Khẩu phần">
         <button class="btn btn--icon btn--sm btn--ghost" type="button" data-clear="${day.date}:${slotKey}" aria-label="Xóa món">${icon("trash")}</button>
       </div>
     </div>`;
@@ -187,7 +199,7 @@ async function renderPlanner() {
         <button class="btn btn--primary" type="button" data-create="7">${icon("plus")}7 ngày</button>
         <button class="btn btn--outline" type="button" data-create="14">14 ngày</button>
         <button class="btn btn--outline" type="button" data-create="30">30 ngày</button>
-        <select class="select" style="max-width:260px" data-sample aria-label="Nạp kế hoạch mẫu">
+        <select class="select select--sample-plan" data-sample aria-label="Nạp kế hoạch mẫu">
           <option value="">Nạp kế hoạch mẫu</option>
           ${plans.plans.map((plan) => `<option value="${plan.id}">${escapeHtml(plan.name)}</option>`).join("")}
         </select>
@@ -264,7 +276,7 @@ async function renderShopping() {
       <div class="page-header"><div><h1 class="page-header__title">Danh sách mua sắm</h1><p class="page-header__subtitle">${enriched.length} món từ kế hoạch hiện tại.</p></div></div>
       <div class="card shopping-toolbar">
         <button class="btn btn--outline" type="button" data-copy>${icon("copy")}Copy</button>
-        <button class="btn btn--outline" type="button" onclick="window.print()">${icon("print")}In</button>
+        <button class="btn btn--outline" type="button" data-print>${icon("print")}In</button>
         <a class="btn btn--primary" href="planner.html">${icon("calendar")}Sửa kế hoạch</a>
       </div>
       ${
@@ -302,6 +314,7 @@ async function renderShopping() {
       await navigator.clipboard.writeText(text);
       toast("Đã copy danh sách mua sắm", "success");
     });
+    el("shopping-region").querySelector("[data-print]")?.addEventListener("click", () => window.print());
   }
 
   save();
@@ -332,7 +345,7 @@ async function renderPantry() {
                 const status = pantryStatus(item);
                 return `<tr>
                   <td><strong>${escapeHtml(item.name)}</strong></td>
-                  <td><input class="input" style="width:110px" type="number" min="0" value="${item.quantity}" data-qty="${item.id}" aria-label="Số lượng ${escapeHtml(item.name)}"> ${escapeHtml(item.unit)}</td>
+                  <td><input class="input input--quantity" type="number" min="0" value="${item.quantity}" data-qty="${item.id}" aria-label="Số lượng ${escapeHtml(item.name)}"> ${escapeHtml(item.unit)}</td>
                   <td>${item.minStock} ${escapeHtml(item.unit)}</td>
                   <td><span class="pantry-status-dot badge badge--${status === "du" ? "success" : status === "sap-het" ? "warning" : "danger"}">${escapeHtml(PANTRY_STATUS_LABELS[status])}</span></td>
                   <td>${escapeHtml(item.storage)}</td>
@@ -433,7 +446,7 @@ async function renderProgressPage() {
           return `<section class="card">
             <div class="progress-summary__row-header"><h2>${escapeHtml(volume.name)}</h2><strong>${pct}%</strong></div>
             <p class="text-sm text-muted">${escapeHtml(volume.description)}</p>
-            <div class="progress-bar u-mt-3"><div class="progress-bar__fill" style="width:${pct}%"></div></div>
+            <div class="progress-bar u-mt-3"><div class="progress-bar__fill" data-progress="${pct}"></div></div>
             <div class="milestone-list u-mt-4">
               ${volume.milestones
                 .map((milestone) => `<div class="milestone-item">
@@ -446,6 +459,11 @@ async function renderProgressPage() {
         })
         .join("")}
     </div>`;
+  el("progress-region")
+    .querySelectorAll("[data-progress]")
+    .forEach((bar) => {
+      bar.style.width = `${Math.max(0, Math.min(100, Number(bar.dataset.progress) || 0))}%`;
+    });
 }
 
 function renderSettings() {
@@ -453,12 +471,12 @@ function renderSettings() {
   el("settings-region").innerHTML = `
     <div class="page-header"><div><h1 class="page-header__title">Cài đặt</h1><p class="page-header__subtitle">Tùy chỉnh mặc định và quản lý dữ liệu cục bộ.</p></div></div>
     <section class="card settings-section">
-      <div class="settings-row"><div><strong>Khẩu phần mặc định</strong><p class="text-sm text-muted">Dùng khi thêm món vào kế hoạch.</p></div><input class="input" style="width:90px" type="number" min="1" max="6" value="${settings.defaultServings}" data-setting="defaultServings" aria-label="Khẩu phần mặc định"></div>
-      <div class="settings-row"><div><strong>Số ngày mặc định</strong><p class="text-sm text-muted">Dùng cho planner mới.</p></div><select class="select" style="width:120px" data-setting="defaultPlannerDuration" aria-label="Số ngày mặc định"><option value="7">7</option><option value="14">14</option><option value="30">30</option></select></div>
+      <div class="settings-row"><div><strong>Khẩu phần mặc định</strong><p class="text-sm text-muted">Dùng khi thêm món vào kế hoạch.</p></div><input class="input input--settings-number" type="number" min="1" max="6" value="${settings.defaultServings}" data-setting="defaultServings" aria-label="Khẩu phần mặc định"></div>
+      <div class="settings-row"><div><strong>Số ngày mặc định</strong><p class="text-sm text-muted">Dùng cho planner mới.</p></div><select class="select select--settings-duration" data-setting="defaultPlannerDuration" aria-label="Số ngày mặc định"><option value="7">7</option><option value="14">14</option><option value="30">30</option></select></div>
     </section>
     <section class="card settings-section">
       <div class="settings-row"><div><strong>Xuất dữ liệu</strong><p class="text-sm text-muted">Tải toàn bộ dữ liệu localStorage thành JSON.</p></div><button class="btn btn--outline" type="button" data-export>${icon("download")}Xuất JSON</button></div>
-      <div class="settings-row"><div><strong>Nhập dữ liệu</strong><p class="text-sm text-muted">Khôi phục từ file JSON HVMPS.</p></div><input class="input" style="max-width:280px" type="file" accept="application/json" data-import aria-label="Nhập dữ liệu JSON"></div>
+      <div class="settings-row"><div><strong>Nhập dữ liệu</strong><p class="text-sm text-muted">Khôi phục từ file JSON HVMPS.</p></div><input class="input input--file" type="file" accept="application/json" data-import aria-label="Nhập dữ liệu JSON"></div>
       <div class="settings-row"><div><strong>Xóa dữ liệu cục bộ</strong><p class="text-sm text-muted">Chỉ xóa dữ liệu trên trình duyệt này.</p></div><button class="btn btn--danger" type="button" data-clear>${icon("trash")}Xóa</button></div>
     </section>`;
   el("settings-region").querySelector('[data-setting="defaultPlannerDuration"]').value = String(settings.defaultPlannerDuration);
@@ -479,8 +497,14 @@ function renderSettings() {
   el("settings-region").querySelector("[data-import]").addEventListener("change", async (event) => {
     const file = event.target.files[0];
     if (!file) return;
-    importAll(JSON.parse(await file.text()));
-    toast("Đã nhập dữ liệu", "success");
+    try {
+      importAll(JSON.parse(await file.text()));
+      toast("Đã nhập dữ liệu", "success");
+    } catch (err) {
+      toast(err instanceof SyntaxError ? "File JSON không đọc được. Vui lòng chọn file xuất từ Healthy LD." : err.message, "danger", 5600);
+    } finally {
+      event.target.value = "";
+    }
   });
   el("settings-region").querySelector("[data-clear]").addEventListener("click", async () => {
     if (await confirmDialog({ title: "Xóa dữ liệu?", message: "Thao tác này xóa planner, pantry, shopping và favorites trên trình duyệt này.", danger: true })) {

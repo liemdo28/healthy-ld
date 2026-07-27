@@ -7,6 +7,16 @@
   min-height: 100vh;
 }
 
+.app-shell__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-sidebar__brand {
+  margin-bottom: var(--space-4);
+}
+
 /* ---- Header ---- */
 .app-header {
   position: sticky;
@@ -243,6 +253,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+}
+
+.cluster--between {
+  justify-content: space-between;
 }
 
 /* ---- Desktop layout activation ---- */

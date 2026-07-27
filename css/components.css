@@ -502,6 +502,10 @@
   border-radius: var(--radius-md);
 }
 
+.skeleton--command {
+  height: 176px;
+}
+
 @keyframes skeleton-loading {
   0% {
     background-position: 100% 50%;
@@ -578,4 +582,29 @@
   height: 8px;
   border-radius: 50%;
   background: var(--color-success);
+}
+
+.data-status__dot--danger {
+  background: var(--color-danger);
+}
+
+.input--servings {
+  width: 76px;
+}
+
+.input--quantity {
+  width: 110px;
+}
+
+.input--settings-number {
+  width: 90px;
+}
+
+.select--settings-duration {
+  width: 120px;
+}
+
+.select--sample-plan,
+.input--file {
+  max-width: 280px;
 }

@@ -21,15 +21,26 @@ const recipes = data["data/recipes.json"];
 const ingredients = data["data/ingredients.json"];
 const ingredientIds = new Set(ingredients.map((item) => item.id));
 const recipeIds = new Set(recipes.map((recipe) => recipe.id));
+const recipeSlugs = new Set(recipes.map((recipe) => recipe.slug));
 
-assert.equal(ingredients.length, 45, "Expected exactly 45 unique ingredients");
+assert.ok(ingredients.length >= 45, "Expected at least 45 ingredients");
 assert.equal(ingredientIds.size, ingredients.length, "Ingredient ids must be unique");
-assert.equal(recipes.length, 24, "Expected exactly 24 recipes");
+assert.ok(recipes.length >= 24, "Expected at least 24 recipes");
 assert.equal(recipeIds.size, recipes.length, "Recipe ids must be unique");
+assert.equal(recipeSlugs.size, recipes.length, "Recipe slugs must be unique");
+
+for (const ingredient of ingredients) {
+  assert.ok(ingredient.id && ingredient.name && ingredient.group, `Ingredient ${ingredient.id} needs id/name/group`);
+  assert.ok(Array.isArray(ingredient.aliases), `${ingredient.id} needs aliases array`);
+  assert.ok(ingredient.priceRef?.unit, `${ingredient.id} needs default price unit`);
+}
 
 for (const recipe of recipes) {
   assert.ok(recipe.id && recipe.name && recipe.description, `Recipe ${recipe.id} needs id/name/description`);
+  assert.ok(recipe.slug, `${recipe.id} needs slug`);
   assert.ok(recipe.baseServings >= 1 && recipe.baseServings <= 6, `${recipe.id} has invalid baseServings`);
+  assert.ok(recipe.prepMinutes >= 0 && recipe.cookMinutes >= 0 && recipe.prepMinutes + recipe.cookMinutes > 0, `${recipe.id} needs prep/cook time`);
+  assert.ok(recipe.estimatedCost?.amount > 0, `${recipe.id} needs cost estimate`);
   assert.ok(recipe.image?.startsWith("assets/illustrations/"), `${recipe.id} needs a local illustration`);
   await access(new URL(`../${recipe.image}`, import.meta.url));
   assert.ok(Array.isArray(recipe.steps) && recipe.steps.length >= 3, `${recipe.id} needs at least 3 steps`);
