@@ -1,0 +1,2307 @@
+[
+  {
+    "id": "ca-basa-kho-tieu",
+    "slug": "ca-basa-kho-tieu",
+    "name": "Cá basa kho tiêu",
+    "description": "Cá basa kho đậm đà với tiêu và nước mắm, ăn kèm cơm gạo lứt và rau luộc — món kho quen thuộc, dễ trữ tủ lạnh cho bữa trưa hôm sau.",
+    "category": "fish",
+    "cookingMethods": [
+      "kho"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 65000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "ca-basa",
+        "name": "Cá basa phi lê",
+        "quantity": 300,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím băm",
+        "quantity": 2,
+        "unit": "củ",
+        "scalable": true
+      },
+      {
+        "ingredientId": "toi",
+        "name": "Tỏi băm",
+        "quantity": 2,
+        "unit": "tép",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 2,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 1,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      },
+      {
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Cá basa cắt khúc vừa ăn, rửa sạch, để ráo.",
+      "Phi thơm hành tím và tỏi với dầu canola.",
+      "Cho cá vào, đảo nhẹ tay cho thấm, thêm nước mắm.",
+      "Đổ xâm xấp nước, đun sôi rồi hạ lửa nhỏ, kho liu riu 20 phút.",
+      "Rắc tiêu, kho thêm 2-3 phút cho nước sệt lại rồi tắt bếp."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 3
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến khi nóng đều, tránh hâm lại quá 2 lần"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Để nguội hoàn toàn, chia hộp nhỏ, cấp đông tối đa 1 tháng",
+      "thawing": "Rã đông trong ngăn mát qua đêm trước khi hâm"
+    },
+    "substitutions": [
+      {
+        "original": "ca-basa",
+        "alternative": "ca-dieu-hong",
+        "note": "Cá diêu hồng cũng kho tiêu ngon tương tự"
+      }
+    ],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "meal-prep",
+      "dong-lanh-tot",
+      "hop-com"
+    ],
+    "mealPrepScore": 88,
+    "image": "assets/illustrations/fish-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ca-thu-sot-ca-chua",
+    "slug": "ca-thu-sot-ca-chua",
+    "name": "Cá thu sốt cà chua",
+    "description": "Cá thu áp chảo sơ rồi sốt cùng cà chua chín mềm, vị chua nhẹ dễ ăn, hợp mang theo hộp cơm trưa.",
+    "category": "fish",
+    "cookingMethods": [
+      "ap-chao"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "difficulty": "medium",
+    "estimatedCost": {
+      "amount": 90000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "ca-thu",
+        "name": "Cá thu cắt khúc",
+        "quantity": 300,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "ca-chua",
+        "name": "Cà chua bổ múi",
+        "quantity": 2,
+        "unit": "quả",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím băm",
+        "quantity": 1,
+        "unit": "củ",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-la",
+        "name": "Hành lá cắt khúc",
+        "quantity": 2,
+        "unit": "nhánh",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.5,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      },
+      {
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Cá thu ướp chút nước mắm 10 phút, áp chảo sơ hai mặt cho săn.",
+      "Phi thơm hành tím, cho cà chua vào xào mềm ra nước.",
+      "Cho cá vào, thêm chút nước, đun nhỏ lửa 10 phút cho cá chín và ngấm sốt.",
+      "Nêm lại nước mắm, tiêu, rắc hành lá trước khi tắt bếp."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm nóng lại bằng chảo trên lửa nhỏ để giữ độ ẩm sốt"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Cấp đông tối đa 3 tuần trong hộp kín",
+      "thawing": "Rã đông ngăn mát qua đêm"
+    },
+    "substitutions": [
+      {
+        "original": "ca-thu",
+        "alternative": "ca-hoi",
+        "note": "Cá hồi sốt cà chua cũng phù hợp, thời gian nấu ngắn hơn"
+      }
+    ],
+    "healthTags": [
+      "giau-protein",
+      "omega-3"
+    ],
+    "mealPrepTags": [
+      "meal-prep",
+      "hop-com"
+    ],
+    "mealPrepScore": 75,
+    "image": "assets/illustrations/fish-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ca-dieu-hong-hap-gung-hanh",
+    "slug": "ca-dieu-hong-hap-gung-hanh",
+    "name": "Cá diêu hồng hấp gừng hành",
+    "description": "Cá hấp giữ trọn vị ngọt tự nhiên, thơm gừng và hành lá, ít dầu mỡ — lựa chọn nhẹ nhàng cho bữa tối.",
+    "category": "fish",
+    "cookingMethods": [
+      "hap"
+    ],
+    "baseServings": 3,
+    "prepMinutes": 10,
+    "cookMinutes": 15,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 70000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "ca-dieu-hong",
+        "name": "Cá diêu hồng nguyên con làm sạch",
+        "quantity": 500,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "gung",
+        "name": "Gừng thái sợi",
+        "quantity": 20,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-la",
+        "name": "Hành lá cắt khúc",
+        "quantity": 3,
+        "unit": "nhánh",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 2,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Khứa nhẹ vài đường trên thân cá, xếp gừng vào bụng và trên thân cá.",
+      "Hấp cách thủy lửa lớn 12-15 phút đến khi cá chín.",
+      "Rưới nước tương, rắc hành lá lên trên.",
+      "Làm nóng dầu canola rồi rưới lên cá cho thơm trước khi dùng."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hấp lại 3-5 phút, tránh dùng lò vi sóng làm cá bị khô"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Tách riêng nước sốt, cấp đông cá tối đa 3 tuần",
+      "thawing": "Rã đông ngăn mát qua đêm"
+    },
+    "substitutions": [
+      {
+        "original": "ca-dieu-hong",
+        "alternative": "ca-basa",
+        "note": "Cá basa phi lê hấp cũng ngon, giảm thời gian còn 8-10 phút"
+      }
+    ],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "an-nhanh"
+    ],
+    "mealPrepScore": 55,
+    "image": "assets/illustrations/fish-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ca-nuc-kho-thom",
+    "slug": "ca-nuc-kho-thom",
+    "name": "Cá nục kho thơm",
+    "description": "Cá nục kho cùng nước mắm và tiêu, đậm vị miền Trung, để càng lâu càng ngấm — rất hợp trữ đông ăn dần.",
+    "category": "fish",
+    "cookingMethods": [
+      "kho"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 55000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "ca-nuc",
+        "name": "Cá nục làm sạch",
+        "quantity": 400,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím thái lát",
+        "quantity": 2,
+        "unit": "củ",
+        "scalable": true
+      },
+      {
+        "ingredientId": "ot",
+        "name": "Ớt thái lát",
+        "quantity": 1,
+        "unit": "trái",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 3,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 1,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Xếp hành tím dưới đáy nồi, đặt cá nục lên trên.",
+      "Cho nước mắm, thêm nước xâm xấp mặt cá.",
+      "Đun sôi rồi hạ lửa nhỏ, kho liu riu 25 phút.",
+      "Rắc tiêu và ớt, kho thêm 5 phút cho nước sánh lại."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 3
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo lửa nhỏ đến khi nóng đều"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Cấp đông tối đa 1 tháng trong hộp chia phần",
+      "thawing": "Rã đông ngăn mát qua đêm"
+    },
+    "substitutions": [
+      {
+        "original": "ca-nuc",
+        "alternative": "ca-thu",
+        "note": "Cá thu kho cũng đậm đà tương tự"
+      }
+    ],
+    "healthTags": [
+      "giau-protein",
+      "omega-3"
+    ],
+    "mealPrepTags": [
+      "meal-prep",
+      "dong-lanh-tot",
+      "hop-com"
+    ],
+    "mealPrepScore": 90,
+    "image": "assets/illustrations/fish-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "tom-hap-sa",
+    "slug": "tom-hap-sa",
+    "name": "Tôm hấp sả",
+    "description": "Tôm hấp cùng sả thơm lừng, giữ độ ngọt tự nhiên, chấm muối tiêu chanh — món nhanh gọn cho bữa tối bận rộn.",
+    "category": "fish",
+    "cookingMethods": [
+      "hap"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 10,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 95000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "tom-the",
+        "name": "Tôm thẻ",
+        "quantity": 300,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "sa",
+        "name": "Sả đập dập",
+        "quantity": 3,
+        "unit": "cây",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.5,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      },
+      {
+        "ingredientId": "chanh",
+        "name": "Chanh",
+        "quantity": 1,
+        "unit": "quả",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Xếp sả đập dập dưới đáy xửng hấp.",
+      "Rửa sạch tôm, xếp lên trên lớp sả.",
+      "Hấp lửa lớn 8-10 phút đến khi tôm chuyển màu đỏ cam.",
+      "Pha muối tiêu chanh chấm kèm khi dùng."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 1
+    },
+    "reheating": {
+      "method": "Hấp lại 2-3 phút hoặc dùng nguội trong hộp cơm"
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không khuyến khích cấp đông vì tôm đã chín dễ bở khi rã đông",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-calo"
+    ],
+    "mealPrepTags": [
+      "an-nhanh",
+      "hop-com"
+    ],
+    "mealPrepScore": 60,
+    "image": "assets/illustrations/fish-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "uc-ga-ap-chao-sot-chanh",
+    "slug": "uc-ga-ap-chao-sot-chanh",
+    "name": "Ức gà áp chảo sốt chanh",
+    "description": "Ức gà áp chảo vàng đều, sốt chanh chua nhẹ thanh mát — giàu đạm, ít béo, rất hợp cho người tập luyện.",
+    "category": "poultry",
+    "cookingMethods": [
+      "ap-chao"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 15,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 60000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "uc-ga",
+        "name": "Ức gà cắt miếng dày 2cm",
+        "quantity": 350,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "toi",
+        "name": "Tỏi băm",
+        "quantity": 2,
+        "unit": "tép",
+        "scalable": true
+      },
+      {
+        "ingredientId": "chanh",
+        "name": "Chanh vắt lấy nước",
+        "quantity": 1,
+        "unit": "quả",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.5,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      },
+      {
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Ức gà ướp muối tiêu 10 phút cho thấm.",
+      "Áp chảo lửa vừa mỗi mặt 5-6 phút đến khi vàng và chín tới.",
+      "Phi tỏi thơm, thêm nước cốt chanh, nước mắm, đun sôi nhẹ thành sốt sánh.",
+      "Rưới sốt lên ức gà khi dùng."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh, để riêng sốt nếu có thể",
+      "durationDays": 3
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo lửa nhỏ để thịt không bị khô"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Cấp đông ức gà đã áp chảo tối đa 1 tháng, sốt để riêng",
+      "thawing": "Rã đông ngăn mát qua đêm"
+    },
+    "substitutions": [
+      {
+        "original": "uc-ga",
+        "alternative": "dui-ga",
+        "note": "Đùi gà lóc xương thời gian áp chảo lâu hơn khoảng 2 phút"
+      }
+    ],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "meal-prep",
+      "dong-lanh-tot",
+      "hop-com"
+    ],
+    "mealPrepScore": 85,
+    "image": "assets/illustrations/chicken-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ga-kho-gung",
+    "slug": "ga-kho-gung",
+    "name": "Gà kho gừng",
+    "description": "Đùi gà kho gừng ấm nóng, đậm đà, thích hợp cho ngày trời lạnh và để dành ăn nhiều bữa.",
+    "category": "poultry",
+    "cookingMethods": [
+      "kho"
+    ],
+    "baseServings": 3,
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 75000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "dui-ga",
+        "name": "Đùi gà lóc xương cắt miếng",
+        "quantity": 500,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "gung",
+        "name": "Gừng thái sợi",
+        "quantity": 30,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím băm",
+        "quantity": 2,
+        "unit": "củ",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 2,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 1,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Ướp thịt gà với hành tím, một nửa lượng gừng và nước mắm 15 phút.",
+      "Áp chảo sơ thịt gà cho săn mặt.",
+      "Thêm nước xâm xấp, phần gừng còn lại, đun sôi rồi hạ lửa kho 25 phút.",
+      "Rắc tiêu, kho thêm đến khi nước sánh lại."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 3
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến khi nóng đều"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Cấp đông tối đa 1 tháng",
+      "thawing": "Rã đông ngăn mát qua đêm"
+    },
+    "substitutions": [
+      {
+        "original": "dui-ga",
+        "alternative": "ga-ta",
+        "note": "Gà ta chặt miếng kho lâu hơn khoảng 10 phút"
+      }
+    ],
+    "healthTags": [
+      "giau-protein"
+    ],
+    "mealPrepTags": [
+      "meal-prep",
+      "dong-lanh-tot",
+      "hop-com"
+    ],
+    "mealPrepScore": 87,
+    "image": "assets/illustrations/chicken-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ga-hap-la-chanh",
+    "slug": "ga-hap-la-chanh",
+    "name": "Gà hấp lá chanh",
+    "description": "Gà ta hấp giữ nguyên vị ngọt thịt, thơm lá chanh, không dầu mỡ — món thanh đạm dễ kết hợp nhiều món ăn kèm.",
+    "category": "poultry",
+    "cookingMethods": [
+      "hap"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "difficulty": "medium",
+    "estimatedCost": {
+      "amount": 130000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "ga-ta",
+        "name": "Gà ta chặt miếng",
+        "quantity": 700,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "gung",
+        "name": "Gừng đập dập",
+        "quantity": 20,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "sa",
+        "name": "Sả đập dập",
+        "quantity": 2,
+        "unit": "cây",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.5,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Ướp gà với nước mắm, tiêu trong 15 phút.",
+      "Xếp gừng, sả dưới đáy xửng hấp, đặt gà lên trên.",
+      "Hấp lửa lớn 25-30 phút đến khi gà chín đều.",
+      "Xé hoặc chặt miếng vừa ăn, dùng nóng."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hấp lại 5 phút hoặc dùng nguội chấm muối tiêu chanh"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Cấp đông thịt đã hấp tối đa 3 tuần",
+      "thawing": "Rã đông ngăn mát qua đêm"
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "meal-prep",
+      "hop-com"
+    ],
+    "mealPrepScore": 70,
+    "image": "assets/illustrations/chicken-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "canh-ga-nau-nam",
+    "slug": "canh-ga-nau-nam",
+    "name": "Canh gà nấu nấm",
+    "description": "Canh gà thanh ngọt nấu cùng nấm hương tươi, ấm bụng và nhẹ nhàng — hợp dùng chung với cơm gạo lứt.",
+    "category": "poultry",
+    "cookingMethods": [
+      "canh"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 95000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "dui-ga",
+        "name": "Đùi gà lóc xương cắt miếng",
+        "quantity": 300,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "nam-huong-tuoi",
+        "name": "Nấm hương tươi",
+        "quantity": 150,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-la",
+        "name": "Hành lá cắt khúc",
+        "quantity": 2,
+        "unit": "nhánh",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.5,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Chần sơ thịt gà cho sạch bọt, rửa lại với nước.",
+      "Đun 1 lít nước, cho thịt gà vào ninh 15 phút đến khi mềm.",
+      "Thêm nấm hương, nấu thêm 8-10 phút.",
+      "Nêm nước mắm, tiêu, rắc hành lá trước khi tắt bếp."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm nóng lại trên bếp đến khi sôi nhẹ"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Cấp đông tối đa 3 tuần, tránh cấp đông nếu đã thêm hành lá tươi",
+      "thawing": "Rã đông ngăn mát qua đêm"
+    },
+    "substitutions": [
+      {
+        "original": "nam-huong-tuoi",
+        "alternative": "nam-rom",
+        "note": "Nấm rơm cũng nấu canh ngọt nước tương tự"
+      }
+    ],
+    "healthTags": [
+      "giau-protein",
+      "it-natri"
+    ],
+    "mealPrepTags": [
+      "meal-prep"
+    ],
+    "mealPrepScore": 65,
+    "image": "assets/illustrations/chicken-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ga-xao-sa-ot",
+    "slug": "ga-xao-sa-ot",
+    "name": "Gà xào sả ớt",
+    "description": "Ức gà xào nhanh cùng sả ớt thơm nồng, đậm vị, tốn ít thời gian và rất hợp mang cơm trưa.",
+    "category": "poultry",
+    "cookingMethods": [
+      "xao"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 65000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "uc-ga",
+        "name": "Ức gà thái miếng mỏng",
+        "quantity": 300,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "sa",
+        "name": "Sả băm",
+        "quantity": 2,
+        "unit": "cây",
+        "scalable": true
+      },
+      {
+        "ingredientId": "ot",
+        "name": "Ớt thái lát",
+        "quantity": 1,
+        "unit": "trái",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 1.5,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Ướp thịt gà với một nửa sả băm và nước mắm 10 phút.",
+      "Làm nóng dầu, phi sả ớt còn lại cho thơm.",
+      "Cho gà vào xào lửa lớn 6-8 phút đến khi chín vàng.",
+      "Nêm lại vừa ăn, tắt bếp."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo lửa lớn trong 2-3 phút"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Cấp đông tối đa 3 tuần",
+      "thawing": "Rã đông ngăn mát qua đêm"
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "meal-prep",
+      "hop-com",
+      "an-nhanh"
+    ],
+    "mealPrepScore": 80,
+    "image": "assets/illustrations/chicken-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "thit-luoc-cham-mam-chua-ngot",
+    "slug": "thit-luoc-cham-mam-chua-ngot",
+    "name": "Thịt heo luộc chấm mắm chua ngọt",
+    "description": "Thịt ba rọi luộc chín tới, thái lát mỏng, chấm nước mắm chua ngọt tỏi ớt — món kinh điển, dễ ăn cùng rau sống.",
+    "category": "pork",
+    "cookingMethods": [
+      "luoc"
+    ],
+    "baseServings": 3,
+    "prepMinutes": 5,
+    "cookMinutes": 30,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 85000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "thit-ba-roi",
+        "name": "Thịt ba rọi nguyên khối",
+        "quantity": 400,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "gung",
+        "name": "Gừng đập dập",
+        "quantity": 15,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím",
+        "quantity": 1,
+        "unit": "củ",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm pha chấm",
+        "quantity": 3,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "toi",
+        "name": "Tỏi băm cho nước chấm",
+        "quantity": 2,
+        "unit": "tép",
+        "scalable": true
+      },
+      {
+        "ingredientId": "ot",
+        "name": "Ớt băm cho nước chấm",
+        "quantity": 1,
+        "unit": "trái",
+        "scalable": true
+      },
+      {
+        "ingredientId": "chanh",
+        "name": "Chanh vắt cho nước chấm",
+        "quantity": 1,
+        "unit": "quả",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Luộc thịt cùng gừng, hành tím trong nước sôi khoảng 25-30 phút đến khi chín.",
+      "Vớt thịt ngâm ngay vào nước đá để thịt săn và dễ thái.",
+      "Pha nước mắm, tỏi ớt băm, nước cốt chanh thành nước chấm chua ngọt.",
+      "Thái thịt lát mỏng, dùng kèm nước chấm và rau sống."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh, để riêng nước chấm",
+      "durationDays": 3
+    },
+    "reheating": {
+      "method": "Có thể dùng lạnh hoặc hấp lại vài phút cho ấm"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Cấp đông nguyên khối thịt đã luộc tối đa 1 tháng, thái lát sau khi rã đông",
+      "thawing": "Rã đông ngăn mát qua đêm"
+    },
+    "substitutions": [
+      {
+        "original": "thit-ba-roi",
+        "alternative": "thit-heo-nac-vai",
+        "note": "Thịt nạc vai ít béo hơn, luộc thời gian tương tự"
+      }
+    ],
+    "healthTags": [
+      "giau-protein"
+    ],
+    "mealPrepTags": [
+      "meal-prep",
+      "dong-lanh-tot"
+    ],
+    "mealPrepScore": 78,
+    "image": "assets/illustrations/pork-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "suon-non-ham-bi-do",
+    "slug": "suon-non-ham-bi-do",
+    "name": "Sườn non hầm bí đỏ",
+    "description": "Sườn non hầm mềm cùng bí đỏ ngọt bùi, nước dùng đậm đà — món ấm bụng thích hợp cho cả nhà.",
+    "category": "pork",
+    "cookingMethods": [
+      "ham"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 45,
+    "difficulty": "medium",
+    "estimatedCost": {
+      "amount": 140000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "suon-non",
+        "name": "Sườn non chặt khúc",
+        "quantity": 500,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "bi-do",
+        "name": "Bí đỏ gọt vỏ cắt khúc",
+        "quantity": 400,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím băm",
+        "quantity": 2,
+        "unit": "củ",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-la",
+        "name": "Hành lá cắt khúc",
+        "quantity": 2,
+        "unit": "nhánh",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 2,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.5,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Chần sườn qua nước sôi cho sạch bọt, rửa lại.",
+      "Phi thơm hành tím, cho sườn vào xào săn.",
+      "Đổ nước xâm xấp, hầm lửa nhỏ 30 phút đến khi sườn mềm.",
+      "Cho bí đỏ vào hầm thêm 10-12 phút đến khi bí chín mềm nhưng không nát.",
+      "Nêm nước mắm, tiêu, rắc hành lá."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 3
+    },
+    "reheating": {
+      "method": "Hâm nóng lại trên bếp đến khi sôi nhẹ, tránh khuấy mạnh làm nát bí"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Cấp đông tối đa 1 tháng, bí đỏ có thể mềm hơn sau rã đông",
+      "thawing": "Rã đông ngăn mát qua đêm"
+    },
+    "substitutions": [
+      {
+        "original": "bi-do",
+        "alternative": "bi-xanh",
+        "note": "Bí xanh hầm nhanh hơn khoảng 5 phút"
+      }
+    ],
+    "healthTags": [
+      "giau-protein",
+      "giau-chat-xo"
+    ],
+    "mealPrepTags": [
+      "meal-prep",
+      "dong-lanh-tot"
+    ],
+    "mealPrepScore": 82,
+    "image": "assets/illustrations/pork-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "thit-heo-xao-cai-thia",
+    "slug": "thit-heo-xao-cai-thia",
+    "name": "Thịt heo xào cải thìa",
+    "description": "Thịt heo nạc xào nhanh cùng cải thìa giòn ngọt, ít dầu mỡ, phù hợp bữa cơm hằng ngày.",
+    "category": "pork",
+    "cookingMethods": [
+      "xao"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 10,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 70000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "thit-heo-nac-vai",
+        "name": "Thịt heo nạc vai thái mỏng",
+        "quantity": 250,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "cai-thia",
+        "name": "Cải thìa cắt khúc",
+        "quantity": 300,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "toi",
+        "name": "Tỏi băm",
+        "quantity": 2,
+        "unit": "tép",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.3,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Ướp thịt với chút nước mắm và tiêu 10 phút.",
+      "Làm nóng dầu, phi tỏi thơm, cho thịt vào xào săn.",
+      "Cho cải thìa vào xào lửa lớn 3-4 phút đến khi vừa chín tới, còn độ giòn.",
+      "Nêm lại vừa ăn, tắt bếp ngay để rau không bị nhũn."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm nhanh bằng chảo lửa lớn 1-2 phút để rau không bị mềm quá"
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không khuyến khích cấp đông vì rau cải dễ bị úng nước khi rã đông",
+      "thawing": ""
+    },
+    "substitutions": [
+      {
+        "original": "cai-thia",
+        "alternative": "cai-bo-xoi",
+        "note": "Cải bó xôi xào chín nhanh hơn, chỉ cần 1-2 phút"
+      }
+    ],
+    "healthTags": [
+      "giau-protein",
+      "giau-chat-xo"
+    ],
+    "mealPrepTags": [
+      "an-nhanh"
+    ],
+    "mealPrepScore": 50,
+    "image": "assets/illustrations/pork-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "bo-xao-bong-cai-xanh",
+    "slug": "bo-xao-bong-cai-xanh",
+    "name": "Bò xào bông cải xanh",
+    "description": "Thịt bò xào lửa lớn giữ độ mềm, bông cải xanh giòn ngọt — món giàu đạm và sắt, tốt cho bữa tối nhanh gọn.",
+    "category": "beef",
+    "cookingMethods": [
+      "xao"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 10,
+    "difficulty": "medium",
+    "estimatedCost": {
+      "amount": 110000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "thit-bo-than",
+        "name": "Thịt bò thăn thái mỏng",
+        "quantity": 250,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "bong-cai-xanh",
+        "name": "Bông cải xanh cắt nhỏ",
+        "quantity": 300,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "toi",
+        "name": "Tỏi băm",
+        "quantity": 2,
+        "unit": "tép",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 1.5,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.3,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Ướp thịt bò với một nửa nước tương và tiêu 10 phút.",
+      "Chần sơ bông cải xanh trong nước sôi 1 phút, vớt ra để ráo.",
+      "Phi tỏi thơm, xào thịt bò lửa lớn 2 phút cho vừa chín tới, gắp ra.",
+      "Xào bông cải xanh 2 phút, cho thịt bò lại vào, nêm nước tương còn lại, đảo đều rồi tắt bếp."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm nhanh bằng chảo lửa lớn để thịt bò không bị dai"
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không khuyến khích cấp đông vì thịt bò xào tái dễ bị dai khi rã đông",
+      "thawing": ""
+    },
+    "substitutions": [
+      {
+        "original": "thit-bo-than",
+        "alternative": "bap-bo",
+        "note": "Bắp bò cần thái mỏng hơn để không bị dai"
+      }
+    ],
+    "healthTags": [
+      "giau-protein",
+      "giau-sat",
+      "ho-tro-ldl"
+    ],
+    "mealPrepTags": [
+      "an-nhanh",
+      "hop-com"
+    ],
+    "mealPrepScore": 55,
+    "image": "assets/illustrations/beef-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "bo-ham-bi-do-ca-rot",
+    "slug": "bo-ham-bi-do-ca-rot",
+    "name": "Bò hầm bí đỏ cà rốt",
+    "description": "Bắp bò hầm mềm cùng bí đỏ và cà rốt ngọt tự nhiên, nước dùng sánh đậm — món trữ tủ lạnh ăn được nhiều bữa.",
+    "category": "beef",
+    "cookingMethods": [
+      "ham"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 60,
+    "difficulty": "medium",
+    "estimatedCost": {
+      "amount": 180000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "bap-bo",
+        "name": "Bắp bò cắt khối",
+        "quantity": 500,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "ca-rot",
+        "name": "Cà rốt cắt khúc",
+        "quantity": 200,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "bi-do",
+        "name": "Bí đỏ cắt khúc",
+        "quantity": 200,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím băm",
+        "quantity": 2,
+        "unit": "củ",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 2,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.5,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Chần sơ bắp bò cho sạch bọt, rửa lại với nước.",
+      "Phi thơm hành tím, cho bò vào xào săn với nước mắm.",
+      "Đổ nước ngập thịt, hầm lửa nhỏ 45 phút đến khi bò mềm.",
+      "Cho cà rốt và bí đỏ vào hầm thêm 12-15 phút.",
+      "Nêm lại vừa ăn, rắc tiêu trước khi tắt bếp."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 3
+    },
+    "reheating": {
+      "method": "Hâm nóng lại trên bếp lửa nhỏ đến khi sôi nhẹ"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Cấp đông tối đa 1 tháng, rau củ có thể mềm hơn sau rã đông",
+      "thawing": "Rã đông ngăn mát qua đêm"
+    },
+    "substitutions": [
+      {
+        "original": "bap-bo",
+        "alternative": "thit-bo-than",
+        "note": "Thịt bò thăn hầm nhanh hơn khoảng 15 phút"
+      }
+    ],
+    "healthTags": [
+      "giau-protein",
+      "giau-sat",
+      "giau-chat-xo"
+    ],
+    "mealPrepTags": [
+      "meal-prep",
+      "dong-lanh-tot"
+    ],
+    "mealPrepScore": 86,
+    "image": "assets/illustrations/beef-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "dau-hu-sot-nam",
+    "slug": "dau-hu-sot-nam",
+    "name": "Đậu hũ sốt nấm",
+    "description": "Đậu hũ chiên sơ áp chảo sốt cùng nấm hương và nước tương, món chay đậm đà thân thiện với gan.",
+    "category": "tofu",
+    "cookingMethods": [
+      "kho"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 15,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 40000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "dau-hu",
+        "name": "Đậu hũ cắt miếng vuông",
+        "quantity": 2,
+        "unit": "miếng",
+        "scalable": true
+      },
+      {
+        "ingredientId": "nam-huong-tuoi",
+        "name": "Nấm hương tươi thái lát",
+        "quantity": 150,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím băm",
+        "quantity": 1,
+        "unit": "củ",
+        "scalable": true
+      },
+      {
+        "ingredientId": "toi",
+        "name": "Tỏi băm",
+        "quantity": 1,
+        "unit": "tép",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 2,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.3,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Áp chảo đậu hũ với ít dầu đến khi vàng nhẹ các mặt, gắp ra.",
+      "Phi thơm hành tỏi, cho nấm hương vào xào mềm.",
+      "Thêm nước tương, chút nước, đun sôi nhẹ thành sốt.",
+      "Cho đậu hũ vào, rim nhỏ lửa 5 phút cho thấm sốt, rắc tiêu."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm nóng lại bằng chảo lửa nhỏ để đậu không bị nát"
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không khuyến khích cấp đông vì đậu hũ dễ đổi kết cấu khi rã đông",
+      "thawing": ""
+    },
+    "substitutions": [
+      {
+        "original": "nam-huong-tuoi",
+        "alternative": "nam-rom",
+        "note": "Nấm rơm cũng hợp sốt nước tương tương tự"
+      }
+    ],
+    "healthTags": [
+      "ho-tro-gan",
+      "giau-protein"
+    ],
+    "mealPrepTags": [
+      "meal-prep",
+      "hop-com"
+    ],
+    "mealPrepScore": 68,
+    "image": "assets/illustrations/tofu-egg-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "dau-hu-ap-chao-sa-ot",
+    "slug": "dau-hu-ap-chao-sa-ot",
+    "name": "Đậu hũ áp chảo sả ớt",
+    "description": "Đậu hũ non áp chảo giòn ngoài mềm trong, thơm sả ớt cay nhẹ — món chay nhanh gọn, giàu đạm thực vật.",
+    "category": "tofu",
+    "cookingMethods": [
+      "ap-chao"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 35000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "dau-hu-non",
+        "name": "Đậu hũ non cắt miếng",
+        "quantity": 2,
+        "unit": "hộp",
+        "scalable": true
+      },
+      {
+        "ingredientId": "sa",
+        "name": "Sả băm",
+        "quantity": 2,
+        "unit": "cây",
+        "scalable": true
+      },
+      {
+        "ingredientId": "ot",
+        "name": "Ớt băm",
+        "quantity": 1,
+        "unit": "trái",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 1.5,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 1.5,
+        "unit": "muỗng canh",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Đậu hũ non thấm ráo nước, áp chảo lửa vừa đến khi vàng nhẹ hai mặt.",
+      "Gắp đậu ra, phi sả ớt trong dầu còn lại cho thơm.",
+      "Cho nước tương vào, đảo nhanh tay.",
+      "Cho đậu vào đảo nhẹ để áo đều sốt, tắt bếp ngay."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 1
+    },
+    "reheating": {
+      "method": "Hâm nhẹ bằng chảo lửa nhỏ, tránh đảo mạnh làm nát đậu"
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không cấp đông vì đậu hũ non rất dễ vỡ kết cấu",
+      "thawing": ""
+    },
+    "substitutions": [
+      {
+        "original": "dau-hu-non",
+        "alternative": "dau-hu",
+        "note": "Đậu hũ thường sẽ chắc hơn, áp chảo lâu thêm 2 phút"
+      }
+    ],
+    "healthTags": [
+      "ho-tro-gan",
+      "giau-protein"
+    ],
+    "mealPrepTags": [
+      "an-nhanh"
+    ],
+    "mealPrepScore": 40,
+    "image": "assets/illustrations/tofu-egg-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "canh-dau-hu-ca-chua",
+    "slug": "canh-dau-hu-ca-chua",
+    "name": "Canh đậu hũ cà chua",
+    "description": "Canh chay thanh mát, vị chua ngọt tự nhiên từ cà chua, nấu nhanh và dễ ăn cùng mọi món mặn.",
+    "category": "tofu",
+    "cookingMethods": [
+      "canh"
+    ],
+    "baseServings": 3,
+    "prepMinutes": 10,
+    "cookMinutes": 15,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 30000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "dau-hu",
+        "name": "Đậu hũ cắt miếng vuông nhỏ",
+        "quantity": 2,
+        "unit": "miếng",
+        "scalable": true
+      },
+      {
+        "ingredientId": "ca-chua",
+        "name": "Cà chua bổ múi cau",
+        "quantity": 2,
+        "unit": "quả",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-la",
+        "name": "Hành lá cắt khúc",
+        "quantity": 2,
+        "unit": "nhánh",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.3,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Xào sơ cà chua cho ra nước và mềm.",
+      "Đổ nước vào đun sôi.",
+      "Cho đậu hũ vào nấu nhẹ tay 5 phút để đậu không vỡ.",
+      "Nêm nước mắm, rắc hành lá, tắt bếp."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm nóng lại trên bếp đến khi sôi nhẹ"
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không khuyến khích cấp đông vì đậu hũ và cà chua dễ đổi kết cấu",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "ho-tro-gan",
+      "it-natri"
+    ],
+    "mealPrepTags": [
+      "an-nhanh"
+    ],
+    "mealPrepScore": 45,
+    "image": "assets/illustrations/tofu-egg-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "trung-hap-thit-bam",
+    "slug": "trung-hap-thit-bam",
+    "name": "Trứng hấp thịt băm",
+    "description": "Trứng hấp mềm mịn hòa cùng thịt băm và nấm hương, món quen thuộc dễ ăn cho cả gia đình.",
+    "category": "egg",
+    "cookingMethods": [
+      "hap"
+    ],
+    "baseServings": 3,
+    "prepMinutes": 10,
+    "cookMinutes": 15,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 45000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "trung-ga",
+        "name": "Trứng gà",
+        "quantity": 4,
+        "unit": "quả",
+        "scalable": true
+      },
+      {
+        "ingredientId": "thit-heo-xay",
+        "name": "Thịt heo xay",
+        "quantity": 150,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "nam-huong-tuoi",
+        "name": "Nấm hương băm nhỏ",
+        "quantity": 50,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-la",
+        "name": "Hành lá cắt nhỏ",
+        "quantity": 1,
+        "unit": "nhánh",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.3,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Trộn thịt băm với nấm hương, nêm chút nước mắm.",
+      "Đánh tan trứng, trộn đều với hỗn hợp thịt.",
+      "Đổ vào tô chịu nhiệt, hấp cách thủy lửa vừa 12-15 phút đến khi đông đặc.",
+      "Rắc hành lá và tiêu lên trên trước khi dùng."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hấp lại 3-5 phút hoặc dùng lò vi sóng công suất thấp"
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không khuyến khích cấp đông vì kết cấu trứng hấp dễ bị tách nước",
+      "thawing": ""
+    },
+    "substitutions": [
+      {
+        "original": "thit-heo-xay",
+        "alternative": "thit-heo-nac-vai",
+        "note": "Có thể băm nhỏ thịt nạc vai thay thịt xay sẵn"
+      }
+    ],
+    "healthTags": [
+      "giau-protein"
+    ],
+    "mealPrepTags": [
+      "meal-prep",
+      "hop-com"
+    ],
+    "mealPrepScore": 72,
+    "image": "assets/illustrations/tofu-egg-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "trung-ap-chao-ca-chua",
+    "slug": "trung-ap-chao-ca-chua",
+    "name": "Trứng áp chảo cà chua",
+    "description": "Trứng áp chảo mềm béo quyện cùng cà chua chín mọng, món quen thuộc nấu trong 10 phút.",
+    "category": "egg",
+    "cookingMethods": [
+      "ap-chao"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 25000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "trung-ga",
+        "name": "Trứng gà",
+        "quantity": 3,
+        "unit": "quả",
+        "scalable": true
+      },
+      {
+        "ingredientId": "ca-chua",
+        "name": "Cà chua thái múi cau",
+        "quantity": 2,
+        "unit": "quả",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-la",
+        "name": "Hành lá cắt nhỏ",
+        "quantity": 1,
+        "unit": "nhánh",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 0.5,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Xào cà chua với chút dầu đến khi mềm và ra nước.",
+      "Đánh tan trứng cùng hành lá và chút nước mắm.",
+      "Đổ trứng vào chảo cà chua, áp chảo lửa vừa đến khi trứng chín tới.",
+      "Lật nhẹ, chín đều hai mặt rồi tắt bếp."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 1
+    },
+    "reheating": {
+      "method": "Hâm nhanh bằng lò vi sóng hoặc dùng nguội trong hộp cơm"
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không cấp đông vì trứng chín dễ bị dai và ra nước",
+      "thawing": ""
+    },
+    "substitutions": [
+      {
+        "original": "trung-ga",
+        "alternative": "trung-vit",
+        "note": "Trứng vịt béo hơn, giảm bớt dầu khi áp chảo"
+      }
+    ],
+    "healthTags": [
+      "giau-protein"
+    ],
+    "mealPrepTags": [
+      "an-nhanh",
+      "hop-com"
+    ],
+    "mealPrepScore": 48,
+    "image": "assets/illustrations/tofu-egg-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "canh-bi-do-nau-tom",
+    "slug": "canh-bi-do-nau-tom",
+    "name": "Canh bí đỏ nấu tôm",
+    "description": "Canh bí đỏ ngọt bùi nấu cùng tôm tươi, nước dùng thanh nhẹ, hợp cho bữa cơm hằng ngày.",
+    "category": "vegetable",
+    "cookingMethods": [
+      "canh"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 70000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "bi-do",
+        "name": "Bí đỏ gọt vỏ cắt miếng",
+        "quantity": 400,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tom-the",
+        "name": "Tôm thẻ bóc vỏ băm nhỏ",
+        "quantity": 150,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-la",
+        "name": "Hành lá cắt khúc",
+        "quantity": 2,
+        "unit": "nhánh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím băm",
+        "quantity": 1,
+        "unit": "củ",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.3,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Phi thơm hành tím, cho tôm băm vào xào săn.",
+      "Đổ nước vào đun sôi.",
+      "Cho bí đỏ vào nấu 12-15 phút đến khi mềm.",
+      "Nêm nước mắm, rắc hành lá và tiêu trước khi tắt bếp."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm nóng lại trên bếp đến khi sôi nhẹ"
+    },
+    "freezing": {
+      "freezable": true,
+      "instructions": "Cấp đông tối đa 3 tuần, bí có thể mềm hơn sau rã đông",
+      "thawing": "Rã đông ngăn mát qua đêm"
+    },
+    "substitutions": [
+      {
+        "original": "tom-the",
+        "alternative": "thit-heo-xay",
+        "note": "Có thể thay tôm bằng thịt băm nếu không có sẵn"
+      }
+    ],
+    "healthTags": [
+      "giau-chat-xo",
+      "it-calo"
+    ],
+    "mealPrepTags": [
+      "meal-prep"
+    ],
+    "mealPrepScore": 74,
+    "image": "assets/illustrations/vegetable-soup-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "salad-dua-leo-ca-rot-chanh-toi",
+    "slug": "salad-dua-leo-ca-rot-chanh-toi",
+    "name": "Salad dưa leo cà rốt trộn chanh tỏi",
+    "description": "Salad tươi mát, giòn giòn từ dưa leo và cà rốt, trộn nước sốt chanh tỏi chua nhẹ — ăn kèm món chính hoặc mang cơm trưa.",
+    "category": "vegetable",
+    "cookingMethods": [
+      "salad"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 0,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 20000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "dua-leo",
+        "name": "Dưa leo bào sợi",
+        "quantity": 200,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "ca-rot",
+        "name": "Cà rốt bào sợi",
+        "quantity": 100,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "toi",
+        "name": "Tỏi băm",
+        "quantity": 1,
+        "unit": "tép",
+        "scalable": true
+      },
+      {
+        "ingredientId": "chanh",
+        "name": "Chanh vắt lấy nước",
+        "quantity": 1,
+        "unit": "quả",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 0.5,
+        "unit": "muỗng canh",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Trộn dưa leo và cà rốt bào sợi trong tô lớn.",
+      "Pha nước sốt gồm nước cốt chanh, tỏi băm, nước mắm và dầu canola.",
+      "Rưới sốt lên rau, trộn đều.",
+      "Để 5 phút cho ngấm rồi dùng ngay để giữ độ giòn."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh, nên trộn sốt ngay trước khi ăn",
+      "durationDays": 1
+    },
+    "reheating": {
+      "method": "Không cần hâm nóng, dùng lạnh"
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không cấp đông vì rau sống sẽ mất độ giòn",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "it-calo",
+      "giau-chat-xo",
+      "ho-tro-ldl"
+    ],
+    "mealPrepTags": [
+      "an-nhanh",
+      "hop-com"
+    ],
+    "mealPrepScore": 42,
+    "image": "assets/illustrations/vegetable-soup-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "rau-muong-xao-toi",
+    "slug": "rau-muong-xao-toi",
+    "name": "Rau muống xào tỏi",
+    "description": "Rau muống xào tỏi giòn xanh, đơn giản mà đưa cơm, món rau quen thuộc trong mâm cơm Việt.",
+    "category": "vegetable",
+    "cookingMethods": [
+      "xao"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 6,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 15000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "rau-muong",
+        "name": "Rau muống nhặt cọng, cắt khúc",
+        "quantity": 300,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "toi",
+        "name": "Tỏi băm",
+        "quantity": 3,
+        "unit": "tép",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      },
+      {
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 1,
+        "unit": "muỗng canh",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Làm nóng dầu, phi tỏi thơm vàng.",
+      "Cho rau muống vào, xào lửa lớn liên tục tay.",
+      "Nêm nước mắm, xào thêm 1-2 phút đến khi rau vừa chín tới.",
+      "Tắt bếp ngay để giữ màu xanh và độ giòn."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh, nên ăn trong ngày để giữ độ giòn",
+      "durationDays": 1
+    },
+    "reheating": {
+      "method": "Không khuyến khích hâm lại nhiều, dùng nguội hoặc hâm rất nhanh"
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không cấp đông vì rau lá xanh sẽ bị úng nước",
+      "thawing": ""
+    },
+    "substitutions": [
+      {
+        "original": "rau-muong",
+        "alternative": "cai-bo-xoi",
+        "note": "Cải bó xôi xào tỏi cũng nhanh và ngon tương tự"
+      }
+    ],
+    "healthTags": [
+      "giau-chat-xo",
+      "it-natri"
+    ],
+    "mealPrepTags": [
+      "an-nhanh"
+    ],
+    "mealPrepScore": 30,
+    "image": "assets/illustrations/vegetable-soup-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "bong-cai-xanh-luoc-cham-trung",
+    "slug": "bong-cai-xanh-luoc-cham-trung",
+    "name": "Bông cải xanh luộc chấm trứng",
+    "description": "Bông cải xanh luộc giòn ngọt, dùng kèm trứng luộc lòng đào chấm muối tiêu chanh — món rau đơn giản, giàu chất xơ.",
+    "category": "vegetable",
+    "cookingMethods": [
+      "luoc"
+    ],
+    "baseServings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 30000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "ingredients": [
+      {
+        "ingredientId": "bong-cai-xanh",
+        "name": "Bông cải xanh cắt miếng vừa",
+        "quantity": 300,
+        "unit": "g",
+        "scalable": true
+      },
+      {
+        "ingredientId": "trung-ga",
+        "name": "Trứng gà",
+        "quantity": 2,
+        "unit": "quả",
+        "scalable": true
+      },
+      {
+        "ingredientId": "chanh",
+        "name": "Chanh",
+        "quantity": 1,
+        "unit": "quả",
+        "scalable": true
+      }
+    ],
+    "seasonings": [
+      {
+        "ingredientId": "tieu",
+        "name": "Tiêu xay",
+        "quantity": 0.3,
+        "unit": "muỗng cà phê",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      "Đun sôi nước, luộc trứng khoảng 7 phút để lòng đào rồi ngâm nước lạnh, bóc vỏ.",
+      "Luộc bông cải xanh trong nước sôi có chút muối khoảng 3-4 phút đến khi vừa chín tới.",
+      "Vớt bông cải ra, xả nhanh qua nước lạnh để giữ màu xanh.",
+      "Pha muối tiêu chanh, dùng kèm bông cải và trứng."
+    ],
+    "storage": {
+      "method": "Hộp kín, ngăn mát tủ lạnh, để riêng trứng",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Dùng lạnh hoặc hấp lại bông cải 2 phút"
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không khuyến khích cấp đông rau luộc và trứng",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-chat-xo",
+      "ho-tro-ldl",
+      "giau-protein"
+    ],
+    "mealPrepTags": [
+      "an-nhanh",
+      "hop-com"
+    ],
+    "mealPrepScore": 52,
+    "image": "assets/illustrations/vegetable-soup-cartoon.webp",
+    "status": "published"
+  }
+]

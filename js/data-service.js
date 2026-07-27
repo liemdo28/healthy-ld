@@ -1,0 +1,320 @@
+// Data loading, search, filter, sort and scaling logic — pure functions
+// wherever possible so they can be unit tested without a DOM/fetch.
+
+const cache = new Map();
+const DATA_VERSION = "v3";
+
+async function loadJSON(path) {
+  if (cache.has(path)) return cache.get(path);
+  const res = await fetch(`${path}?${DATA_VERSION}`);
+  if (!res.ok) throw new Error(`Không tải được dữ liệu: ${path} (${res.status})`);
+  const data = await res.json();
+  cache.set(path, data);
+  return data;
+}
+
+export function loadRecipes() {
+  return loadJSON("data/recipes.json");
+}
+export function loadIngredients() {
+  return loadJSON("data/ingredients.json");
+}
+export function loadPantrySeed() {
+  return loadJSON("data/pantry.json");
+}
+export function loadMealPlans() {
+  return loadJSON("data/meal-plans.json");
+}
+export function loadHealthTags() {
+  return loadJSON("data/health-tags.json");
+}
+export function loadKitchenReference() {
+  return loadJSON("data/kitchen-reference.json");
+}
+export function loadProjectProgress() {
+  return loadJSON("data/project-progress.json");
+}
+
+// ---------------------------------------------------------------------------
+// Label maps
+// ---------------------------------------------------------------------------
+export const CATEGORY_LABELS = {
+  fish: "Cá / Hải sản",
+  poultry: "Gà",
+  pork: "Heo",
+  beef: "Bò",
+  tofu: "Đậu hũ",
+  egg: "Trứng",
+  vegetable: "Rau / Canh / Salad",
+};
+
+export const METHOD_LABELS = {
+  kho: "Kho",
+  hap: "Hấp",
+  luoc: "Luộc",
+  "ap-chao": "Áp chảo",
+  xao: "Xào",
+  ham: "Hầm",
+  canh: "Canh",
+  salad: "Salad",
+};
+
+export const INGREDIENT_GROUP_LABELS = {
+  fish: "Cá / Hải sản",
+  poultry: "Gia cầm",
+  pork: "Heo",
+  beef: "Bò",
+  "tofu-egg": "Đậu hũ / Trứng",
+  vegetable: "Rau củ / Nấm",
+  "herb-spice": "Gia vị tươi",
+  "pantry-sauce": "Gia vị / Nước chấm",
+  "grain-starch": "Tinh bột",
+};
+
+export const DIFFICULTY_LABELS = {
+  easy: "Dễ",
+  medium: "Trung bình",
+  hard: "Khó",
+};
+
+export const AVAILABILITY_LABELS = {
+  "pho-bien": "Dễ mua — chợ/siêu thị nào cũng có",
+  "sieu-thi": "Cần siêu thị lớn hoặc cửa hàng chuyên",
+  "theo-mua": "Theo mùa",
+};
+
+const SHOPPING_CATEGORY_BY_GROUP = {
+  fish: "protein",
+  poultry: "protein",
+  pork: "protein",
+  beef: "protein",
+  "tofu-egg": "protein",
+  vegetable: "vegetable",
+  "herb-spice": "seasoning",
+  "pantry-sauce": "pantry",
+  "grain-starch": "pantry",
+};
+
+export const SHOPPING_CATEGORY_LABELS = {
+  protein: "Thịt / Cá / Trứng / Đậu",
+  vegetable: "Rau củ",
+  seasoning: "Gia vị",
+  pantry: "Pantry",
+  other: "Khác",
+};
+
+export function shoppingCategoryForIngredient(ingredient) {
+  if (!ingredient) return "other";
+  return SHOPPING_CATEGORY_BY_GROUP[ingredient.group] || "other";
+}
+
+// ---------------------------------------------------------------------------
+// Text search (Vietnamese diacritic-insensitive, case-insensitive)
+// ---------------------------------------------------------------------------
+export function normalizeText(str) {
+  if (!str) return "";
+  return str
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase()
+    .trim();
+}
+
+export function searchRecipes(recipes, query) {
+  const q = normalizeText(query);
+  if (!q) return recipes;
+  return recipes.filter((r) => {
+    const haystack = normalizeText(
+      [r.name, r.description, ...(r.healthTags || []), ...(r.mealPrepTags || [])].join(" ")
+    );
+    return haystack.includes(q);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Filtering / sorting
+// ---------------------------------------------------------------------------
+export function totalMinutes(recipe) {
+  return (recipe.prepMinutes || 0) + (recipe.cookMinutes || 0);
+}
+
+export function costTier(amountVnd) {
+  if (amountVnd < 50000) return "budget";
+  if (amountVnd <= 100000) return "moderate";
+  return "premium";
+}
+
+export const COST_TIER_LABELS = {
+  budget: "Tiết kiệm (< 50.000₫)",
+  moderate: "Vừa (50.000₫ – 100.000₫)",
+  premium: "Cao (> 100.000₫)",
+};
+
+export function filterRecipes(recipes, filters = {}) {
+  return recipes.filter((r) => {
+    if (filters.category && r.category !== filters.category) return false;
+    if (filters.method && !r.cookingMethods.includes(filters.method)) return false;
+    if (filters.timeMax && totalMinutes(r) > Number(filters.timeMax)) return false;
+    if (filters.costTier && costTier(r.estimatedCost.amount) !== filters.costTier) return false;
+    if (filters.healthTag && !(r.healthTags || []).includes(filters.healthTag)) return false;
+    if (filters.mealPrepTag && !(r.mealPrepTags || []).includes(filters.mealPrepTag)) return false;
+    if (filters.freezableOnly && !r.freezing?.freezable) return false;
+    if (filters.hopComOnly && !(r.mealPrepTags || []).includes("hop-com")) return false;
+    return true;
+  });
+}
+
+export function sortRecipes(recipes, sortKey = "name") {
+  const list = recipes.map((r, index) => ({ r, index }));
+  const cmp = {
+    name: (a, b) => a.r.name.localeCompare(b.r.name, "vi"),
+    time: (a, b) => totalMinutes(a.r) - totalMinutes(b.r),
+    cost: (a, b) => a.r.estimatedCost.amount - b.r.estimatedCost.amount,
+    mealPrepScore: (a, b) => (b.r.mealPrepScore || 0) - (a.r.mealPrepScore || 0),
+    newest: (a, b) => b.index - a.index,
+  }[sortKey] || ((a, b) => a.index - b.index);
+  return list.sort(cmp).map((x) => x.r);
+}
+
+// ---------------------------------------------------------------------------
+// Serving scaler
+// ---------------------------------------------------------------------------
+const FRACTION_SYMBOLS = [
+  [0.125, "⅛"],
+  [0.25, "¼"],
+  [0.333, "⅓"],
+  [0.5, "½"],
+  [0.667, "⅔"],
+  [0.75, "¾"],
+];
+
+export function formatQuantity(value) {
+  if (!isFinite(value)) return "0";
+  if (value <= 0) return "0";
+  const whole = Math.floor(value + 1e-9);
+  const frac = value - whole;
+  for (const [val, symbol] of FRACTION_SYMBOLS) {
+    if (Math.abs(frac - val) < 0.06) {
+      return whole > 0 ? `${whole}${symbol}` : symbol;
+    }
+  }
+  const rounded = Math.round(value * 100) / 100;
+  return String(rounded).replace(/\.0+$/, "").replace(/(\.\d)0$/, "$1");
+}
+
+export function scaleQuantity(quantity, baseServings, targetServings) {
+  if (!baseServings) return quantity;
+  return (quantity * targetServings) / baseServings;
+}
+
+export function scaleRecipeIngredients(recipe, targetServings) {
+  const scaleList = (list) =>
+    list.map((item) => {
+      if (item.scalable === false) return { ...item, scaledQuantity: item.quantity };
+      const scaled = scaleQuantity(item.quantity, recipe.baseServings, targetServings);
+      return { ...item, scaledQuantity: scaled };
+    });
+  return {
+    ingredients: scaleList(recipe.ingredients || []),
+    seasonings: scaleList(recipe.seasonings || []),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Shopping list aggregation
+// ---------------------------------------------------------------------------
+// Items: { ingredientId, name, quantity, unit, sourceRecipeIds: [] }
+export function aggregateShoppingItems(items) {
+  const map = new Map();
+  items.forEach((item) => {
+    const key = `${item.ingredientId || item.name}__${item.unit}`;
+    if (!map.has(key)) {
+      map.set(key, { ...item, quantity: 0, sourceRecipeIds: new Set() });
+    }
+    const entry = map.get(key);
+    entry.quantity += item.quantity;
+    (item.sourceRecipeIds || []).forEach((id) => entry.sourceRecipeIds.add(id));
+  });
+  return Array.from(map.values()).map((entry) => ({
+    ...entry,
+    sourceRecipeIds: Array.from(entry.sourceRecipeIds),
+  }));
+}
+
+export function buildShoppingItemsFromPlanner(planner, recipes) {
+  const raw = [];
+  (planner?.days || []).forEach((day) => {
+    [day.dinner, day.lunchNextDay].forEach((slot) => {
+      if (!slot || !slot.recipeId) return;
+      const recipe = recipes.find((r) => r.id === slot.recipeId);
+      if (!recipe) return;
+      const servings = slot.servings || recipe.baseServings;
+      const { ingredients, seasonings } = scaleRecipeIngredients(recipe, servings);
+      [...ingredients, ...seasonings].forEach((item) => {
+        raw.push({
+          ingredientId: item.ingredientId,
+          name: item.name,
+          quantity: Math.round(item.scaledQuantity * 100) / 100,
+          unit: item.unit,
+          sourceRecipeIds: [recipe.id],
+        });
+      });
+    });
+  });
+  return aggregateShoppingItems(raw);
+}
+
+// ---------------------------------------------------------------------------
+// Lookups
+// ---------------------------------------------------------------------------
+export function getRecipeById(recipes, id) {
+  return recipes.find((r) => r.id === id) || null;
+}
+
+export function getIngredientById(ingredients, id) {
+  return ingredients.find((i) => i.id === id) || null;
+}
+
+export function findRecipesByIngredient(recipes, ingredientId) {
+  return recipes.filter((r) =>
+    [...(r.ingredients || []), ...(r.seasonings || [])].some((i) => i.ingredientId === ingredientId)
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Date helpers (local time, no timezone drift)
+// ---------------------------------------------------------------------------
+export function todayISO() {
+  const d = new Date();
+  const tzOffsetMs = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - tzOffsetMs).toISOString().slice(0, 10);
+}
+
+export function addDaysISO(dateStr, n) {
+  const d = new Date(`${dateStr}T00:00:00`);
+  d.setDate(d.getDate() + n);
+  const tzOffsetMs = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - tzOffsetMs).toISOString().slice(0, 10);
+}
+
+export function formatDateVi(dateStr) {
+  const d = new Date(`${dateStr}T00:00:00`);
+  const days = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+  return `${days[d.getDay()]}, ${d.getDate().toString().padStart(2, "0")}/${(d.getMonth() + 1)
+    .toString()
+    .padStart(2, "0")}/${d.getFullYear()}`;
+}
+
+export function pantryStatus(item) {
+  if (item.quantity <= 0) return "het";
+  if (item.quantity <= item.minStock) return "sap-het";
+  return "du";
+}
+
+export const PANTRY_STATUS_LABELS = {
+  du: "Còn đủ",
+  "sap-het": "Sắp hết",
+  het: "Đã hết",
+};

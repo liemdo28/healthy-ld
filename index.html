@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — HVMPS | Healthy Vietnamese Kitchen OS</title>
+  <meta name="description" content="Tổng quan kế hoạch bữa ăn, công thức, danh sách mua sắm và pantry của bạn trên Healthy Vietnamese Meal Prep System.">
+  <link rel="canonical" href="https://healthy-ld.pages.dev/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dashboard — HVMPS">
+  <meta property="og:description" content="Tổng quan kế hoạch bữa ăn, công thức, danh sách mua sắm và pantry của bạn.">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:url" content="https://healthy-ld.pages.dev/index.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dashboard — HVMPS">
+  <meta name="twitter:description" content="Tổng quan kế hoạch bữa ăn, công thức, danh sách mua sắm và pantry của bạn.">
+  <meta name="theme-color" content="#4f9d74">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/variables.css?v=2">
+  <link rel="stylesheet" href="css/reset.css?v=2">
+  <link rel="stylesheet" href="css/layout.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+  <link rel="stylesheet" href="css/pages.css?v=2">
+  <link rel="stylesheet" href="css/responsive.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng, đến nội dung chính</a>
+  <div class="app-shell">
+    <aside class="app-sidebar" aria-label="Điều hướng chính">
+      <a href="index.html" class="app-header__brand" style="margin-bottom: var(--space-4);">
+        <span class="app-header__brand-mark" data-brand-icon></span>
+        <span>HVMPS</span>
+      </a>
+      <nav aria-label="Điều hướng trang">
+        <ul class="app-nav__list" data-sidebar-nav></ul>
+      </nav>
+    </aside>
+
+    <div class="flex-1" style="display:flex;flex-direction:column;min-width:0;">
+      <header class="app-header">
+        <button type="button" class="btn btn--icon btn--ghost app-header__menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Mở menu điều hướng">
+          <span data-menu-icon></span>
+        </button>
+        <a href="index.html" class="app-header__brand">
+          <span class="app-header__brand-mark" data-brand-icon></span>
+          <span>HVMPS</span>
+        </a>
+        <form class="app-header__search" data-header-search role="search">
+          <div class="search-input">
+            <span data-search-icon></span>
+            <label class="visually-hidden" for="header-search-input">Tìm công thức</label>
+            <input class="input" type="search" id="header-search-input" name="q" placeholder="Tìm công thức… (Ctrl+K)">
+          </div>
+        </form>
+        <div class="app-header__actions">
+          <div class="theme-toggle" role="group" aria-label="Chọn giao diện sáng/tối">
+            <button type="button" class="theme-toggle__btn" data-theme-btn="light" aria-pressed="false" aria-label="Sáng"><span data-theme-icon="sun"></span></button>
+            <button type="button" class="theme-toggle__btn" data-theme-btn="dark" aria-pressed="false" aria-label="Tối"><span data-theme-icon="moon"></span></button>
+            <button type="button" class="theme-toggle__btn" data-theme-btn="system" aria-pressed="false" aria-label="Theo hệ thống"><span data-theme-icon="laptop"></span></button>
+          </div>
+          <span class="data-status" data-status-pill></span>
+        </div>
+      </header>
+
+      <main id="main-content" class="app-main" tabindex="-1">
+        <div class="container" id="dashboard-region">
+          <div class="page-header">
+            <div>
+              <h1 class="page-header__title">Kitchen OS</h1>
+              <p class="page-header__subtitle">Bảng điều hành hôm nay: nấu gì, mua gì, pantry thiếu gì.</p>
+            </div>
+          </div>
+
+          <section class="kitchen-visual" aria-label="Không gian meal prep">
+            <img src="assets/illustrations/kitchen-os-cartoon.webp" alt="" width="960" height="640" decoding="async" fetchpriority="high">
+            <div class="kitchen-visual__content">
+              <p class="text-xs text-muted">Kitchen command</p>
+              <strong>Planner, shopping và pantry chung một nhịp.</strong>
+              <span class="text-sm text-muted">Ảnh hóa luồng chuẩn bị bữa để mở dashboard là thấy ngay trạng thái bếp.</span>
+            </div>
+          </section>
+
+          <section aria-label="Tóm tắt vận hành bếp" class="kitchen-command u-mb-4" id="kitchen-command">
+            <div class="card skeleton" style="height:176px;"></div>
+            <div class="card skeleton" style="height:176px;"></div>
+            <div class="card skeleton" style="height:176px;"></div>
+            <div class="card skeleton" style="height:176px;"></div>
+          </section>
+
+          <div class="grid grid--two-col">
+            <div class="stack">
+              <section class="card" aria-labelledby="today-plan-title">
+                <h2 id="today-plan-title">Agenda hôm nay</h2>
+                <div class="today-plan u-mt-4" id="today-plan"></div>
+              </section>
+
+              <section class="card" aria-labelledby="prep-flow-title">
+                <h2 id="prep-flow-title">Prep flow 72 giờ</h2>
+                <div class="prep-flow u-mt-4" id="prep-flow"></div>
+              </section>
+
+              <section class="card" aria-labelledby="next-cook-title">
+                <h2 id="next-cook-title">Món nên nấu tiếp</h2>
+                <p class="text-sm text-muted">Ưu tiên meal prep tốt, dễ mang hộp cơm và chưa xuất hiện trong kế hoạch.</p>
+                <div class="next-cook-list u-mt-4" id="recommended-recipes"></div>
+              </section>
+            </div>
+
+            <div class="stack">
+              <section class="card" aria-labelledby="ops-queue-title">
+                <h2 id="ops-queue-title">Việc cần xử lý</h2>
+                <div class="ops-queue u-mt-4" id="ops-queue"></div>
+              </section>
+
+              <section class="card" aria-labelledby="shopping-focus-title">
+                <h2 id="shopping-focus-title">Mua sắm ưu tiên</h2>
+                <div class="shopping-focus u-mt-4" id="shopping-focus"></div>
+              </section>
+
+              <section class="card" aria-labelledby="pantry-alerts-title">
+                <h2 id="pantry-alerts-title">Pantry alerts</h2>
+                <div class="pantry-alerts u-mt-4" id="pantry-alerts"></div>
+              </section>
+
+              <section class="card" aria-labelledby="progress-title">
+                <div class="cluster" style="justify-content: space-between;">
+                  <h2 id="progress-title">Tiến độ dự án</h2>
+                  <a class="text-sm" href="progress.html">Xem chi tiết</a>
+                </div>
+                <div class="u-mt-4" id="progress-summary"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" data-drawer-overlay></div>
+  <nav class="app-drawer" data-drawer id="mobile-drawer" inert aria-label="Điều hướng trang (di động)">
+    <div class="app-drawer__header">
+      <span class="app-header__brand"><span class="app-header__brand-mark" data-brand-icon></span>HVMPS</span>
+      <button type="button" class="btn btn--icon btn--ghost" data-drawer-close aria-label="Đóng menu"><span data-close-icon></span></button>
+    </div>
+    <ul class="app-nav__list" data-drawer-nav></ul>
+  </nav>
+
+  <nav class="bottom-nav" data-bottom-nav aria-label="Điều hướng nhanh (di động)"></nav>
+
+  <script type="module" src="js/app.js?v=3"></script>
+  <script type="module" src="js/dashboard.js?v=3"></script>
+</body>
+</html>

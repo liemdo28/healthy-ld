@@ -1,0 +1,63 @@
+{
+  "dataVersion": 1,
+  "lastUpdated": "2026-07-27",
+  "volumes": [
+    {
+      "id": "vol1-foundation",
+      "name": "Volume 1 — Foundation",
+      "description": "Data model, design system và kiến trúc nền tảng của website.",
+      "milestones": [
+        { "id": "v1-data-model", "title": "Thiết kế data model (recipes, ingredients, pantry, health tags)", "status": "done" },
+        { "id": "v1-design-system", "title": "Xây dựng design system (CSS variables, components)", "status": "done" },
+        { "id": "v1-core-js", "title": "Core JS modules (storage, data-service, ui)", "status": "done" },
+        { "id": "v1-nav-shell", "title": "Navigation shell + responsive layout", "status": "done" }
+      ]
+    },
+    {
+      "id": "vol2-14day-mealprep",
+      "name": "Volume 2 — 14-Day Meal Prep",
+      "description": "Meal planner, shopping list và pantry tracker.",
+      "milestones": [
+        { "id": "v2-planner-crud", "title": "Meal planner CRUD (7/14/30 ngày)", "status": "done" },
+        { "id": "v2-sample-plans", "title": "Kế hoạch mẫu 7 ngày và 14 ngày", "status": "done" },
+        { "id": "v2-shopping-list", "title": "Sinh danh sách mua sắm tự động từ planner", "status": "done" },
+        { "id": "v2-pantry", "title": "Pantry tracker với trạng thái tồn kho", "status": "done" }
+      ]
+    },
+    {
+      "id": "vol3-recipe-library",
+      "name": "Volume 3 — Recipe Library",
+      "description": "Kho công thức, tìm kiếm, lọc và trang chi tiết công thức.",
+      "milestones": [
+        { "id": "v3-min-recipes", "title": "Tối thiểu 24 công thức đầy đủ dữ liệu", "status": "done" },
+        { "id": "v3-search-filter", "title": "Tìm kiếm và lọc công thức (có dấu / không dấu)", "status": "done" },
+        { "id": "v3-recipe-detail", "title": "Trang chi tiết công thức với serving scaler 1-6 người", "status": "done" },
+        { "id": "v3-favorites", "title": "Yêu thích công thức lưu localStorage", "status": "done" }
+      ]
+    },
+    {
+      "id": "vol4-kitchen-reference",
+      "name": "Volume 4 — Kitchen Reference",
+      "description": "Cẩm nang tra cứu bếp: quy đổi, bảo quản, an toàn thực phẩm.",
+      "milestones": [
+        { "id": "v4-unit-conversion", "title": "Bảng quy đổi đơn vị và khẩu phần", "status": "done" },
+        { "id": "v4-storage-guides", "title": "Hướng dẫn bảo quản, rã đông, hâm nóng", "status": "done" },
+        { "id": "v4-food-safety", "title": "Food safety disclaimer và danh sách món không để qua đêm", "status": "done" },
+        { "id": "v4-4-jar-system", "title": "Hệ thống 4 hũ và checklist bếp tối giản", "status": "done" }
+      ]
+    },
+    {
+      "id": "website-pwa",
+      "name": "Website / PWA",
+      "description": "Hoàn thiện responsive, PWA, accessibility, test và deploy.",
+      "milestones": [
+        { "id": "wp-responsive", "title": "Responsive đầy đủ 320px trở lên, không overflow", "status": "done" },
+        { "id": "wp-pwa", "title": "PWA manifest + service worker + offline fallback", "status": "done" },
+        { "id": "wp-a11y", "title": "Accessibility pass (semantic HTML, keyboard, contrast)", "status": "done" },
+        { "id": "wp-seo", "title": "SEO metadata, sitemap, robots.txt cho tất cả trang", "status": "done" },
+        { "id": "wp-tests", "title": "Unit test + E2E test suite chạy pass", "status": "todo" },
+        { "id": "wp-deploy", "title": "Cấu hình Cloudflare Pages (_headers, _redirects) sẵn sàng deploy", "status": "done" }
+      ]
+    }
+  ]
+}

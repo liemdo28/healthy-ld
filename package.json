@@ -1,0 +1,29 @@
+{
+  "name": "healthy-ld",
+  "version": "1.0.0",
+  "description": "Healthy Vietnamese Kitchen OS — meal prep planner, shopping list, pantry tracker (static site, no backend)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 8080",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "audit:a11y": "playwright test tests/e2e/accessibility.spec.js",
+    "audit:lighthouse": "node tests/lighthouse.mjs",
+    "lint": "eslint js tests",
+    "validate:json": "node tests/validate-json.mjs",
+    "validate:links": "node tests/validate-links.mjs",
+    "test": "npm run validate:json && npm run validate:links && npm run lint && npm run test:unit",
+    "prepare:deploy": "node scripts/prepare-deploy.mjs",
+    "deploy:cloudflare": "npm run prepare:deploy && wrangler pages deploy dist-pages --project-name healthy-ld"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.9.1",
+    "@playwright/test": "^1.47.0",
+    "eslint": "^10.8.0",
+    "lighthouse": "^13.4.1",
+    "vite": "^8.1.5"
+  },
+  "license": "UNLICENSED"
+}

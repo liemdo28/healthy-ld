@@ -1,0 +1,6 @@
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;display:flex}
+aside{width:220px;background:#1f2937;color:#fff;min-height:100vh;padding:20px}
+aside a{display:block;color:#fff;text-decoration:none;padding:10px 0}
+main{flex:1;padding:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:16px}

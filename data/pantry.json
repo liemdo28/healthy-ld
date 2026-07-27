@@ -1,0 +1,29 @@
+{
+  "dataVersion": 1,
+  "notRecommended": [
+    "Đường trắng",
+    "Đường nâu",
+    "Sốt đóng chai nhiều đường",
+    "Bột nêm nhiều natri",
+    "Bột súp công nghiệp"
+  ],
+  "items": [
+    { "id": "nuoc-mam", "name": "Nước mắm", "category": "gia-vi-nuoc", "quantity": 500, "unit": "ml", "minStock": 150, "shelfLifeDays": 365, "storage": "Nơi khô thoáng, tránh ánh nắng trực tiếp", "lastUpdated": "2026-07-20" },
+    { "id": "nuoc-tuong-it-natri", "name": "Nước tương ít natri", "category": "gia-vi-nuoc", "quantity": 300, "unit": "ml", "minStock": 100, "shelfLifeDays": 365, "storage": "Nơi khô thoáng, đóng nắp kín sau khi dùng", "lastUpdated": "2026-07-20" },
+    { "id": "dau-canola", "name": "Dầu canola", "category": "gia-vi-nuoc", "quantity": 1000, "unit": "ml", "minStock": 250, "shelfLifeDays": 180, "storage": "Nơi khô thoáng, tránh ánh nắng", "lastUpdated": "2026-07-18" },
+    { "id": "dau-me", "name": "Dầu mè", "category": "gia-vi-nuoc", "quantity": 150, "unit": "ml", "minStock": 50, "shelfLifeDays": 270, "storage": "Nơi khô thoáng, tránh nhiệt độ cao", "lastUpdated": "2026-07-10" },
+    { "id": "giam-tao", "name": "Giấm táo", "category": "gia-vi-nuoc", "quantity": 250, "unit": "ml", "minStock": 80, "shelfLifeDays": 365, "storage": "Nơi khô thoáng, để xa ánh nắng", "lastUpdated": "2026-06-28" },
+
+    { "id": "tieu", "name": "Tiêu xay", "category": "gia-vi-kho", "quantity": 100, "unit": "g", "minStock": 30, "shelfLifeDays": 365, "storage": "Hũ kín, nơi khô ráo", "lastUpdated": "2026-07-15" },
+    { "id": "muoi", "name": "Muối", "category": "gia-vi-kho", "quantity": 400, "unit": "g", "minStock": 100, "shelfLifeDays": 730, "storage": "Hũ kín, nơi khô ráo", "lastUpdated": "2026-07-01" },
+    { "id": "paprika", "name": "Paprika (ớt bột ngọt)", "category": "gia-vi-kho", "quantity": 60, "unit": "g", "minStock": 20, "shelfLifeDays": 270, "storage": "Hũ kín, tránh ẩm", "lastUpdated": "2026-06-15" },
+    { "id": "me-rang", "name": "Mè rang", "category": "gia-vi-kho", "quantity": 80, "unit": "g", "minStock": 25, "shelfLifeDays": 120, "storage": "Hũ kín, ngăn mát để giữ độ thơm lâu hơn", "lastUpdated": "2026-07-05" },
+    { "id": "nam-huong-kho", "name": "Nấm hương khô", "category": "gia-vi-kho", "quantity": 100, "unit": "g", "minStock": 30, "shelfLifeDays": 365, "storage": "Túi kín hoặc hũ kín, nơi khô ráo", "lastUpdated": "2026-06-20" },
+    { "id": "chat-tao-ngot-monk-fruit", "name": "Đường ăn kiêng (chiết xuất la hán quả)", "category": "gia-vi-kho", "quantity": 150, "unit": "g", "minStock": 40, "shelfLifeDays": 365, "storage": "Hũ kín, nơi khô ráo", "lastUpdated": "2026-06-10" },
+
+    { "id": "toi", "name": "Tỏi", "category": "gia-vi-tuoi", "quantity": 300, "unit": "g", "minStock": 80, "shelfLifeDays": 45, "storage": "Nơi khô thoáng, tránh ẩm", "lastUpdated": "2026-07-22" },
+    { "id": "hanh-tim", "name": "Hành tím", "category": "gia-vi-tuoi", "quantity": 250, "unit": "g", "minStock": 80, "shelfLifeDays": 30, "storage": "Nơi khô thoáng, tránh ẩm", "lastUpdated": "2026-07-22" },
+    { "id": "gung", "name": "Gừng", "category": "gia-vi-tuoi", "quantity": 150, "unit": "g", "minStock": 50, "shelfLifeDays": 21, "storage": "Ngăn mát tủ lạnh", "lastUpdated": "2026-07-19" },
+    { "id": "nghe", "name": "Nghệ tươi", "category": "gia-vi-tuoi", "quantity": 100, "unit": "g", "minStock": 30, "shelfLifeDays": 21, "storage": "Ngăn mát tủ lạnh", "lastUpdated": "2026-07-19" }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "disclaimer": "Health tags trên HVMPS chỉ mang tính phân loại nội dung để bạn dễ tìm công thức phù hợp sở thích ăn uống. Đây KHÔNG phải lời khuyên y khoa, chẩn đoán hay điều trị. Vui lòng tham khảo bác sĩ hoặc chuyên gia dinh dưỡng trước khi thay đổi chế độ ăn vì lý do sức khỏe.",
+  "tags": [
+    {
+      "id": "ho-tro-ldl",
+      "name": "Hỗ trợ lựa chọn thân thiện với LDL",
+      "isGoal": true,
+      "description": "Nhóm công thức ưu tiên ít chất béo bão hòa, nhiều chất xơ và đạm nạc — những yếu tố thường được khuyến nghị trong chế độ ăn hỗ trợ mức cholesterol LDL khỏe mạnh.",
+      "criteria": "Ít dầu mỡ chiên ngập, ưu tiên hấp/luộc/kho/salad, nhiều rau củ và đạm nạc.",
+      "disclaimer": "Không phải chế độ ăn điều trị rối loạn mỡ máu. Không thay thế chỉ định của bác sĩ."
+    },
+    {
+      "id": "ho-tro-gan",
+      "name": "Hỗ trợ gan",
+      "isGoal": true,
+      "description": "Nhóm công thức nhẹ nhàng cho hệ tiêu hóa, hạn chế dầu mỡ và gia vị nặng, ưu tiên nguyên liệu thanh đạm như đậu hũ, nghệ, rau xanh.",
+      "criteria": "Ít chiên xào nhiều dầu, hạn chế nội tạng và đồ chế biến sẵn, ưu tiên món hấp/luộc/canh.",
+      "disclaimer": "Không phải phác đồ điều trị bệnh gan. Người có bệnh lý gan cần tuân theo hướng dẫn của bác sĩ."
+    },
+    {
+      "id": "ho-tro-duong-huyet",
+      "name": "Hỗ trợ kiểm soát đường huyết",
+      "isGoal": true,
+      "description": "Nhóm công thức ưu tiên tinh bột hấp thu chậm (gạo lứt), nhiều chất xơ và đạm, hạn chế đường và tinh bột tinh chế.",
+      "criteria": "Không thêm đường tinh luyện, ưu tiên gạo lứt và rau củ nhiều chất xơ.",
+      "disclaimer": "Không thay thế phác đồ điều trị đái tháo đường. Người bệnh cần theo dõi đường huyết theo hướng dẫn y tế."
+    },
+    {
+      "id": "it-natri",
+      "name": "Ít natri",
+      "isGoal": true,
+      "description": "Nhóm công thức hạn chế nước mắm, nước tương và muối, phù hợp người cần theo dõi lượng natri nạp vào.",
+      "criteria": "Ưu tiên nước tương ít natri, hạn chế muối và nước chấm đậm.",
+      "disclaimer": "Không phải chế độ ăn điều trị tăng huyết áp. Cần tham khảo bác sĩ nếu có chỉ định giảm natri nghiêm ngặt."
+    },
+    {
+      "id": "giau-protein",
+      "name": "Giàu protein",
+      "isGoal": true,
+      "description": "Nhóm công thức có lượng đạm cao từ thịt nạc, cá, trứng, đậu hũ — phù hợp người tập luyện hoặc cần tăng cường đạm.",
+      "criteria": "Có nguồn đạm chính (thịt/cá/trứng/đậu hũ) chiếm tỉ trọng lớn trong khẩu phần.",
+      "disclaimer": "Nhu cầu đạm khác nhau tùy thể trạng, nên tham khảo chuyên gia dinh dưỡng nếu có mục tiêu cụ thể."
+    },
+    {
+      "id": "giau-chat-xo",
+      "name": "Giàu chất xơ",
+      "isGoal": true,
+      "description": "Nhóm công thức có nhiều rau củ hoặc gạo lứt, hỗ trợ tiêu hóa và tạo cảm giác no lâu.",
+      "criteria": "Có ít nhất một loại rau củ giàu chất xơ hoặc gạo lứt trong thành phần chính.",
+      "disclaimer": "Lượng chất xơ khuyến nghị khác nhau tùy độ tuổi và thể trạng."
+    },
+    {
+      "id": "meal-prep",
+      "name": "Meal prep",
+      "isGoal": true,
+      "description": "Nhóm công thức bảo quản tốt trong tủ lạnh 2-3 ngày trở lên, phù hợp nấu trước cho nhiều bữa.",
+      "criteria": "Giữ được chất lượng khi bảo quản ngăn mát tối thiểu 2 ngày và hâm nóng lại được.",
+      "disclaimer": ""
+    },
+    {
+      "id": "hop-com",
+      "name": "Phù hợp hộp cơm",
+      "isGoal": true,
+      "description": "Nhóm công thức mang theo hộp cơm trưa thuận tiện, không cần chế biến phức tạp khi hâm lại.",
+      "criteria": "Không có thành phần dễ hư khi để ở nhiệt độ phòng vài giờ, hâm nóng nhanh.",
+      "disclaimer": ""
+    },
+    {
+      "id": "it-beo-bao-hoa",
+      "name": "Ít béo bão hòa",
+      "isGoal": false,
+      "description": "Công thức dùng đạm nạc hoặc phương pháp nấu ít dầu mỡ.",
+      "criteria": "Không chiên ngập dầu, ưu tiên hấp/luộc/kho/áp chảo ít dầu.",
+      "disclaimer": ""
+    },
+    {
+      "id": "omega-3",
+      "name": "Giàu Omega-3",
+      "isGoal": false,
+      "description": "Công thức dùng cá béo tự nhiên giàu Omega-3 như cá thu, cá nục, cá hồi.",
+      "criteria": "Nguyên liệu chính là cá biển giàu chất béo không bão hòa.",
+      "disclaimer": ""
+    },
+    {
+      "id": "it-calo",
+      "name": "Ít calo",
+      "isGoal": false,
+      "description": "Công thức nhẹ bụng, phù hợp khi cần kiểm soát lượng calo nạp vào.",
+      "criteria": "Thành phần chủ yếu là rau củ, hải sản hoặc đạm nạc, ít dầu mỡ và tinh bột.",
+      "disclaimer": ""
+    },
+    {
+      "id": "giau-sat",
+      "name": "Giàu sắt",
+      "isGoal": false,
+      "description": "Công thức dùng thịt đỏ hoặc rau lá xanh đậm, nguồn cung cấp sắt tự nhiên.",
+      "criteria": "Nguyên liệu chính là thịt bò hoặc rau lá xanh đậm giàu sắt.",
+      "disclaimer": ""
+    },
+    {
+      "id": "dong-lanh-tot",
+      "name": "Đông lạnh tốt",
+      "isGoal": false,
+      "description": "Món ăn giữ được kết cấu và hương vị tốt sau khi cấp đông và rã đông.",
+      "criteria": "Không chứa thành phần dễ đổi kết cấu khi rã đông như rau sống, trứng chiên mỏng.",
+      "disclaimer": ""
+    },
+    {
+      "id": "an-nhanh",
+      "name": "Nấu nhanh",
+      "isGoal": false,
+      "description": "Món ăn có tổng thời gian chuẩn bị và nấu dưới 20 phút.",
+      "criteria": "Tổng thời gian nấu (prep + cook) không quá 20 phút.",
+      "disclaimer": ""
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "foodSafetyDisclaimer": "Thông tin tra cứu dưới đây mang tính tham khảo chung, dựa trên kinh nghiệm nấu ăn gia đình phổ biến tại Việt Nam. Thời gian thực tế có thể thay đổi tùy loại bếp, khối lượng thực phẩm và thiết bị. Luôn kiểm tra thực phẩm chín kỹ trước khi dùng và không dùng lại thực phẩm có dấu hiệu ôi hỏng.",
+  "sections": [
+    {
+      "id": "quy-doi-don-vi",
+      "title": "Quy đổi gram / ml / muỗng",
+      "type": "table",
+      "columns": ["Đơn vị", "Quy đổi tương đương"],
+      "rows": [
+        ["1 muỗng cà phê (tsp)", "≈ 5 ml"],
+        ["1 muỗng canh (tbsp)", "≈ 15 ml"],
+        ["1 chén (bát ăn cơm)", "≈ 200 ml"],
+        ["1 kg", "1000 g"],
+        ["1 muỗng canh nước mắm/nước tương", "≈ 15 g"],
+        ["1 muỗng cà phê muối", "≈ 5 g"],
+        ["1 muỗng canh dầu ăn", "≈ 14 g"]
+      ]
+    },
+    {
+      "id": "khau-phan",
+      "title": "Gợi ý khẩu phần theo số người ăn",
+      "type": "table",
+      "columns": ["Số người", "Hệ số nhân so với công thức gốc"],
+      "rows": [
+        ["1 người", "0.5×"],
+        ["2 người", "1×"],
+        ["3 người", "1.5×"],
+        ["4 người", "2×"],
+        ["5 người", "2.5×"],
+        ["6 người", "3×"]
+      ]
+    },
+    {
+      "id": "thoi-gian-hap",
+      "title": "Thời gian hấp tham khảo",
+      "type": "table",
+      "columns": ["Nguyên liệu", "Thời gian"],
+      "rows": [
+        ["Cá phi lê", "8-10 phút"],
+        ["Cá nguyên con (400-600g)", "12-15 phút"],
+        ["Tôm", "6-8 phút"],
+        ["Trứng hấp (dạng chưng)", "12-15 phút"],
+        ["Rau lá", "2-3 phút"],
+        ["Gà nguyên miếng (500-700g)", "25-30 phút"]
+      ]
+    },
+    {
+      "id": "thoi-gian-luoc",
+      "title": "Thời gian luộc tham khảo",
+      "type": "table",
+      "columns": ["Nguyên liệu", "Thời gian"],
+      "rows": [
+        ["Trứng lòng đào", "6-7 phút"],
+        ["Trứng chín kỹ", "9-10 phút"],
+        ["Thịt ba rọi nguyên khối", "25-30 phút"],
+        ["Bông cải xanh", "3-4 phút"],
+        ["Rau lá xanh", "1-2 phút"]
+      ]
+    },
+    {
+      "id": "thoi-gian-ap-chao",
+      "title": "Thời gian áp chảo tham khảo",
+      "type": "table",
+      "columns": ["Nguyên liệu", "Thời gian mỗi mặt"],
+      "rows": [
+        ["Ức gà dày 2cm", "5-6 phút"],
+        ["Cá phi lê", "3-4 phút"],
+        ["Đậu hũ", "3-4 phút"],
+        ["Thịt bò thái mỏng", "1-2 phút (lửa lớn)"]
+      ]
+    },
+    {
+      "id": "thoi-gian-bao-quan",
+      "title": "Thời gian bảo quản tham khảo (ngăn mát 2-4°C)",
+      "type": "table",
+      "columns": ["Loại món", "Thời gian tối đa"],
+      "rows": [
+        ["Món kho/hầm", "3-4 ngày"],
+        ["Món xào có rau lá", "1-2 ngày"],
+        ["Món hấp (cá, gà)", "2-3 ngày"],
+        ["Canh", "2 ngày"],
+        ["Salad rau sống", "trong ngày"],
+        ["Cơm đã nấu", "2-3 ngày"]
+      ]
+    },
+    {
+      "id": "lam-lanh-nhanh",
+      "title": "Hướng dẫn làm lạnh nhanh trước khi trữ",
+      "type": "list",
+      "items": [
+        "Chia món ăn ra hộp nhỏ, nông thay vì một hộp lớn sâu để nguội nhanh và đều.",
+        "Để món ăn nguội bớt ở nhiệt độ phòng tối đa 1-2 giờ trước khi cho vào tủ lạnh.",
+        "Không đậy kín nắp hộp khi còn nóng để hơi nước không đọng lại gây nhanh hỏng.",
+        "Ưu tiên đặt hộp thức ăn mới ở khu vực lạnh nhất của ngăn mát."
+      ]
+    },
+    {
+      "id": "ra-dong",
+      "title": "Rã đông đúng cách",
+      "type": "list",
+      "items": [
+        "Cách an toàn nhất: chuyển từ ngăn đá xuống ngăn mát và để qua đêm (8-12 giờ).",
+        "Nếu cần nhanh hơn, ngâm hộp kín trong nước lạnh, thay nước mỗi 30 phút.",
+        "Không rã đông ở nhiệt độ phòng trong thời gian dài vì dễ sinh vi khuẩn.",
+        "Sau khi rã đông, nên chế biến/hâm nóng trong vòng 24 giờ, không cấp đông lại lần hai."
+      ]
+    },
+    {
+      "id": "ham-nong",
+      "title": "Hâm nóng lại đúng cách",
+      "type": "list",
+      "items": [
+        "Hâm đến khi thức ăn nóng đều, tốt nhất là sôi lăn tăn đối với món nước.",
+        "Món xào rau nên hâm nhanh lửa lớn để tránh rau bị nhũn quá mức.",
+        "Chỉ hâm lại phần sẽ dùng ngay, tránh hâm đi hâm lại nhiều lần cùng một hộp."
+      ]
+    },
+    {
+      "id": "khong-nen-de-qua-dem",
+      "title": "Các món không nên để qua đêm ở nhiệt độ phòng",
+      "type": "list",
+      "items": [
+        "Salad rau sống trộn sốt.",
+        "Món có trứng chưa chín kỹ (trứng lòng đào).",
+        "Hải sản đã chế biến (tôm, cá) để ngoài quá 2 giờ.",
+        "Canh/súp có nước cốt dừa hoặc sữa."
+      ]
+    },
+    {
+      "id": "he-thong-4-hu",
+      "title": "Hệ thống 4 hũ cho meal prep",
+      "type": "list",
+      "items": [
+        "Hũ 1 — Đạm chính: thịt/cá/trứng/đậu hũ đã nấu chín, chia phần theo bữa.",
+        "Hũ 2 — Rau củ: rau đã sơ chế hoặc nấu chín, ưu tiên đa dạng màu sắc.",
+        "Hũ 3 — Tinh bột: cơm gạo lứt hoặc tinh bột đã nấu, chia phần sẵn.",
+        "Hũ 4 — Nước sốt/gia vị: để riêng để tránh làm ướt các thành phần khác, chỉ trộn khi ăn."
+      ]
+    },
+    {
+      "id": "chicken-stock-concentrate",
+      "title": "Nước dùng gà cô đặc (chicken stock concentrate)",
+      "type": "text",
+      "content": "Ninh xương/đùi gà cùng gừng, hành tím trong 45-60 phút, lọc lấy nước, tiếp tục đun nhỏ lửa không đậy nắp đến khi nước dùng giảm còn khoảng 1/3 để cô đặc vị. Chia vào khay đá viên, cấp đông tối đa 1 tháng. Khi dùng, hòa với nước nóng theo tỉ lệ phù hợp để nấu canh hoặc súp nhanh mà không cần ninh lại từ đầu."
+    },
+    {
+      "id": "checklist-bep-toi-gian",
+      "title": "Checklist bếp tối giản",
+      "type": "list",
+      "items": [
+        "Chảo chống dính cỡ vừa.",
+        "Nồi có nắp cho món kho/hầm/canh.",
+        "Xửng hấp hoặc rổ hấp đặt vừa nồi.",
+        "Dao đầu bếp và thớt riêng cho sống/chín.",
+        "Hộp trữ thực phẩm chia ngăn, có nắp kín.",
+        "Cân nhà bếp mini hoặc bộ muỗng đong."
+      ]
+    },
+    {
+      "id": "dung-cu",
+      "title": "Dụng cụ nên có",
+      "type": "list",
+      "items": [
+        "Bộ dao kéo cơ bản.",
+        "Thớt nhựa/gỗ (nên có 2 cái riêng biệt).",
+        "Rổ rá inox.",
+        "Máy xay cầm tay hoặc cối giã (tùy chọn).",
+        "Hộp thủy tinh hoặc nhựa an toàn thực phẩm chia phần."
+      ]
+    }
+  ]
+}

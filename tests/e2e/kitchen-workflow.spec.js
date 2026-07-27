@@ -1,0 +1,70 @@
+import { expect, test } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/index.html");
+  await page.evaluate(() => localStorage.clear());
+});
+
+test("planner to shopping to pantry persists and survives export/import", async ({ page }) => {
+  await page.goto("/planner.html");
+  await page.getByRole("button", { name: /7 ngày/ }).click();
+
+  const dinnerSelect = page.locator('[data-slot="dinner"]').first();
+  await dinnerSelect.selectOption("ca-basa-kho-tieu");
+  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
+
+  const lunchSelect = page.locator('[data-slot="lunchNextDay"]').first();
+  await lunchSelect.selectOption("ga-kho-gung");
+  await expect(page.getByRole("link", { name: "Gà kho gừng" }).first()).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Gà kho gừng" }).first()).toBeVisible();
+
+  await page.goto("/shopping.html");
+  await expect(page.getByText("Cá basa phi lê")).toBeVisible();
+  await expect(page.getByText("Đùi gà lóc xương")).toBeVisible();
+  await page.getByLabel(/Cá basa phi lê/).check();
+  await expect(page.getByText("Còn cần mua")).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByLabel(/Cá basa phi lê/)).toBeChecked();
+
+  await page.goto("/pantry.html");
+  const fishSauceInput = page.getByLabel("Số lượng Nước mắm");
+  await fishSauceInput.fill("50");
+  await fishSauceInput.dispatchEvent("change");
+  await expect(page.getByText("Sắp hết").first()).toBeVisible();
+
+  await page.goto("/settings.html");
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Xuất JSON/ }).click();
+  const download = await downloadPromise;
+  const exportedPath = await download.path();
+  expect(exportedPath).toBeTruthy();
+
+  await page.getByRole("button", { name: /^Xóa$/ }).click();
+  await page.getByRole("button", { name: "Xác nhận" }).click();
+  await expect(page.getByText("Đã xóa dữ liệu cục bộ")).toBeVisible();
+
+  await page.setInputFiles('[data-import]', exportedPath);
+  await expect(page.getByText("Đã nhập dữ liệu")).toBeVisible();
+
+  await page.goto("/planner.html");
+  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
+  await page.goto("/shopping.html");
+  await expect(page.getByLabel(/Cá basa phi lê/)).toBeChecked();
+  await page.goto("/pantry.html");
+  await expect(page.getByLabel("Số lượng Nước mắm")).toHaveValue("50");
+});
+
+test("recipe detail add-to-planner modal creates a plan from scratch", async ({ page }) => {
+  await page.goto("/recipe.html?id=ca-basa-kho-tieu");
+  await page.getByRole("button", { name: /Kế hoạch/ }).click();
+  await page.getByRole("button", { name: /Tạo kế hoạch 7 ngày/ }).click();
+  await page.getByRole("button", { name: /Thêm vào kế hoạch/ }).click();
+  await expect(page.getByText('Đã thêm "Cá basa kho tiêu" vào kế hoạch')).toBeVisible();
+
+  await page.goto("/planner.html");
+  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
+});
