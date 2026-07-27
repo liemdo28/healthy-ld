@@ -2,6 +2,9 @@ import {
   loadRecipes,
   loadIngredients,
   loadPantrySeed,
+  loadMealBundles,
+  loadSauces,
+  loadBroths,
   loadProjectProgress,
   sortRecipes,
   pantryStatus,
@@ -11,6 +14,8 @@ import {
   getRecipeById,
   getIngredientById,
   buildShoppingItemsFromPlanner,
+  resolveMealSlot,
+  mealSlotStatus,
   shoppingCategoryForIngredient,
   SHOPPING_CATEGORY_LABELS,
 } from "./data-service.js";
@@ -23,41 +28,43 @@ function el(id) {
 
 function plannedSlots(planner) {
   return (planner?.days || []).flatMap((day) =>
-    ["dinner", "lunchNextDay"].map((slotKey) => ({ day, slotKey, slot: day[slotKey] })).filter((entry) => entry.slot?.recipeId)
+    ["dinner", "lunchNextDay"]
+      .map((slotKey) => ({ day, slotKey, slot: day[slotKey] }))
+      .filter((entry) => entry.slot?.recipeId || entry.slot?.mainRecipeId || entry.slot?.mealBundleId)
   );
 }
 
-function activeShoppingItems(planner, shopping, recipes, ingredients) {
-  const generated = planner ? buildShoppingItemsFromPlanner(planner, recipes) : [];
+function activeShoppingItems(planner, shopping, recipes, ingredients, mealBundles, sauces, broths) {
+  const generated = planner ? buildShoppingItemsFromPlanner(planner, recipes, mealBundles, sauces, broths) : [];
   const savedItems = shopping?.items || [];
   const checked = new Set(savedItems.filter((item) => item.checked).map((item) => `${item.ingredientId || item.name}__${item.unit}`));
   return generated.map((item) => {
     const key = `${item.ingredientId || item.name}__${item.unit}`;
     const ingredient = getIngredientById(ingredients, item.ingredientId);
-    return { ...item, key, checked: checked.has(key), category: shoppingCategoryForIngredient(ingredient) };
+    return { ...item, key, checked: checked.has(key), category: item.category || shoppingCategoryForIngredient(ingredient) };
   });
 }
 
-function renderCommand({ recipes, pantry, planner, shoppingItems }) {
+function renderCommand({ pantry, planner, shoppingItems, mealBundles }) {
   const filledSlots = plannedSlots(planner);
   const totalSlots = planner ? planner.durationDays * 2 : 0;
-  const planPct = totalSlots ? Math.round((filledSlots.length / totalSlots) * 100) : 0;
+  const completeSlots = filledSlots.filter((entry) => mealSlotStatus(entry.slot, mealBundles).complete).length;
+  const planPct = totalSlots ? Math.round((completeSlots / totalSlots) * 100) : 0;
   const unbought = shoppingItems.filter((item) => !item.checked).length;
   const lowStock = pantry.filter((p) => pantryStatus(p) === "sap-het").length;
   const emptyStock = pantry.filter((p) => pantryStatus(p) === "het").length;
-  const freezable = recipes.filter((recipe) => recipe.freezing?.freezable).length;
 
   const cards = [
     {
-      title: "Plan readiness",
+      title: "Bữa hoàn chỉnh",
       value: planner ? `${planPct}%` : "Chưa có",
-      meta: planner ? `${filledSlots.length}/${totalSlots} bữa đã chốt` : "Tạo kế hoạch để mở khóa shopping list",
+      meta: planner ? `${completeSlots}/${totalSlots} bữa đủ đạm + rau + canh + cơm` : "Tạo kế hoạch để mở khóa Kitchen OS",
       href: "planner.html",
       action: planner ? "Sửa kế hoạch" : "Tạo kế hoạch",
       iconName: "calendar",
     },
     {
-      title: "Shopping load",
+      title: "Cần mua",
       value: unbought,
       meta: unbought ? "món còn cần mua" : "không có món đang chờ",
       href: "shopping.html",
@@ -73,12 +80,12 @@ function renderCommand({ recipes, pantry, planner, shoppingItems }) {
       iconName: "box",
     },
     {
-      title: "Meal prep base",
-      value: freezable,
-      meta: "công thức có thể cấp đông",
-      href: "recipes.html?mealPrepTag=dong-lanh-tot",
-      action: "Xem món trữ đông",
-      iconName: "book",
+      title: "Bắt đầu nấu",
+      value: planner ? "Tối nay" : "Sau khi có plan",
+      meta: "timeline gom cơm, rau, canh và hộp trưa",
+      href: "planner.html",
+      action: "Mở timeline",
+      iconName: "clock",
     },
   ];
 
@@ -98,8 +105,24 @@ function renderCommand({ recipes, pantry, planner, shoppingItems }) {
     .join("");
 }
 
-function slotHtml(label, slot, recipes) {
-  if (!slot || !slot.recipeId) {
+function bundleComponentHtml(bundle, recipes) {
+  if (!bundle) return "";
+  const labels = [
+    ["Đạm", bundle.components?.main],
+    ["Rau", bundle.components?.vegetable],
+    ["Canh", bundle.components?.soup],
+    ["Cơm", bundle.components?.carb],
+  ];
+  return `<div class="today-plan__components">${labels
+    .map(([label, component]) => {
+      const name = component?.kind === "recipe" ? component.label || getRecipeById(recipes, component.recipeId)?.name : component?.label;
+      return `<span><strong>${escapeHtml(label)}</strong> ${escapeHtml(name || "Thiếu")}</span>`;
+    })
+    .join("")}</div>`;
+}
+
+function slotHtml(label, slot, recipes, mealBundles) {
+  if (!slot) {
     return `
       <div class="today-plan__slot">
         <div class="today-plan__slot-icon">${icon("calendar")}</div>
@@ -109,22 +132,30 @@ function slotHtml(label, slot, recipes) {
         </div>
       </div>`;
   }
-  const recipe = getRecipeById(recipes, slot.recipeId);
-  const thumb = recipe?.image
-    ? `<img class="today-plan__thumb" src="${escapeHtml(recipe.image)}" alt="" loading="lazy" decoding="async" width="96" height="64">`
+  const bundle = resolveMealSlot(slot, mealBundles);
+  const firstRecipe = bundle
+    ? Object.values(bundle.components || {})
+        .filter((component) => component?.kind === "recipe")
+        .map((component) => getRecipeById(recipes, component.recipeId))
+        .find(Boolean)
+    : null;
+  const status = mealSlotStatus(slot, mealBundles);
+  const thumb = firstRecipe?.image
+    ? `<img class="today-plan__thumb" src="${escapeHtml(firstRecipe.image)}" alt="" loading="lazy" decoding="async" width="96" height="64">`
     : `<div class="today-plan__slot-icon">${icon("calendar")}</div>`;
   return `
     <div class="today-plan__slot">
       ${thumb}
       <div>
         <div class="text-xs text-muted">${label}</div>
-        <a href="recipe.html?id=${slot.recipeId}"><strong>${recipe ? escapeHtml(recipe.name) : "Công thức đã bị xóa"}</strong></a>
-        <div class="text-xs text-muted">${slot.servings} khẩu phần</div>
+        <a href="planner.html"><strong>${bundle ? escapeHtml(bundle.name) : "Bữa ăn cũ chưa hoàn thiện"}</strong></a>
+        <div class="text-xs text-muted">${slot.servings || 4} khẩu phần · ${status.complete ? "Đủ bữa" : status.issues.join(" ")}</div>
+        ${bundleComponentHtml(bundle, recipes)}
       </div>
     </div>`;
 }
 
-function renderTodayPlan({ planner, recipes }) {
+function renderTodayPlan({ planner, recipes, mealBundles }) {
   const container = el("today-plan");
   if (!planner || !planner.days.length) {
     container.innerHTML = `
@@ -141,13 +172,13 @@ function renderTodayPlan({ planner, recipes }) {
   const tomorrowEntry = planner.days.find((d) => d.date === addDaysISO(today, 1));
   container.innerHTML = `
     <p class="text-sm text-muted u-mb-4">${formatDateVi(today)}</p>
-    ${slotHtml("Bữa tối hôm nay", todayEntry?.dinner, recipes)}
-    ${slotHtml("Bữa trưa ngày mai", todayEntry?.lunchNextDay, recipes)}
-    ${slotHtml("Chuẩn bị trước cho tối mai", tomorrowEntry?.dinner, recipes)}
+    ${slotHtml("TỐI NAY ĂN", todayEntry?.dinner, recipes, mealBundles)}
+    ${slotHtml("ĐỒNG THỜI NẤU CHO TRƯA MAI", todayEntry?.lunchNextDay, recipes, mealBundles)}
+    ${slotHtml("Chuẩn bị trước cho tối mai", tomorrowEntry?.dinner, recipes, mealBundles)}
   `;
 }
 
-function renderPrepFlow({ planner, recipes }) {
+function renderPrepFlow({ planner, mealBundles }) {
   const container = el("prep-flow");
   if (!planner) {
     container.innerHTML = `<div class="state-block"><span class="state-block__icon">${icon("calendar")}</span><p class="state-block__title">Chưa có prep flow</p><p>Tạo planner để xem 72 giờ tiếp theo.</p></div>`;
@@ -158,7 +189,7 @@ function renderPrepFlow({ planner, recipes }) {
   container.innerHTML = days
     .map((day) => {
       const meals = [day.dinner, day.lunchNextDay]
-        .map((slot) => (slot ? getRecipeById(recipes, slot.recipeId) : null))
+        .map((slot) => resolveMealSlot(slot, mealBundles))
         .filter(Boolean);
       return `<article class="prep-flow__day">
         <div>
@@ -168,7 +199,7 @@ function renderPrepFlow({ planner, recipes }) {
         <div class="prep-flow__meals">
           ${
             meals.length
-              ? meals.map((recipe) => `<a class="badge badge--primary" href="recipe.html?id=${recipe.id}">${escapeHtml(recipe.name)}</a>`).join("")
+              ? meals.map((bundle) => `<a class="badge badge--primary" href="planner.html">${escapeHtml(bundle.name)}</a>`).join("")
               : `<a class="btn btn--outline btn--sm" href="planner.html">Thêm món</a>`
           }
         </div>
@@ -177,13 +208,13 @@ function renderPrepFlow({ planner, recipes }) {
     .join("");
 }
 
-function renderOpsQueue({ planner, pantry, shoppingItems }) {
+function renderOpsQueue({ planner, pantry, shoppingItems, mealBundles }) {
   const queue = [];
   if (!planner) {
     queue.push({ label: "Tạo kế hoạch tuần này", href: "planner.html", tone: "danger" });
   } else {
-    const missingSlots = planner.days.filter((day) => !day.dinner || !day.lunchNextDay).length;
-    if (missingSlots) queue.push({ label: `Chốt món cho ${missingSlots} ngày còn trống`, href: "planner.html", tone: "warning" });
+    const incompleteSlots = planner.days.flatMap((day) => [day.dinner, day.lunchNextDay]).filter((slot) => !mealSlotStatus(slot, mealBundles).complete).length;
+    if (incompleteSlots) queue.push({ label: `Hoàn thiện ${incompleteSlots} bữa còn thiếu rau/canh/cơm`, href: "planner.html", tone: "warning" });
   }
   const unbought = shoppingItems.filter((item) => !item.checked).length;
   if (unbought) queue.push({ label: `Mua ${unbought} nguyên liệu còn thiếu`, href: "shopping.html", tone: "primary" });
@@ -286,23 +317,29 @@ function renderRecommended(recipes, planner) {
 async function init() {
   const region = el("dashboard-region");
   try {
-    const [recipes, ingredients, pantrySeed, progressSeed] = await Promise.all([
+    const [recipes, ingredients, pantrySeed, progressSeed, mealBundleData, sauceData, brothData] = await Promise.all([
       loadRecipes(),
       loadIngredients(),
       loadPantrySeed(),
       loadProjectProgress(),
+      loadMealBundles(),
+      loadSauces(),
+      loadBroths(),
     ]);
+    const mealBundles = mealBundleData.bundles || [];
+    const sauces = sauceData.sauces || [];
+    const broths = brothData.broths || [];
     const pantry = get("pantry", null) || pantrySeed.items;
     const planner = get("planner", null);
     const shopping = get("shopping", null);
     const progress = get("progress", null) || progressSeed;
 
-    const shoppingItems = activeShoppingItems(planner, shopping, recipes, ingredients);
+    const shoppingItems = activeShoppingItems(planner, shopping, recipes, ingredients, mealBundles, sauces, broths);
 
-    renderCommand({ recipes, ingredients, pantry, planner, shoppingItems });
-    renderTodayPlan({ planner, recipes });
-    renderPrepFlow({ planner, recipes });
-    renderOpsQueue({ planner, pantry, shoppingItems });
+    renderCommand({ pantry, planner, shoppingItems, mealBundles });
+    renderTodayPlan({ planner, recipes, mealBundles });
+    renderPrepFlow({ planner, recipes, mealBundles });
+    renderOpsQueue({ planner, pantry, shoppingItems, mealBundles });
     renderShoppingFocus({ shoppingItems });
     renderPantryAlerts(pantry);
     renderProgress(progress);

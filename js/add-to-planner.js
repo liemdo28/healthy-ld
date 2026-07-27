@@ -8,7 +8,7 @@ export function openAddToPlannerModal(recipe) {
   overlay.className = "modal-overlay";
   let planner = getPlanner();
   const settings = getSettings();
-  const servingsDefault = settings.defaultServings || recipe.baseServings;
+  const servingsDefault = settings.defaultServings || 4;
 
   function daysOptionsHtml() {
     if (!planner) return "";
@@ -39,7 +39,7 @@ export function openAddToPlannerModal(recipe) {
           </div>
           <div class="field">
             <label class="field__label" for="atp-servings">Khẩu phần</label>
-            <input class="input" type="number" min="1" max="6" id="atp-servings" name="servings" value="${servingsDefault}">
+            <input class="input" type="number" min="1" max="12" id="atp-servings" name="servings" value="${servingsDefault}">
           </div>
           <div class="modal__actions">
             <button type="button" class="btn btn--outline" data-atp-close>Hủy</button>
@@ -81,7 +81,7 @@ export function openAddToPlannerModal(recipe) {
         const data = new FormData(form);
         const date = data.get("date");
         const slot = data.get("slot");
-        const servings = Math.max(1, Math.min(6, Number(data.get("servings")) || recipe.baseServings));
+        const servings = Math.max(1, Math.min(12, Number(data.get("servings")) || servingsDefault));
         setSlot(planner, date, slot, { recipeId: recipe.id, servings });
         toast(`Đã thêm "${recipe.name}" vào kế hoạch`, "success");
         close();

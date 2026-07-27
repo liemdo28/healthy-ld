@@ -2,7 +2,7 @@
 // wherever possible so they can be unit tested without a DOM/fetch.
 
 const cache = new Map();
-const DATA_VERSION = "v4";
+const DATA_VERSION = "v5";
 export const VALID_PLANNER_SLOT_KEYS = ["breakfast", "lunch", "dinner", "snack", "lunchNextDay"];
 
 async function loadJSON(path) {
@@ -25,6 +25,15 @@ export function loadPantrySeed() {
 }
 export function loadMealPlans() {
   return loadJSON("data/meal-plans.json");
+}
+export function loadMealBundles() {
+  return loadJSON("data/meal-bundles.json");
+}
+export function loadSauces() {
+  return loadJSON("data/sauces.json");
+}
+export function loadBroths() {
+  return loadJSON("data/broths.json");
 }
 export function loadHealthTags() {
   return loadJSON("data/health-tags.json");
@@ -99,6 +108,10 @@ const SHOPPING_CATEGORY_BY_GROUP = {
 export const SHOPPING_CATEGORY_LABELS = {
   protein: "Thịt / Cá / Trứng / Đậu",
   vegetable: "Rau củ",
+  fruit: "Trái cây",
+  carb: "Gạo / Tinh bột",
+  sauce: "Sốt dùng sẵn",
+  broth: "Nước dùng",
   seasoning: "Gia vị",
   pantry: "Pantry",
   other: "Khác",
@@ -224,6 +237,90 @@ export function scaleRecipeIngredients(recipe, targetServings) {
 }
 
 // ---------------------------------------------------------------------------
+// Meal bundle helpers
+// ---------------------------------------------------------------------------
+export const REQUIRED_MEAL_COMPONENTS = ["main", "vegetable", "soup", "carb"];
+
+export function isCompleteMealBundle(bundle) {
+  return Boolean(
+    bundle &&
+      bundle.servings >= 1 &&
+      bundle.components?.main &&
+      bundle.components?.vegetable &&
+      bundle.components?.soup &&
+      bundle.components?.carb
+  );
+}
+
+export function mealCompletenessIssues(bundle) {
+  if (!bundle) return ["Không tìm thấy meal bundle."];
+  const labels = { main: "món đạm", vegetable: "món rau", soup: "món canh", carb: "cơm hoặc tinh bột" };
+  return REQUIRED_MEAL_COMPONENTS.filter((key) => !bundle.components?.[key]).map((key) => `Thiếu ${labels[key]}.`);
+}
+
+export function mealSlotStatus(slot, mealBundles = []) {
+  if (!slot) return { complete: false, legacy: false, issues: ["Chưa chọn bữa ăn."] };
+  if (slot.type === "legacyRecipe" || slot.recipeId || slot.mainRecipeId) {
+    return {
+      complete: false,
+      legacy: true,
+      issues: ["Bữa ăn cũ chưa đủ rau, canh hoặc tinh bột. Hãy hoàn thiện bữa ăn."],
+    };
+  }
+  const bundle = mealBundles.find((item) => item.id === slot.mealBundleId);
+  const issues = mealCompletenessIssues(bundle);
+  return { complete: issues.length === 0, legacy: false, issues, bundle };
+}
+
+export function resolveMealSlot(slot, mealBundles = []) {
+  if (!slot) return null;
+  if (slot.mealBundleId) return mealBundles.find((bundle) => bundle.id === slot.mealBundleId) || null;
+  if (slot.recipeId || slot.mainRecipeId) {
+    const recipeId = slot.recipeId || slot.mainRecipeId;
+    return {
+      id: `legacy-${recipeId}`,
+      name: "Bữa ăn cũ chưa hoàn thiện",
+      servings: slot.servings || 4,
+      components: {
+        main: { kind: "recipe", recipeId },
+        vegetable: null,
+        soup: null,
+        carb: null,
+      },
+      storage: {},
+      reheating: {},
+      tags: ["legacy-incomplete"],
+      isIncomplete: true,
+    };
+  }
+  return null;
+}
+
+export function recipeIdsForBundle(bundle) {
+  if (!bundle?.components) return [];
+  return Object.values(bundle.components)
+    .flat()
+    .filter((component) => component?.kind === "recipe" && component.recipeId)
+    .map((component) => component.recipeId);
+}
+
+export function totalMealMinutes(bundle, recipes = []) {
+  const recipeMinutes = recipeIdsForBundle(bundle).map((id) => totalMinutes(getRecipeById(recipes, id) || {}));
+  return {
+    prepMinutes: bundle?.prepMinutes ?? Math.max(0, ...recipeMinutes.map((value) => Math.round(value * 0.35)), 0),
+    activeCookMinutes: bundle?.cookMinutes ?? Math.max(0, ...recipeMinutes, 0),
+    elapsedMinutes: bundle?.elapsedMinutes ?? Math.max(0, ...recipeMinutes, 0) + 20,
+  };
+}
+
+export function scaleComponentItems(items = [], sourceServings = 4, targetServings = 4) {
+  return items.map((item) => ({
+    ...item,
+    scaledQuantity: item.scalable === false ? item.quantity : scaleQuantity(item.quantity, sourceServings, targetServings),
+  }));
+}
+
+// ---------------------------------------------------------------------------
 // Shopping list aggregation
 // ---------------------------------------------------------------------------
 // Items: { ingredientId, name, quantity, unit, sourceRecipeIds: [] }
@@ -232,36 +329,101 @@ export function aggregateShoppingItems(items) {
   items.forEach((item) => {
     const key = `${item.ingredientId || item.name}__${item.unit}`;
     if (!map.has(key)) {
-      map.set(key, { ...item, quantity: 0, sourceRecipeIds: new Set() });
+      map.set(key, { ...item, quantity: 0, sourceRecipeIds: new Set(), sourceMealIds: new Set() });
     }
     const entry = map.get(key);
     entry.quantity += item.quantity;
     (item.sourceRecipeIds || []).forEach((id) => entry.sourceRecipeIds.add(id));
+    (item.sourceMealIds || []).forEach((id) => entry.sourceMealIds.add(id));
+    if (item.category) entry.category = item.category;
   });
   return Array.from(map.values()).map((entry) => ({
     ...entry,
     sourceRecipeIds: Array.from(entry.sourceRecipeIds),
+    sourceMealIds: Array.from(entry.sourceMealIds),
   }));
 }
 
-export function buildShoppingItemsFromPlanner(planner, recipes) {
+function pushRecipeItems(raw, recipe, servings, sourceId) {
+  const { ingredients, seasonings } = scaleRecipeIngredients(recipe, servings);
+  [...ingredients, ...seasonings].forEach((item) => {
+    raw.push({
+      ingredientId: item.ingredientId,
+      name: item.name,
+      quantity: Math.round(item.scaledQuantity * 100) / 100,
+      unit: item.unit,
+      sourceRecipeIds: [recipe.id],
+      sourceMealIds: sourceId ? [sourceId] : [],
+    });
+  });
+}
+
+function pushSimpleComponentItems(raw, component, sourceServings, targetServings, sourceId) {
+  const items = component?.items || component?.ingredients || [];
+  scaleComponentItems(items, sourceServings, targetServings).forEach((item) => {
+    raw.push({
+      ingredientId: item.ingredientId,
+      name: item.name,
+      quantity: Math.round(item.scaledQuantity * 100) / 100,
+      unit: item.unit,
+      sourceRecipeIds: [],
+      sourceMealIds: sourceId ? [sourceId] : [],
+      category: component.kind === "carb" ? "carb" : component.kind === "broth" ? "broth" : undefined,
+    });
+  });
+}
+
+function pushSauceAndBrothItems(raw, bundle, targetServings, sauces = [], broths = []) {
+  const scale = targetServings / (bundle.servings || 4);
+  (bundle.sauceRequirements || []).forEach((req) => {
+    const sauce = sauces.find((item) => item.id === req.sauceId);
+    raw.push({
+      ingredientId: req.sauceId,
+      name: sauce?.name || req.name || req.sauceId,
+      quantity: Math.round((req.quantity || 0) * scale * 100) / 100,
+      unit: req.unit || "ml",
+      sourceRecipeIds: [],
+      sourceMealIds: [bundle.id],
+      category: "sauce",
+    });
+  });
+  (bundle.brothRequirements || []).forEach((req) => {
+    const broth = broths.find((item) => item.id === req.brothId);
+    raw.push({
+      ingredientId: req.brothId,
+      name: broth?.name || req.name || req.brothId,
+      quantity: Math.round((req.quantity || 0) * scale * 100) / 100,
+      unit: req.unit || "ml",
+      sourceRecipeIds: [],
+      sourceMealIds: [bundle.id],
+      category: "broth",
+    });
+  });
+}
+
+export function buildShoppingItemsFromPlanner(planner, recipes, mealBundles = [], sauces = [], broths = []) {
   const raw = [];
   (planner?.days || []).forEach((day) => {
     VALID_PLANNER_SLOT_KEYS.map((slotKey) => day[slotKey]).forEach((slot) => {
-      if (!slot || !slot.recipeId) return;
-      const recipe = recipes.find((r) => r.id === slot.recipeId);
-      if (!recipe) return;
-      const servings = slot.servings || recipe.baseServings;
-      const { ingredients, seasonings } = scaleRecipeIngredients(recipe, servings);
-      [...ingredients, ...seasonings].forEach((item) => {
-        raw.push({
-          ingredientId: item.ingredientId,
-          name: item.name,
-          quantity: Math.round(item.scaledQuantity * 100) / 100,
-          unit: item.unit,
-          sourceRecipeIds: [recipe.id],
-        });
+      if (!slot) return;
+      if (slot.recipeId || slot.mainRecipeId) {
+        const recipe = recipes.find((r) => r.id === (slot.recipeId || slot.mainRecipeId));
+        if (recipe) pushRecipeItems(raw, recipe, slot.servings || recipe.baseServings, `legacy-${recipe.id}`);
+        return;
+      }
+      const bundle = resolveMealSlot(slot, mealBundles);
+      if (!bundle) return;
+      const servings = slot.servings || bundle.servings || 4;
+      Object.values(bundle.components || {}).forEach((component) => {
+        if (!component) return;
+        if (component.kind === "recipe") {
+          const recipe = recipes.find((r) => r.id === component.recipeId);
+          if (recipe) pushRecipeItems(raw, recipe, servings, bundle.id);
+        } else {
+          pushSimpleComponentItems(raw, component, bundle.servings || 4, servings, bundle.id);
+        }
       });
+      pushSauceAndBrothItems(raw, bundle, servings, sauces, broths);
     });
   });
   return aggregateShoppingItems(raw);

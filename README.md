@@ -12,8 +12,8 @@ Screenshots are generated during release smoke checks and should be attached to 
 
 - Vietnamese recipe search with diacritic-insensitive matching.
 - Recipe cards and detail pages with AI-generated cartoon illustrations.
-- 7/14/30 day planner with dinner and next-day lunch workflow.
-- Shopping list generated from planner data and persisted locally.
+- 7/14 day planner with complete dinner and next-day lunch meal bundles for a default family of 4.
+- Shopping list generated from every meal component, sauce and broth requirement, then persisted locally.
 - Pantry quantity tracking with low-stock states.
 - Local-only settings, favorites, export/import and clear-data controls.
 - Offline-capable PWA with service worker cache strategies for shell, JSON and assets.
@@ -109,10 +109,13 @@ Primary JSON files live in `data/`:
 - `recipes.json`: recipes, ingredients, steps, storage, image and tags.
 - `ingredients.json`: ingredient catalog, aliases, storage notes and substitutions.
 - `meal-plans.json`: sample planner templates.
+- `meal-bundles.json`: complete Vietnamese meals with main protein, vegetable, soup and rice/carb.
+- `sauces.json`: reusable sauce batches, shelf life, sodium notes and recipe compatibility.
+- `broths.json`: reusable broth batches, cube size, storage life and substitution rules.
 - `pantry.json`: default pantry seed.
 - `health-tags.json`: health and meal-prep tag definitions.
 
-See `docs/DATA_SCHEMA.md` for contribution rules.
+See `docs/DATA_SCHEMA.md`, `docs/MEAL_BUNDLE_MODEL.md`, `docs/SAUCE_SYSTEM.md`, `docs/BROTH_SYSTEM.md` and `docs/NUTRITION_SCORING.md` for contribution rules.
 
 ## Adding Content
 
@@ -120,6 +123,7 @@ See `docs/DATA_SCHEMA.md` for contribution rules.
 - Recipe IDs and slugs must be unique lowercase kebab-case.
 - Recipe images must point to an existing file under `assets/illustrations/`.
 - Run `npm run validate:json` after every content change.
+- Lunch and dinner content must be a complete meal bundle. Do not treat a salad, soup or protein recipe alone as a full lunch/dinner.
 
 ## Import/Export And Privacy
 
@@ -137,7 +141,7 @@ The CI matrix covers Desktop Chromium, Mobile Chrome emulation and WebKit. The a
 
 - Nutrition and cost values are estimates, not medical advice.
 - Cloud sync and multi-device merge are not implemented.
-- Planner UI currently emphasizes dinner plus next-day lunch, while the storage schema supports additional meal slots.
+- Recipe detail “add to planner” preserves old single-recipe behavior as a visible incomplete legacy meal. Complete dinner/lunch planning should use meal bundles in the planner.
 
 ## Content Disclaimer
 

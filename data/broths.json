@@ -1,0 +1,49 @@
+{
+  "dataVersion": 1,
+  "broths": [
+    {
+      "id": "chicken-broth",
+      "name": "Chicken Broth",
+      "description": "Nước dùng gà nhạt, dùng cho canh rau hoặc món hầm nhẹ.",
+      "batchRecipe": [
+        { "ingredientId": "ga-ta", "name": "Xương hoặc phần gà", "quantity": 600, "unit": "g" },
+        { "ingredientId": "gung", "name": "Gừng", "quantity": 20, "unit": "g" },
+        { "ingredientId": "hanh-tim", "name": "Hành tím", "quantity": 40, "unit": "g" }
+      ],
+      "totalYield": { "quantity": 2000, "unit": "ml" },
+      "cubeSize": { "quantity": 250, "unit": "ml" },
+      "refrigeratorLifeDays": 3,
+      "freezerLifeDays": 60,
+      "recipesUsingBroth": ["canh-ga-nau-nam", "suon-non-ham-bi-do"],
+      "remainingAmount": { "quantity": 1000, "unit": "ml" },
+      "lowStockThreshold": { "quantity": 500, "unit": "ml" },
+      "waterSubstitution": {
+        "acceptable": true,
+        "effect": "Vị canh nhẹ hơn; nên tăng gừng/hành và nêm nhạt."
+      },
+      "status": "active"
+    },
+    {
+      "id": "vegetable-broth",
+      "name": "Vegetable Broth",
+      "description": "Nước dùng rau củ thanh nhẹ cho canh rau, canh bí và món chay.",
+      "batchRecipe": [
+        { "ingredientId": "ca-rot", "name": "Cà rốt", "quantity": 250, "unit": "g" },
+        { "ingredientId": "bi-xanh", "name": "Bí xanh", "quantity": 300, "unit": "g" },
+        { "ingredientId": "nam-huong-tuoi", "name": "Nấm hương tươi", "quantity": 120, "unit": "g" }
+      ],
+      "totalYield": { "quantity": 1800, "unit": "ml" },
+      "cubeSize": { "quantity": 250, "unit": "ml" },
+      "refrigeratorLifeDays": 3,
+      "freezerLifeDays": 60,
+      "recipesUsingBroth": ["canh-dau-hu-ca-chua", "canh-bi-do-nau-tom"],
+      "remainingAmount": { "quantity": 1000, "unit": "ml" },
+      "lowStockThreshold": { "quantity": 500, "unit": "ml" },
+      "waterSubstitution": {
+        "acceptable": true,
+        "effect": "Canh vẫn dùng được nhưng vị ngọt nền giảm."
+      },
+      "status": "active"
+    }
+  ]
+}

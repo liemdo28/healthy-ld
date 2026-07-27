@@ -10,20 +10,23 @@ test("planner to shopping to pantry persists and survives export/import", async 
   await page.getByRole("button", { name: /7 ngày/ }).click();
 
   const dinnerSelect = page.locator('[data-slot="dinner"]').first();
-  await dinnerSelect.selectOption("ca-basa-kho-tieu");
-  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
+  await dinnerSelect.selectOption("day-1-dinner");
+  await expect(page.locator(".planner-slot strong", { hasText: "Gà áp chảo sả, cải ngọt, canh bí đao và cơm" }).first()).toBeVisible();
+  await expect(page.getByText("Đủ đạm + rau + canh + cơm").first()).toBeVisible();
 
   const lunchSelect = page.locator('[data-slot="lunchNextDay"]').first();
-  await lunchSelect.selectOption("ga-kho-gung");
-  await expect(page.getByRole("link", { name: "Gà kho gừng" }).first()).toBeVisible();
+  await lunchSelect.selectOption("day-1-lunch");
+  await expect(page.locator(".planner-slot strong", { hasText: "Cá basa kho tiêu, rau muống luộc, canh rong biển đậu hũ và cơm" }).first()).toBeVisible();
 
   await page.reload();
-  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "Gà kho gừng" }).first()).toBeVisible();
+  await expect(page.locator(".planner-slot strong", { hasText: "Gà áp chảo sả, cải ngọt, canh bí đao và cơm" }).first()).toBeVisible();
+  await expect(page.locator(".planner-slot strong", { hasText: "Cá basa kho tiêu, rau muống luộc, canh rong biển đậu hũ và cơm" }).first()).toBeVisible();
 
   await page.goto("/shopping.html");
+  await expect(page.getByText("Gạo lứt/gạo trắng").first()).toBeVisible();
+  await expect(page.getByText("Kho Sauce")).toBeVisible();
+  await expect(page.getByText("Vegetable Broth")).toBeVisible();
   await expect(page.getByText("Cá basa phi lê")).toBeVisible();
-  await expect(page.getByText("Đùi gà lóc xương")).toBeVisible();
   await page.getByLabel(/Cá basa phi lê/).check();
   await expect(page.getByText("Còn cần mua")).toBeVisible();
 
@@ -51,7 +54,7 @@ test("planner to shopping to pantry persists and survives export/import", async 
   await expect(page.getByText("Đã nhập dữ liệu")).toBeVisible();
 
   await page.goto("/planner.html");
-  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
+  await expect(page.locator(".planner-slot strong", { hasText: "Cá basa kho tiêu, rau muống luộc, canh rong biển đậu hũ và cơm" }).first()).toBeVisible();
   await page.goto("/shopping.html");
   await expect(page.getByLabel(/Cá basa phi lê/)).toBeChecked();
   await page.goto("/pantry.html");
@@ -66,14 +69,15 @@ test("recipe detail add-to-planner modal creates a plan from scratch", async ({ 
   await expect(page.getByText('Đã thêm "Cá basa kho tiêu" vào kế hoạch')).toBeVisible();
 
   await page.goto("/planner.html");
-  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
+  await expect(page.getByText("Bữa ăn cũ chưa đủ rau, canh hoặc tinh bột")).toBeVisible();
+  await expect(page.locator(".meal-component strong", { hasText: "Cá basa kho tiêu" }).first()).toBeVisible();
 });
 
 test("invalid import is rejected without replacing current planner", async ({ page }) => {
   await page.goto("/planner.html");
   await page.getByRole("button", { name: /7 ngày/ }).click();
-  await page.locator('[data-slot="dinner"]').first().selectOption("ca-basa-kho-tieu");
-  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
+  await page.locator('[data-slot="dinner"]').first().selectOption("day-1-dinner");
+  await expect(page.locator(".planner-slot strong", { hasText: "Gà áp chảo sả, cải ngọt, canh bí đao và cơm" }).first()).toBeVisible();
 
   const badPayload = Buffer.from(JSON.stringify({ planner: { days: [{ date: "not-a-date" }] } }));
   await page.goto("/settings.html");
@@ -85,5 +89,5 @@ test("invalid import is rejected without replacing current planner", async ({ pa
   await expect(page.getByText(/không đúng định dạng|không phải ngày|phải là object|phải là số hợp lệ/)).toBeVisible();
 
   await page.goto("/planner.html");
-  await expect(page.getByRole("link", { name: "Cá basa kho tiêu" }).first()).toBeVisible();
+  await expect(page.locator(".planner-slot strong", { hasText: "Gà áp chảo sả, cải ngọt, canh bí đao và cơm" }).first()).toBeVisible();
 });

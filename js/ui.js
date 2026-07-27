@@ -48,7 +48,7 @@ export function icon(name, cls = "icon") {
 // ---------------------------------------------------------------------------
 const DEFAULT_SETTINGS = {
   theme: "system",
-  defaultServings: 2,
+  defaultServings: 4,
   defaultPlannerDuration: 7,
   currency: "VND",
 };

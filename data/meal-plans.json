@@ -1,249 +1,126 @@
 {
+  "dataVersion": 3,
   "plans": [
     {
       "id": "mau-7-ngay",
-      "name": "Kế hoạch mẫu 7 ngày",
+      "name": "Kitchen OS mẫu 7 ngày cho 4 người",
       "startDate": "2026-07-27",
       "durationDays": 7,
+      "defaultServings": 4,
       "days": [
         {
-          "date": "2026-07-26",
-          "dinner": {
-            "recipeId": "ca-basa-kho-tieu",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "ca-thu-sot-ca-chua",
-            "servings": 2
-          }
-        },
-        {
           "date": "2026-07-27",
-          "dinner": {
-            "recipeId": "ca-dieu-hong-hap-gung-hanh",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "ca-nuc-kho-thom",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-1-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-1-lunch", "servings": 4 }
         },
         {
           "date": "2026-07-28",
-          "dinner": {
-            "recipeId": "tom-hap-sa",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "uc-ga-ap-chao-sot-chanh",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-2-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-2-lunch", "servings": 4 }
         },
         {
           "date": "2026-07-29",
-          "dinner": {
-            "recipeId": "ga-kho-gung",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "ga-hap-la-chanh",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-3-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-3-lunch", "servings": 4 }
         },
         {
           "date": "2026-07-30",
-          "dinner": {
-            "recipeId": "canh-ga-nau-nam",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "ga-xao-sa-ot",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-4-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-4-lunch", "servings": 4 }
         },
         {
           "date": "2026-07-31",
-          "dinner": {
-            "recipeId": "thit-luoc-cham-mam-chua-ngot",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "suon-non-ham-bi-do",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-5-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-5-lunch", "servings": 4 }
         },
         {
           "date": "2026-08-01",
-          "dinner": {
-            "recipeId": "thit-heo-xao-cai-thia",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "bo-xao-bong-cai-xanh",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-6-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-6-lunch", "servings": 4 }
+        },
+        {
+          "date": "2026-08-02",
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-7-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-7-lunch", "servings": 4 }
         }
       ]
     },
     {
       "id": "mau-14-ngay",
-      "name": "Kế hoạch mẫu 14 ngày",
+      "name": "Kitchen OS mẫu 14 ngày cho 4 người",
       "startDate": "2026-07-27",
       "durationDays": 14,
+      "defaultServings": 4,
       "days": [
         {
-          "date": "2026-07-26",
-          "dinner": {
-            "recipeId": "ca-thu-sot-ca-chua",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "ca-dieu-hong-hap-gung-hanh",
-            "servings": 2
-          }
-        },
-        {
           "date": "2026-07-27",
-          "dinner": {
-            "recipeId": "ca-nuc-kho-thom",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "tom-hap-sa",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-1-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-1-lunch", "servings": 4 }
         },
         {
           "date": "2026-07-28",
-          "dinner": {
-            "recipeId": "uc-ga-ap-chao-sot-chanh",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "ga-kho-gung",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-2-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-2-lunch", "servings": 4 }
         },
         {
           "date": "2026-07-29",
-          "dinner": {
-            "recipeId": "ga-hap-la-chanh",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "canh-ga-nau-nam",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-3-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-3-lunch", "servings": 4 }
         },
         {
           "date": "2026-07-30",
-          "dinner": {
-            "recipeId": "ga-xao-sa-ot",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "thit-luoc-cham-mam-chua-ngot",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-4-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-4-lunch", "servings": 4 }
         },
         {
           "date": "2026-07-31",
-          "dinner": {
-            "recipeId": "suon-non-ham-bi-do",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "thit-heo-xao-cai-thia",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-5-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-5-lunch", "servings": 4 }
         },
         {
           "date": "2026-08-01",
-          "dinner": {
-            "recipeId": "bo-xao-bong-cai-xanh",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "bo-ham-bi-do-ca-rot",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-6-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-6-lunch", "servings": 4 }
         },
         {
           "date": "2026-08-02",
-          "dinner": {
-            "recipeId": "dau-hu-sot-nam",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "dau-hu-ap-chao-sa-ot",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-7-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-7-lunch", "servings": 4 }
         },
         {
           "date": "2026-08-03",
-          "dinner": {
-            "recipeId": "canh-dau-hu-ca-chua",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "trung-hap-thit-bam",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-1-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-1-lunch", "servings": 4 }
         },
         {
           "date": "2026-08-04",
-          "dinner": {
-            "recipeId": "trung-ap-chao-ca-chua",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "canh-bi-do-nau-tom",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-2-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-2-lunch", "servings": 4 }
         },
         {
           "date": "2026-08-05",
-          "dinner": {
-            "recipeId": "salad-dua-leo-ca-rot-chanh-toi",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "rau-muong-xao-toi",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-3-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-3-lunch", "servings": 4 }
         },
         {
           "date": "2026-08-06",
-          "dinner": {
-            "recipeId": "bong-cai-xanh-luoc-cham-trung",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "ca-basa-kho-tieu",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-4-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-4-lunch", "servings": 4 }
         },
         {
           "date": "2026-08-07",
-          "dinner": {
-            "recipeId": "ca-thu-sot-ca-chua",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "ca-dieu-hong-hap-gung-hanh",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-5-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-5-lunch", "servings": 4 }
         },
         {
           "date": "2026-08-08",
-          "dinner": {
-            "recipeId": "ca-nuc-kho-thom",
-            "servings": 2
-          },
-          "lunchNextDay": {
-            "recipeId": "tom-hap-sa",
-            "servings": 2
-          }
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-6-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-6-lunch", "servings": 4 }
+        },
+        {
+          "date": "2026-08-09",
+          "dinner": { "type": "mealBundle", "mealBundleId": "day-7-dinner", "servings": 4 },
+          "lunchNextDay": { "type": "mealBundle", "mealBundleId": "day-7-lunch", "servings": 4 }
         }
       ]
     }

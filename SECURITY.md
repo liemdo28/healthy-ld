@@ -9,3 +9,5 @@ Security principles:
 - Validate import payloads before writing localStorage.
 - Do not commit secrets or `.env` files.
 - Keep CSP in `_headers` compatible with the app without `unsafe-eval` or `unsafe-inline`.
+- Validate stored planner, shopping, pantry and settings shapes on read, not only during import.
+- JSON data for meal bundles, sauces and broths must never be rendered as raw HTML.

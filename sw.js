@@ -1,6 +1,6 @@
-const CACHE_NAME = "hvmps-v5";
-const DATA_CACHE = "hvmps-data-v5";
-const STATIC_CACHE = "hvmps-static-v5";
+const CACHE_NAME = "hld-v6";
+const DATA_CACHE = "hld-data-v6";
+const STATIC_CACHE = "hld-static-v6";
 
 const NAVIGATION_ASSETS = [
   "./",
@@ -56,6 +56,9 @@ const DATA_ASSETS = [
   "data/ingredients.json",
   "data/pantry.json",
   "data/meal-plans.json",
+  "data/meal-bundles.json",
+  "data/sauces.json",
+  "data/broths.json",
   "data/health-tags.json",
   "data/kitchen-reference.json",
   "data/project-progress.json",

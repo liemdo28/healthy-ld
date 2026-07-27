@@ -431,6 +431,11 @@
   background: var(--color-surface-alt);
 }
 
+.planner-slot--warning {
+  border-color: var(--color-warning);
+  background: var(--color-warning-soft);
+}
+
 .planner-slot__label {
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
@@ -441,6 +446,71 @@
 .planner-slot__actions {
   display: flex;
   gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.planner-slot__warning {
+  color: var(--color-warning);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-2);
+}
+
+.meal-bundle-card__head {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.meal-bundle-card__thumb {
+  width: 96px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.meal-components,
+.today-plan__components {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.meal-component,
+.today-plan__components span {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--font-size-sm);
+}
+
+.meal-component span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.kitchen-timeline {
+  margin-top: var(--space-3);
+}
+
+.kitchen-timeline summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: var(--font-weight-semibold);
+}
+
+.kitchen-timeline ol {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding-left: var(--space-5);
 }
 
 /* ---- Shopping list ---- */

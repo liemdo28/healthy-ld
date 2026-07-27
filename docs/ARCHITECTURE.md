@@ -11,3 +11,10 @@ Healthy LD is a static local-first PWA.
 - `sw.js` separates navigation, static assets and JSON cache strategies.
 
 Build output is created by `scripts/prepare-deploy.mjs` into `dist-pages/`.
+
+The planner domain now uses normalized meal bundles:
+
+- `data/meal-bundles.json` defines complete Vietnamese meals.
+- `data/meal-plans.json` references bundle IDs.
+- `js/storage.js` migrates legacy recipe slots into incomplete meal warnings.
+- `js/data-service.js` resolves bundles and aggregates shopping from every component, sauce and broth.

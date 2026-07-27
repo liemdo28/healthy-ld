@@ -1,8 +1,8 @@
 // localStorage wrapper: namespaced keys, safe JSON parsing, schema-checked import/export.
 const PREFIX = "hvmps.";
-export const CURRENT_DATA_VERSION = 2;
+export const CURRENT_DATA_VERSION = 3;
 export const DATA_VERSION = CURRENT_DATA_VERSION;
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 export const APP_VERSION = "1.0.0";
 
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
@@ -60,13 +60,80 @@ function assertDate(value, label) {
   return value;
 }
 
+function addDaysISO(dateStr, n) {
+  const d = new Date(`${dateStr}T00:00:00`);
+  d.setDate(d.getDate() + n);
+  const tzOffsetMs = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - tzOffsetMs).toISOString().slice(0, 10);
+}
+
+function validateCarb(value, label) {
+  if (value === null) return null;
+  if (!isPlainObject(value)) throw new Error(`${label} phải là object hoặc null.`);
+  hasOnlyKeys(value, ["type", "name", "gramsCookedPerPerson"], label);
+  const type = assertString(value.type, `${label}.type`, { max: 40 });
+  if (!["rice", "brown-rice", "noodle", "sweet-potato", "other"].includes(type)) {
+    throw new Error(`${label}.type không được hỗ trợ.`);
+  }
+  return {
+    type,
+    name: assertString(value.name, `${label}.name`),
+    gramsCookedPerPerson: assertNumber(value.gramsCookedPerPerson, `${label}.gramsCookedPerPerson`, { min: 1, max: 500 }),
+  };
+}
+
 function validateSlot(value, label) {
   if (value === null) return null;
   if (!isPlainObject(value)) throw new Error(`${label} phải là object hoặc null.`);
-  hasOnlyKeys(value, ["recipeId", "servings"], label);
+  if (value.recipeId) {
+    hasOnlyKeys(value, ["recipeId", "servings"], label);
+    return {
+      type: "legacyRecipe",
+      version: 2,
+      servings: assertNumber(value.servings, `${label}.servings`, { min: 1, max: 12, integer: true }),
+      mainRecipeId: assertString(value.recipeId, `${label}.recipeId`, { pattern: ID_PATTERN }),
+      vegetableRecipeId: null,
+      soupRecipeId: null,
+      carb: null,
+      isIncomplete: true,
+    };
+  }
+  if (value.mealBundleId) {
+    hasOnlyKeys(value, ["type", "mealBundleId", "servings", "completed", "timelineDone"], label);
+    const timelineDone = value.timelineDone;
+    return {
+      type: "mealBundle",
+      mealBundleId: assertString(value.mealBundleId, `${label}.mealBundleId`, { pattern: ID_PATTERN }),
+      servings: assertNumber(value.servings, `${label}.servings`, { min: 1, max: 12, integer: true }),
+      completed: assertBoolean(value.completed ?? false, `${label}.completed`),
+      timelineDone: isPlainObject(timelineDone)
+        ? Object.fromEntries(
+            Object.entries(timelineDone)
+              .slice(0, 80)
+              .map(([taskId, done]) => [
+                assertString(taskId, `${label}.timelineDone key`, { pattern: ID_PATTERN }),
+                assertBoolean(done, `${label}.timelineDone.${taskId}`),
+              ])
+          )
+        : {},
+    };
+  }
+  hasOnlyKeys(
+    value,
+    ["type", "version", "servings", "mainRecipeId", "vegetableRecipeId", "soupRecipeId", "carb", "isIncomplete"],
+    label
+  );
   return {
-    recipeId: assertString(value.recipeId, `${label}.recipeId`, { pattern: ID_PATTERN }),
+    type: "legacyRecipe",
+    version: assertNumber(value.version ?? 2, `${label}.version`, { min: 2, max: 3, integer: true }),
     servings: assertNumber(value.servings, `${label}.servings`, { min: 1, max: 12, integer: true }),
+    mainRecipeId: assertString(value.mainRecipeId, `${label}.mainRecipeId`, { pattern: ID_PATTERN }),
+    vegetableRecipeId: value.vegetableRecipeId
+      ? assertString(value.vegetableRecipeId, `${label}.vegetableRecipeId`, { pattern: ID_PATTERN })
+      : null,
+    soupRecipeId: value.soupRecipeId ? assertString(value.soupRecipeId, `${label}.soupRecipeId`, { pattern: ID_PATTERN }) : null,
+    carb: validateCarb(value.carb ?? null, `${label}.carb`),
+    isIncomplete: assertBoolean(value.isIncomplete ?? true, `${label}.isIncomplete`),
   };
 }
 
@@ -79,13 +146,19 @@ export function validatePlanner(value) {
   if (!Array.isArray(days) || days.length !== durationDays) {
     throw new Error("Planner.days phải là mảng khớp số ngày.");
   }
+  const startDate = assertDate(value.startDate, "Planner.startDate");
+  const seenDates = new Set();
   return {
-    startDate: assertDate(value.startDate, "Planner.startDate"),
+    startDate,
     durationDays,
     days: days.map((day, index) => {
       if (!isPlainObject(day)) throw new Error(`Planner.days[${index}] phải là object.`);
       hasOnlyKeys(day, ["date", ...VALID_SLOT_KEYS], `Planner.days[${index}]`);
-      const clean = { date: assertDate(day.date, `Planner.days[${index}].date`) };
+      const date = assertDate(day.date, `Planner.days[${index}].date`);
+      if (date !== addDaysISO(startDate, index)) throw new Error("Planner.days phải liên tục từ startDate.");
+      if (seenDates.has(date)) throw new Error("Planner.days không được trùng ngày.");
+      seenDates.add(date);
+      const clean = { date };
       for (const slotKey of VALID_SLOT_KEYS) {
         clean[slotKey] = validateSlot(day[slotKey] ?? null, `Planner.days[${index}].${slotKey}`);
       }
@@ -104,7 +177,7 @@ function validateSettings(value) {
   if (currency !== "VND") throw new Error("Settings.currency hiện chỉ hỗ trợ VND.");
   return {
     theme,
-    defaultServings: assertNumber(value.defaultServings ?? 2, "Settings.defaultServings", { min: 1, max: 12, integer: true }),
+    defaultServings: assertNumber(value.defaultServings ?? 4, "Settings.defaultServings", { min: 1, max: 12, integer: true }),
     defaultPlannerDuration: assertNumber(value.defaultPlannerDuration ?? 7, "Settings.defaultPlannerDuration", {
       min: 1,
       max: 60,
@@ -131,7 +204,7 @@ function validateShopping(value) {
       if (!isPlainObject(item)) throw new Error(`Shopping.items[${index}] phải là object.`);
       hasOnlyKeys(
         item,
-        ["ingredientId", "name", "quantity", "unit", "sources", "sourceRecipeIds", "checked", "category"],
+        ["ingredientId", "name", "quantity", "unit", "sources", "sourceRecipeIds", "sourceMealIds", "checked", "category"],
         `Shopping.items[${index}]`
       );
       const sources = item.sourceRecipeIds ?? item.sources ?? [];
@@ -145,6 +218,9 @@ function validateShopping(value) {
         unit: assertString(item.unit, `Shopping.items[${index}].unit`, { max: 40 }),
         sourceRecipeIds: Array.isArray(sources)
           ? sources.slice(0, 50).map((s) => assertString(s, "Shopping.sourceRecipeIds", { max: 120, pattern: ID_PATTERN }))
+          : [],
+        sourceMealIds: Array.isArray(item.sourceMealIds)
+          ? item.sourceMealIds.slice(0, 50).map((s) => assertString(s, "Shopping.sourceMealIds", { max: 120, pattern: ID_PATTERN }))
           : [],
         checked: assertBoolean(item.checked ?? false, `Shopping.items[${index}].checked`),
         category: assertString(item.category, `Shopping.items[${index}].category`, { optional: true, max: 40 }),
@@ -249,6 +325,53 @@ export function get(key, fallback) {
     console.warn(`[storage] Corrupt data for "${key}", using fallback.`, err);
     return fallback;
   }
+}
+
+export function getSettingsSafe(fallback) {
+  try {
+    return validateSettings(get("settings", fallback) ?? fallback);
+  } catch (err) {
+    console.warn("[storage] Invalid settings shape, using fallback.", err);
+    remove("settings");
+    return fallback;
+  }
+}
+
+export function getPlannerSafe(fallback = null) {
+  try {
+    const raw = get("planner", fallback);
+    return raw == null ? fallback : validatePlanner(raw);
+  } catch (err) {
+    console.warn("[storage] Invalid planner shape, using fallback.", err);
+    remove("planner");
+    return fallback;
+  }
+}
+
+export function getShoppingSafe(fallback = null) {
+  try {
+    const raw = get("shopping", fallback);
+    return raw == null ? fallback : validateShopping(raw);
+  } catch (err) {
+    console.warn("[storage] Invalid shopping shape, using fallback.", err);
+    remove("shopping");
+    return fallback;
+  }
+}
+
+export function getPantrySafe(fallback = null) {
+  try {
+    const raw = get("pantry", fallback);
+    return raw == null ? fallback : validatePantry(raw);
+  } catch (err) {
+    console.warn("[storage] Invalid pantry shape, using fallback.", err);
+    remove("pantry");
+    return fallback;
+  }
+}
+
+export function getInventorySafe(fallback = null) {
+  return getPantrySafe(fallback);
 }
 
 export function set(key, value) {

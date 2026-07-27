@@ -3,6 +3,9 @@ import {
   loadIngredients,
   loadPantrySeed,
   loadMealPlans,
+  loadMealBundles,
+  loadSauces,
+  loadBroths,
   loadHealthTags,
   loadKitchenReference,
   loadProjectProgress,
@@ -15,6 +18,10 @@ import {
   formatDateVi,
   todayISO,
   buildShoppingItemsFromPlanner,
+  mealSlotStatus,
+  resolveMealSlot,
+  recipeIdsForBundle,
+  totalMealMinutes,
   shoppingCategoryForIngredient,
   SHOPPING_CATEGORY_LABELS,
   INGREDIENT_GROUP_LABELS,
@@ -36,10 +43,86 @@ function slotLabel(slot) {
   return slot === "dinner" ? "Bữa tối" : "Trưa hôm sau";
 }
 
-function recipeOptionHtml(recipes, selected = "") {
-  return `<option value="">Chưa chọn</option>${recipes
-    .map((recipe) => `<option value="${recipe.id}" ${recipe.id === selected ? "selected" : ""}>${escapeHtml(recipe.name)}</option>`)
+function mealBundleOptionHtml(bundles, selected = "") {
+  return `<option value="">Chưa chọn bữa hoàn chỉnh</option>${bundles
+    .map((bundle) => `<option value="${bundle.id}" ${bundle.id === selected ? "selected" : ""}>${escapeHtml(bundle.name)}</option>`)
     .join("")}`;
+}
+
+function componentLabel(component, recipes) {
+  if (!component) return "Chưa có";
+  if (component.kind === "recipe") return component.label || getRecipeById(recipes, component.recipeId)?.name || "Công thức đã bị xóa";
+  return component.label || component.name || "Thành phần đơn giản";
+}
+
+function bundleImage(bundle, recipes) {
+  const firstRecipe = recipeIdsForBundle(bundle)
+    .map((id) => getRecipeById(recipes, id))
+    .find(Boolean);
+  return firstRecipe?.image || "assets/illustrations/kitchen-os-cartoon.webp";
+}
+
+function mealBundleSummaryHtml(bundle, recipes) {
+  if (!bundle) return "";
+  const rows = [
+    ["Đạm", bundle.components?.main],
+    ["Rau", bundle.components?.vegetable],
+    ["Canh", bundle.components?.soup],
+    ["Tinh bột", bundle.components?.carb],
+  ];
+  return `<div class="meal-components">
+    ${rows
+      .map(
+        ([label, component]) => `<div class="meal-component">
+          <span>${escapeHtml(label)}</span>
+          <strong>${escapeHtml(componentLabel(component, recipes))}</strong>
+        </div>`
+      )
+      .join("")}
+  </div>`;
+}
+
+function timelineHtml(bundle) {
+  if (!bundle) return "";
+  const labels = {
+    "wash-veg": "Rửa rau, để riêng rau ăn tối và rau hộp trưa",
+    "start-rice": "Nấu cơm một lần cho cả tối nay và trưa mai",
+    "marinate-chicken": "Ướp gà, giữ riêng thớt sống",
+    "cook-soup": "Nấu canh cho bữa tối",
+    "boil-veg": "Luộc rau ăn tối",
+    "pan-sear-main": "Áp chảo món đạm chính",
+    "serve-dinner": "Dọn bữa tối",
+    "start-kho": "Bắt đầu món kho/hầm cho trưa mai",
+    "boil-lunch-veg": "Luộc rau trưa mai, để ráo trước khi đóng hộp",
+    "cook-lunch-soup": "Nấu canh trưa mai và chuẩn bị hộp chống rò",
+    "cool-lunch": "Làm nguội thức ăn trưa mai dưới 2 giờ",
+    "pack-lunch": "Đóng riêng cơm, đạm, rau và canh",
+    "label-fridge": "Dán nhãn ngày và cho vào ngăn mát",
+    "steam-main": "Hấp món đạm chính",
+    "steam-veg": "Hấp rau",
+    "prep-tofu": "Sơ chế đậu hũ và nấm",
+    "stir-fry-veg": "Xào rau nhanh lửa lớn",
+    "finish-main": "Hoàn thiện món chính",
+    "cook-tomato-fish": "Nấu cá sốt cà chua cho hộp trưa",
+    "season-chicken": "Ướp gà paprika",
+    "dress-salad": "Trộn salad sát giờ ăn, để sốt riêng nếu cần",
+    "cook-pork-sauce": "Nấu heo sốt gừng cho hộp trưa",
+    "steam-shrimp": "Hấp tôm sả",
+    "cook-tofu-mushroom": "Kho đậu hũ nấm",
+    "steam-lunch-veg": "Hấp rau cho hộp trưa",
+    "stir-fry-main": "Xào món chính nhanh, tránh quá lửa",
+    "make-salad": "Chuẩn bị salad và để sốt riêng",
+    "pan-sear-fish": "Áp chảo cá",
+    "start-stew": "Bắt đầu món hầm lâu trước",
+  };
+  return `<details class="kitchen-timeline">
+    <summary>Bắt đầu nấu tối nay</summary>
+    <ol>
+      ${(bundle.timelineTasks || [])
+        .map((task, index) => `<li><label><input type="checkbox" data-task="${escapeHtml(bundle.id)}:${escapeHtml(task)}"> <span>${18 + Math.floor(index / 4)}:${String((index % 4) * 10).padStart(2, "0")} · ${escapeHtml(labels[task] || task)}</span></label></li>`)
+        .join("")}
+    </ol>
+  </details>`;
 }
 
 async function renderRecipeDetail() {
@@ -58,7 +141,7 @@ async function renderRecipeDetail() {
     return;
   }
   const tagMap = Object.fromEntries(healthTagsData.tags.map((tag) => [tag.id, tag.name]));
-  let servings = recipe.baseServings;
+  let servings = getSettings().defaultServings || 4;
 
   function ingredientRows(items) {
     return items
@@ -150,7 +233,7 @@ async function renderRecipeDetail() {
 
     el("recipe-detail-region").querySelectorAll("[data-step]").forEach((button) => {
       button.addEventListener("click", () => {
-        servings = Math.max(1, Math.min(6, servings + Number(button.dataset.step)));
+        servings = Math.max(1, Math.min(12, servings + Number(button.dataset.step)));
         render();
       });
     });
@@ -162,26 +245,39 @@ async function renderRecipeDetail() {
     el("recipe-detail-region").querySelector("[data-print]").addEventListener("click", () => window.print());
   }
 
-  document.title = `${recipe.name} — HVMPS`;
+  document.title = `${recipe.name} | Healthy LD`;
   render();
 }
 
 async function renderPlanner() {
-  const [recipes, plans] = await Promise.all([loadRecipes(), loadMealPlans()]);
+  const [recipes, plans, mealBundleData] = await Promise.all([loadRecipes(), loadMealPlans(), loadMealBundles()]);
+  const mealBundles = mealBundleData.bundles || [];
   let planner = getPlanner();
 
   function renderSlot(day, slotKey) {
     const slot = day[slotKey];
-    const recipe = slot ? getRecipeById(recipes, slot.recipeId) : null;
-    return `<div class="planner-slot ${recipe ? "planner-slot--filled" : ""}">
+    const status = mealSlotStatus(slot, mealBundles);
+    const bundle = resolveMealSlot(slot, mealBundles);
+    const image = bundle ? bundleImage(bundle, recipes) : "assets/illustrations/kitchen-os-cartoon.webp";
+    const minutes = bundle ? totalMealMinutes(bundle, recipes) : null;
+    return `<div class="planner-slot planner-slot--meal ${status.complete ? "planner-slot--filled" : "planner-slot--warning"}">
       <div>
         <div class="planner-slot__label">${slotLabel(slotKey)}</div>
-        <strong>${recipe ? `<a href="recipe.html?id=${recipe.id}">${escapeHtml(recipe.name)}</a>` : "Chưa chọn món"}</strong>
-        ${slot ? `<div class="text-xs text-muted">${slot.servings} khẩu phần</div>` : ""}
+        <div class="meal-bundle-card__head">
+          <img class="meal-bundle-card__thumb" src="${escapeHtml(image)}" alt="" loading="lazy" decoding="async" width="96" height="64">
+          <div>
+            <strong>${bundle ? escapeHtml(bundle.name) : "Chưa chọn bữa hoàn chỉnh"}</strong>
+            <div class="text-xs text-muted">${slot ? `${slot.servings} khẩu phần · ${minutes?.elapsedMinutes || 0} phút tổng` : "Mặc định cho gia đình 4 người"}</div>
+            <span class="badge badge--${status.complete ? "success" : "warning"}">${status.complete ? "Đủ đạm + rau + canh + cơm" : "Bữa chưa hoàn chỉnh"}</span>
+          </div>
+        </div>
+        ${bundle ? mealBundleSummaryHtml(bundle, recipes) : ""}
+        ${status.issues.length ? `<p class="planner-slot__warning">${escapeHtml(status.issues.join(" "))}</p>` : ""}
+        ${timelineHtml(bundle)}
       </div>
       <div class="planner-slot__actions">
-        <select class="select" data-date="${day.date}" data-slot="${slotKey}" aria-label="Chọn ${slotLabel(slotKey)}">${recipeOptionHtml(recipes, slot?.recipeId)}</select>
-        <input class="input input--servings" type="number" min="1" max="6" value="${slot?.servings || 2}" data-servings="${day.date}:${slotKey}" aria-label="Khẩu phần">
+        <select class="select" data-date="${day.date}" data-slot="${slotKey}" aria-label="Chọn ${slotLabel(slotKey)}">${mealBundleOptionHtml(mealBundles.filter((bundle) => slotKey === "dinner" ? bundle.mealType === "dinner" : bundle.mealType === "tomorrowLunch"), slot?.mealBundleId)}</select>
+        <input class="input input--servings" type="number" min="1" max="12" value="${slot?.servings || 4}" data-servings="${day.date}:${slotKey}" aria-label="Khẩu phần">
         <button class="btn btn--icon btn--sm btn--ghost" type="button" data-clear="${day.date}:${slotKey}" aria-label="Xóa món">${icon("trash")}</button>
       </div>
     </div>`;
@@ -192,7 +288,7 @@ async function renderPlanner() {
       <div class="page-header">
         <div>
           <h1 class="page-header__title">Kế hoạch bữa ăn</h1>
-          <p class="page-header__subtitle">Lên kế hoạch 7/14/30 ngày và sinh danh sách mua sắm tự động.</p>
+          <p class="page-header__subtitle">Mỗi tối có bữa tối hoàn chỉnh và nấu đồng thời toàn bộ trưa mai cho gia đình 4 người.</p>
         </div>
       </div>
       <div class="card planner-toolbar">
@@ -235,8 +331,18 @@ async function renderPlanner() {
     el("planner-region").querySelectorAll("[data-slot]").forEach((select) => {
       select.addEventListener("change", () => {
         const servingInput = el("planner-region").querySelector(`[data-servings="${select.dataset.date}:${select.dataset.slot}"]`);
-        const servings = Math.max(1, Math.min(6, Number(servingInput.value) || 2));
-        planner = setSlot(planner, select.dataset.date, select.dataset.slot, select.value ? { recipeId: select.value, servings } : null);
+        const servings = Math.max(1, Math.min(12, Number(servingInput.value) || 4));
+        planner = setSlot(planner, select.dataset.date, select.dataset.slot, select.value ? { type: "mealBundle", mealBundleId: select.value, servings } : null);
+        render();
+      });
+    });
+    el("planner-region").querySelectorAll("[data-servings]").forEach((input) => {
+      input.addEventListener("change", () => {
+        const [date, slotKey] = input.dataset.servings.split(":");
+        const day = planner.days.find((candidate) => candidate.date === date);
+        const slot = day?.[slotKey];
+        if (!slot) return;
+        planner = setSlot(planner, date, slotKey, { ...slot, servings: Math.max(1, Math.min(12, Number(input.value) || 4)) });
         render();
       });
     });
@@ -253,15 +359,21 @@ async function renderPlanner() {
 }
 
 async function renderShopping() {
-  const [recipes, ingredients] = await Promise.all([loadRecipes(), loadIngredients()]);
+  const [recipes, ingredients, mealBundleData, sauceData, brothData] = await Promise.all([
+    loadRecipes(),
+    loadIngredients(),
+    loadMealBundles(),
+    loadSauces(),
+    loadBroths(),
+  ]);
   const planner = getPlanner();
   const saved = get("shopping", null);
-  const items = planner ? buildShoppingItemsFromPlanner(planner, recipes) : [];
+  const items = planner ? buildShoppingItemsFromPlanner(planner, recipes, mealBundleData.bundles || [], sauceData.sauces || [], brothData.broths || []) : [];
   const checked = new Set((saved?.items || []).filter((item) => item.checked).map((item) => `${item.ingredientId || item.name}__${item.unit}`));
   const enriched = items.map((item) => {
     const ingredient = getIngredientById(ingredients, item.ingredientId);
     const key = `${item.ingredientId || item.name}__${item.unit}`;
-    return { ...item, key, checked: checked.has(key), category: shoppingCategoryForIngredient(ingredient) };
+    return { ...item, key, checked: checked.has(key), category: item.category || shoppingCategoryForIngredient(ingredient) };
   });
 
   function save() {
@@ -437,7 +549,7 @@ async function renderReference() {
 async function renderProgressPage() {
   const progress = get("progress", null) || (await loadProjectProgress());
   el("progress-region").innerHTML = `
-    <div class="page-header"><div><h1 class="page-header__title">Tiến độ dự án</h1><p class="page-header__subtitle">Theo dõi các volume xây dựng HVMPS.</p></div></div>
+    <div class="page-header"><div><h1 class="page-header__title">Tiến độ dự án</h1><p class="page-header__subtitle">Theo dõi các volume xây dựng Healthy LD.</p></div></div>
     <div class="stack">
       ${progress.volumes
         .map((volume) => {
@@ -471,12 +583,12 @@ function renderSettings() {
   el("settings-region").innerHTML = `
     <div class="page-header"><div><h1 class="page-header__title">Cài đặt</h1><p class="page-header__subtitle">Tùy chỉnh mặc định và quản lý dữ liệu cục bộ.</p></div></div>
     <section class="card settings-section">
-      <div class="settings-row"><div><strong>Khẩu phần mặc định</strong><p class="text-sm text-muted">Dùng khi thêm món vào kế hoạch.</p></div><input class="input input--settings-number" type="number" min="1" max="6" value="${settings.defaultServings}" data-setting="defaultServings" aria-label="Khẩu phần mặc định"></div>
+      <div class="settings-row"><div><strong>Khẩu phần mặc định</strong><p class="text-sm text-muted">Dùng khi thêm món vào kế hoạch; mặc định Healthy LD là gia đình 4 người.</p></div><input class="input input--settings-number" type="number" min="1" max="12" value="${settings.defaultServings}" data-setting="defaultServings" aria-label="Khẩu phần mặc định"></div>
       <div class="settings-row"><div><strong>Số ngày mặc định</strong><p class="text-sm text-muted">Dùng cho planner mới.</p></div><select class="select select--settings-duration" data-setting="defaultPlannerDuration" aria-label="Số ngày mặc định"><option value="7">7</option><option value="14">14</option><option value="30">30</option></select></div>
     </section>
     <section class="card settings-section">
       <div class="settings-row"><div><strong>Xuất dữ liệu</strong><p class="text-sm text-muted">Tải toàn bộ dữ liệu localStorage thành JSON.</p></div><button class="btn btn--outline" type="button" data-export>${icon("download")}Xuất JSON</button></div>
-      <div class="settings-row"><div><strong>Nhập dữ liệu</strong><p class="text-sm text-muted">Khôi phục từ file JSON HVMPS.</p></div><input class="input input--file" type="file" accept="application/json" data-import aria-label="Nhập dữ liệu JSON"></div>
+      <div class="settings-row"><div><strong>Nhập dữ liệu</strong><p class="text-sm text-muted">Khôi phục từ file JSON Healthy LD.</p></div><input class="input input--file" type="file" accept="application/json" data-import aria-label="Nhập dữ liệu JSON"></div>
       <div class="settings-row"><div><strong>Xóa dữ liệu cục bộ</strong><p class="text-sm text-muted">Chỉ xóa dữ liệu trên trình duyệt này.</p></div><button class="btn btn--danger" type="button" data-clear>${icon("trash")}Xóa</button></div>
     </section>`;
   el("settings-region").querySelector('[data-setting="defaultPlannerDuration"]').value = String(settings.defaultPlannerDuration);
@@ -490,7 +602,7 @@ function renderSettings() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(exportAll(), null, 2)], { type: "application/json" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = "hvmps-data.json";
+    link.download = "Healthy LD-data.json";
     link.click();
     URL.revokeObjectURL(url);
   });

@@ -1,9 +1,9 @@
 // Single source of truth for reading/writing the user's meal plan.
-import { get, set, VALID_SLOT_KEYS, validatePlanner } from "./storage.js";
+import { getPlannerSafe, set, VALID_SLOT_KEYS, validatePlanner } from "./storage.js";
 import { addDaysISO } from "./data-service.js";
 
 export function getPlanner() {
-  return get("planner", null);
+  return getPlannerSafe(null);
 }
 
 export function savePlanner(planner) {
@@ -69,7 +69,8 @@ export function recipeUsageCounts(planner) {
   const counts = {};
   (planner?.days || []).forEach((d) => {
     VALID_SLOT_KEYS.map((slotKey) => d[slotKey]).forEach((s) => {
-      if (s && s.recipeId) counts[s.recipeId] = (counts[s.recipeId] || 0) + 1;
+      const id = s?.recipeId || s?.mainRecipeId || s?.mealBundleId;
+      if (id) counts[id] = (counts[id] || 0) + 1;
     });
   });
   return counts;

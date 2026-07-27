@@ -5,6 +5,8 @@ import {
   buildShoppingItemsFromPlanner,
   filterRecipes,
   formatQuantity,
+  isCompleteMealBundle,
+  mealCompletenessIssues,
   normalizeText,
   scaleRecipeIngredients,
   searchRecipes,
@@ -65,6 +67,56 @@ test("planner shopping item builder reads all supported meal slots", () => {
   };
   const items = buildShoppingItemsFromPlanner({ days: [{ breakfast: { recipeId: "r1", servings: 1 }, snack: { recipeId: "r1", servings: 1 } }] }, [recipe]);
   assert.equal(items[0].quantity, 200);
+});
+
+test("meal bundle completeness requires protein, vegetable, soup and carb", () => {
+  assert.equal(
+    isCompleteMealBundle({
+      servings: 4,
+      components: { main: {}, vegetable: {}, soup: {}, carb: {} },
+    }),
+    true
+  );
+  assert.deepEqual(mealCompletenessIssues({ servings: 4, components: { main: {}, vegetable: {}, carb: {} } }), ["Thiếu món canh."]);
+});
+
+test("planner shopping builder includes all bundle components, sauces and broths at 4 servings", () => {
+  const recipes = [
+    {
+      id: "ga-main",
+      baseServings: 2,
+      ingredients: [{ ingredientId: "ga", name: "Gà", quantity: 250, unit: "g", scalable: true }],
+      seasonings: [],
+    },
+  ];
+  const bundles = [
+    {
+      id: "bundle-1",
+      servings: 4,
+      components: {
+        main: { kind: "recipe", recipeId: "ga-main" },
+        vegetable: { kind: "simple", items: [{ ingredientId: "rau", name: "Rau", quantity: 500, unit: "g" }] },
+        soup: { kind: "simple", items: [{ ingredientId: "bi", name: "Bí", quantity: 400, unit: "g" }] },
+        carb: { kind: "carb", items: [{ ingredientId: "gao", name: "Gạo", quantity: 320, unit: "g" }] },
+      },
+      sauceRequirements: [{ sauceId: "kho-sauce", quantity: 90, unit: "ml" }],
+      brothRequirements: [{ brothId: "vegetable-broth", quantity: 600, unit: "ml" }],
+    },
+  ];
+  const items = buildShoppingItemsFromPlanner(
+    { days: [{ dinner: { type: "mealBundle", mealBundleId: "bundle-1", servings: 4 } }] },
+    recipes,
+    bundles,
+    [{ id: "kho-sauce", name: "Kho Sauce" }],
+    [{ id: "vegetable-broth", name: "Vegetable Broth" }]
+  );
+  const byName = Object.fromEntries(items.map((item) => [item.name, item]));
+  assert.equal(byName["Gà"].quantity, 500);
+  assert.equal(byName["Rau"].quantity, 500);
+  assert.equal(byName["Bí"].quantity, 400);
+  assert.equal(byName["Gạo"].quantity, 320);
+  assert.equal(byName["Kho Sauce"].quantity, 90);
+  assert.equal(byName["Vegetable Broth"].quantity, 600);
 });
 
 test("quantity formatter produces readable fractions", () => {

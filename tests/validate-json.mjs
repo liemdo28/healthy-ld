@@ -6,6 +6,9 @@ const jsonFiles = [
   "data/ingredients.json",
   "data/pantry.json",
   "data/meal-plans.json",
+  "data/meal-bundles.json",
+  "data/sauces.json",
+  "data/broths.json",
   "data/health-tags.json",
   "data/kitchen-reference.json",
   "data/project-progress.json",
@@ -22,6 +25,12 @@ const ingredients = data["data/ingredients.json"];
 const ingredientIds = new Set(ingredients.map((item) => item.id));
 const recipeIds = new Set(recipes.map((recipe) => recipe.id));
 const recipeSlugs = new Set(recipes.map((recipe) => recipe.slug));
+const mealBundles = data["data/meal-bundles.json"].bundles;
+const mealBundleIds = new Set(mealBundles.map((bundle) => bundle.id));
+const sauces = data["data/sauces.json"].sauces;
+const sauceIds = new Set(sauces.map((sauce) => sauce.id));
+const broths = data["data/broths.json"].broths;
+const brothIds = new Set(broths.map((broth) => broth.id));
 
 assert.ok(ingredients.length >= 45, "Expected at least 45 ingredients");
 assert.equal(ingredientIds.size, ingredients.length, "Ingredient ids must be unique");
@@ -51,13 +60,72 @@ for (const recipe of recipes) {
   }
 }
 
-for (const plan of data["data/meal-plans.json"].plans) {
-  assert.equal(plan.days.length, plan.durationDays, `${plan.id} day count must match duration`);
-  for (const day of plan.days) {
-    for (const slot of [day.dinner, day.lunchNextDay]) {
-      if (slot) assert.ok(recipeIds.has(slot.recipeId), `${plan.id} references missing recipe ${slot.recipeId}`);
+function addDaysISO(dateStr, offset) {
+  const d = new Date(`${dateStr}T00:00:00`);
+  d.setDate(d.getDate() + offset);
+  const tzOffsetMs = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - tzOffsetMs).toISOString().slice(0, 10);
+}
+
+function validateComponent(bundle, key) {
+  const component = bundle.components?.[key];
+  assert.ok(component, `${bundle.id} missing ${key}`);
+  if (component.kind === "recipe") {
+    assert.ok(recipeIds.has(component.recipeId), `${bundle.id}/${key} references missing recipe ${component.recipeId}`);
+  } else {
+    const items = component.items || component.ingredients || [];
+    assert.ok(items.length > 0, `${bundle.id}/${key} needs shopping items`);
+    for (const item of items) {
+      assert.ok(ingredientIds.has(item.ingredientId), `${bundle.id}/${key} references missing ingredient ${item.ingredientId}`);
+      assert.ok(Number.isFinite(item.quantity) && item.quantity > 0, `${bundle.id}/${key}/${item.name} needs positive quantity`);
     }
   }
 }
 
-console.log(`Validated ${jsonFiles.length} JSON files, ${ingredients.length} ingredients and ${recipes.length} recipes.`);
+assert.ok(mealBundles.length >= 14, "Expected at least 14 meal bundles for the 7-day dinner/lunch workflow");
+assert.equal(mealBundleIds.size, mealBundles.length, "Meal bundle ids must be unique");
+for (const bundle of mealBundles) {
+  assert.ok(bundle.id && bundle.name, "Meal bundle needs id/name");
+  assert.equal(bundle.servings, 4, `${bundle.id} must default to 4 servings`);
+  for (const key of ["main", "vegetable", "soup", "carb"]) validateComponent(bundle, key);
+  assert.ok(bundle.nutritionSummary?.isEstimate, `${bundle.id} nutrition must be labeled estimate`);
+  for (const field of ["caloriesKcal", "proteinG", "carbohydratesG", "fatG", "saturatedFatG", "fiberG", "sodiumMg"]) {
+    assert.ok(Number.isFinite(bundle.nutritionSummary[field]) && bundle.nutritionSummary[field] >= 0, `${bundle.id} invalid nutrition ${field}`);
+  }
+  for (const score of ["heartHealthyScore", "fattyLiverFriendlyScore", "mealPrepScore", "lunchFriendlyScore", "familyFriendlyScore"]) {
+    assert.ok(Number.isFinite(bundle.scores?.[score]) && bundle.scores[score] >= 0 && bundle.scores[score] <= 100, `${bundle.id} invalid ${score}`);
+  }
+  for (const req of bundle.sauceRequirements || []) assert.ok(sauceIds.has(req.sauceId), `${bundle.id} references missing sauce ${req.sauceId}`);
+  for (const req of bundle.brothRequirements || []) assert.ok(brothIds.has(req.brothId), `${bundle.id} references missing broth ${req.brothId}`);
+}
+
+for (const sauce of sauces) {
+  assert.ok(sauce.id && sauce.name && sauce.batchYield, `${sauce.id} sauce needs core fields`);
+  for (const item of sauce.ingredients || []) assert.ok(ingredientIds.has(item.ingredientId), `${sauce.id} references missing ingredient ${item.ingredientId}`);
+}
+
+for (const broth of broths) {
+  assert.ok(broth.id && broth.name && broth.totalYield && broth.cubeSize, `${broth.id} broth needs core fields`);
+  for (const item of broth.batchRecipe || []) assert.ok(ingredientIds.has(item.ingredientId), `${broth.id} references missing ingredient ${item.ingredientId}`);
+}
+
+for (const plan of data["data/meal-plans.json"].plans) {
+  assert.equal(plan.days.length, plan.durationDays, `${plan.id} day count must match duration`);
+  assert.equal(plan.days[0].date, plan.startDate, `${plan.id} first day must equal startDate`);
+  const seenDates = new Set();
+  for (const [index, day] of plan.days.entries()) {
+    assert.equal(day.date, addDaysISO(plan.startDate, index), `${plan.id} dates must be continuous`);
+    assert.ok(!seenDates.has(day.date), `${plan.id} must not duplicate dates`);
+    seenDates.add(day.date);
+    for (const slot of [day.dinner, day.lunchNextDay]) {
+      if (slot) {
+        assert.equal(slot.servings, 4, `${plan.id}/${day.date} must use 4 servings`);
+        assert.ok(mealBundleIds.has(slot.mealBundleId), `${plan.id} references missing meal bundle ${slot.mealBundleId}`);
+      }
+    }
+  }
+}
+
+console.log(
+  `Validated ${jsonFiles.length} JSON files, ${ingredients.length} ingredients, ${recipes.length} recipes and ${mealBundles.length} meal bundles.`
+);
