@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+const day1DinnerName = "Gà áp chảo sả, cải ngọt luộc, canh bí đao thịt bằm và cơm";
+
 test.beforeEach(async ({ page }) => {
   await page.goto("/index.html");
   await page.evaluate(() => localStorage.clear());
@@ -11,7 +13,7 @@ test("planner to shopping to pantry persists and survives export/import", async 
 
   const dinnerSelect = page.locator('[data-slot="dinner"]').first();
   await dinnerSelect.selectOption("day-1-dinner");
-  await expect(page.locator(".planner-slot strong", { hasText: "Gà áp chảo sả, cải ngọt, canh bí đao và cơm" }).first()).toBeVisible();
+  await expect(page.locator(".planner-slot strong", { hasText: day1DinnerName }).first()).toBeVisible();
   await expect(page.getByText("Đủ đạm + rau + canh + cơm").first()).toBeVisible();
 
   const lunchSelect = page.locator('[data-slot="lunchNextDay"]').first();
@@ -19,13 +21,13 @@ test("planner to shopping to pantry persists and survives export/import", async 
   await expect(page.locator(".planner-slot strong", { hasText: "Cá basa kho tiêu, rau muống luộc, canh rong biển đậu hũ và cơm" }).first()).toBeVisible();
 
   await page.reload();
-  await expect(page.locator(".planner-slot strong", { hasText: "Gà áp chảo sả, cải ngọt, canh bí đao và cơm" }).first()).toBeVisible();
+  await expect(page.locator(".planner-slot strong", { hasText: day1DinnerName }).first()).toBeVisible();
   await expect(page.locator(".planner-slot strong", { hasText: "Cá basa kho tiêu, rau muống luộc, canh rong biển đậu hũ và cơm" }).first()).toBeVisible();
 
   await page.goto("/shopping.html");
   await expect(page.getByText("Gạo lứt/gạo trắng").first()).toBeVisible();
-  await expect(page.getByText("Kho Sauce")).toBeVisible();
-  await expect(page.getByText("Vegetable Broth")).toBeVisible();
+  await expect(page.getByText("Sả").first()).toBeVisible();
+  await expect(page.getByText("Cà rốt").first()).toBeVisible();
   await expect(page.getByText("Cá basa phi lê")).toBeVisible();
   await page.getByLabel(/Cá basa phi lê/).check();
   await expect(page.getByText("Còn cần mua")).toBeVisible();
@@ -77,7 +79,7 @@ test("invalid import is rejected without replacing current planner", async ({ pa
   await page.goto("/planner.html");
   await page.getByRole("button", { name: /7 ngày/ }).click();
   await page.locator('[data-slot="dinner"]').first().selectOption("day-1-dinner");
-  await expect(page.locator(".planner-slot strong", { hasText: "Gà áp chảo sả, cải ngọt, canh bí đao và cơm" }).first()).toBeVisible();
+  await expect(page.locator(".planner-slot strong", { hasText: day1DinnerName }).first()).toBeVisible();
 
   const badPayload = Buffer.from(JSON.stringify({ planner: { days: [{ date: "not-a-date" }] } }));
   await page.goto("/settings.html");
@@ -89,5 +91,5 @@ test("invalid import is rejected without replacing current planner", async ({ pa
   await expect(page.getByText(/không đúng định dạng|không phải ngày|phải là object|phải là số hợp lệ/)).toBeVisible();
 
   await page.goto("/planner.html");
-  await expect(page.locator(".planner-slot strong", { hasText: "Gà áp chảo sả, cải ngọt, canh bí đao và cơm" }).first()).toBeVisible();
+  await expect(page.locator(".planner-slot strong", { hasText: day1DinnerName }).first()).toBeVisible();
 });

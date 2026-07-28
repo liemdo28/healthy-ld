@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+const day1DinnerName = "Gà áp chảo sả, cải ngọt luộc, canh bí đao thịt bằm và cơm";
+
 test("PWA shell, recipe data and planner still work after offline reload", async ({ context, page }) => {
   await page.goto("/index.html");
   await page.waitForFunction(() => navigator.serviceWorker?.controller || navigator.serviceWorker?.ready);
@@ -21,7 +23,7 @@ test("PWA shell, recipe data and planner still work after offline reload", async
   await page.goto("/planner.html");
   await page.getByRole("button", { name: /7 ngày/ }).click();
   await page.locator('[data-slot="dinner"]').first().selectOption("day-1-dinner");
-  await expect(page.locator(".planner-slot strong", { hasText: "Gà áp chảo sả, cải ngọt, canh bí đao và cơm" }).first()).toBeVisible();
+  await expect(page.locator(".planner-slot strong", { hasText: day1DinnerName }).first()).toBeVisible();
   await expect(page.getByText("Bắt đầu nấu tối nay").first()).toBeVisible();
 
   await context.setOffline(false);

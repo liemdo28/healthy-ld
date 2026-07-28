@@ -377,10 +377,26 @@ function pushSauceAndBrothItems(raw, bundle, targetServings, sauces = [], broths
   const scale = targetServings / (bundle.servings || 4);
   (bundle.sauceRequirements || []).forEach((req) => {
     const sauce = sauces.find((item) => item.id === req.sauceId);
+    const requirementQuantity = (req.quantity || 0) * scale;
+    const yieldQuantity = sauce?.batchYield?.quantity || 0;
+    if (sauce?.ingredients?.length && yieldQuantity > 0) {
+      sauce.ingredients.forEach((item) => {
+        raw.push({
+          ingredientId: item.ingredientId,
+          name: item.name,
+          quantity: Math.round(((item.quantity || 0) * requirementQuantity / yieldQuantity) * 100) / 100,
+          unit: item.unit,
+          sourceRecipeIds: [],
+          sourceMealIds: [bundle.id],
+          category: "sauce",
+        });
+      });
+      return;
+    }
     raw.push({
       ingredientId: req.sauceId,
       name: sauce?.name || req.name || req.sauceId,
-      quantity: Math.round((req.quantity || 0) * scale * 100) / 100,
+      quantity: Math.round(requirementQuantity * 100) / 100,
       unit: req.unit || "ml",
       sourceRecipeIds: [],
       sourceMealIds: [bundle.id],
@@ -389,10 +405,26 @@ function pushSauceAndBrothItems(raw, bundle, targetServings, sauces = [], broths
   });
   (bundle.brothRequirements || []).forEach((req) => {
     const broth = broths.find((item) => item.id === req.brothId);
+    const requirementQuantity = (req.quantity || 0) * scale;
+    const yieldQuantity = broth?.totalYield?.quantity || 0;
+    if (broth?.batchRecipe?.length && yieldQuantity > 0) {
+      broth.batchRecipe.forEach((item) => {
+        raw.push({
+          ingredientId: item.ingredientId,
+          name: item.name,
+          quantity: Math.round(((item.quantity || 0) * requirementQuantity / yieldQuantity) * 100) / 100,
+          unit: item.unit,
+          sourceRecipeIds: [],
+          sourceMealIds: [bundle.id],
+          category: "broth",
+        });
+      });
+      return;
+    }
     raw.push({
       ingredientId: req.brothId,
       name: broth?.name || req.name || req.brothId,
-      quantity: Math.round((req.quantity || 0) * scale * 100) / 100,
+      quantity: Math.round(requirementQuantity * 100) / 100,
       unit: req.unit || "ml",
       sourceRecipeIds: [],
       sourceMealIds: [bundle.id],

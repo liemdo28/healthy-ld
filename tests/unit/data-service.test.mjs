@@ -107,16 +107,16 @@ test("planner shopping builder includes all bundle components, sauces and broths
     { days: [{ dinner: { type: "mealBundle", mealBundleId: "bundle-1", servings: 4 } }] },
     recipes,
     bundles,
-    [{ id: "kho-sauce", name: "Kho Sauce" }],
-    [{ id: "vegetable-broth", name: "Vegetable Broth" }]
+    [{ id: "kho-sauce", name: "Kho Sauce", batchYield: { quantity: 180, unit: "ml" }, ingredients: [{ ingredientId: "toi", name: "Tỏi", quantity: 20, unit: "g" }] }],
+    [{ id: "vegetable-broth", name: "Vegetable Broth", totalYield: { quantity: 1200, unit: "ml" }, batchRecipe: [{ ingredientId: "ca-rot", name: "Cà rốt", quantity: 240, unit: "g" }] }]
   );
   const byName = Object.fromEntries(items.map((item) => [item.name, item]));
   assert.equal(byName["Gà"].quantity, 500);
   assert.equal(byName["Rau"].quantity, 500);
   assert.equal(byName["Bí"].quantity, 400);
   assert.equal(byName["Gạo"].quantity, 320);
-  assert.equal(byName["Kho Sauce"].quantity, 90);
-  assert.equal(byName["Vegetable Broth"].quantity, 600);
+  assert.equal(byName["Tỏi"].quantity, 10);
+  assert.equal(byName["Cà rốt"].quantity, 120);
 });
 
 test("quantity formatter produces readable fractions", () => {

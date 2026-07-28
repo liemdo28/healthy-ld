@@ -32,7 +32,17 @@
     ],
     "allergens": [
       "fish"
-    ]
+    ],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 90,
+      "proteinG": 17,
+      "carbohydratesG": 0,
+      "fatG": 3,
+      "saturatedFatG": 1,
+      "fiberG": 0,
+      "sodiumMg": 55
+    }
   },
   {
     "id": "ca-nuc",
@@ -67,7 +77,17 @@
     ],
     "allergens": [
       "fish"
-    ]
+    ],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 110,
+      "proteinG": 20,
+      "carbohydratesG": 0,
+      "fatG": 4,
+      "saturatedFatG": 1,
+      "fiberG": 0,
+      "sodiumMg": 70
+    }
   },
   {
     "id": "ca-thu",
@@ -102,7 +122,17 @@
     ],
     "allergens": [
       "fish"
-    ]
+    ],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 140,
+      "proteinG": 20,
+      "carbohydratesG": 0,
+      "fatG": 7,
+      "saturatedFatG": 2,
+      "fiberG": 0,
+      "sodiumMg": 65
+    }
   },
   {
     "id": "ca-dieu-hong",
@@ -135,7 +165,17 @@
     ],
     "allergens": [
       "fish"
-    ]
+    ],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 96,
+      "proteinG": 19,
+      "carbohydratesG": 0,
+      "fatG": 2,
+      "saturatedFatG": 1,
+      "fiberG": 0,
+      "sodiumMg": 60
+    }
   },
   {
     "id": "tom-the",
@@ -164,7 +204,17 @@
     "substitutions": [],
     "allergens": [
       "fish"
-    ]
+    ],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 99,
+      "proteinG": 24,
+      "carbohydratesG": 0.2,
+      "fatG": 0.3,
+      "saturatedFatG": 0.1,
+      "fiberG": 0,
+      "sodiumMg": 111
+    }
   },
   {
     "id": "ca-hoi",
@@ -197,7 +247,17 @@
     ],
     "allergens": [
       "fish"
-    ]
+    ],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 208,
+      "proteinG": 20,
+      "carbohydratesG": 0,
+      "fatG": 13,
+      "saturatedFatG": 3,
+      "fiberG": 0,
+      "sodiumMg": 59
+    }
   },
   {
     "id": "uc-ga",
@@ -228,7 +288,17 @@
     "substitutions": [
       "dui-ga"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 120,
+      "proteinG": 23,
+      "carbohydratesG": 0,
+      "fatG": 2.6,
+      "saturatedFatG": 0.7,
+      "fiberG": 0,
+      "sodiumMg": 60
+    }
   },
   {
     "id": "dui-ga",
@@ -258,7 +328,17 @@
     "substitutions": [
       "uc-ga"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 170,
+      "proteinG": 19,
+      "carbohydratesG": 0,
+      "fatG": 9,
+      "saturatedFatG": 2.5,
+      "fiberG": 0,
+      "sodiumMg": 70
+    }
   },
   {
     "id": "ga-ta",
@@ -288,7 +368,17 @@
     "substitutions": [
       "dui-ga"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 180,
+      "proteinG": 20,
+      "carbohydratesG": 0,
+      "fatG": 10,
+      "saturatedFatG": 3,
+      "fiberG": 0,
+      "sodiumMg": 75
+    }
   },
   {
     "id": "thit-heo-nac-vai",
@@ -318,7 +408,17 @@
     "substitutions": [
       "thit-heo-xay"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 190,
+      "proteinG": 21,
+      "carbohydratesG": 0,
+      "fatG": 11,
+      "saturatedFatG": 4,
+      "fiberG": 0,
+      "sodiumMg": 62
+    }
   },
   {
     "id": "thit-ba-roi",
@@ -346,7 +446,17 @@
     "substitutions": [
       "thit-heo-nac-vai"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 518,
+      "proteinG": 9,
+      "carbohydratesG": 0,
+      "fatG": 53,
+      "saturatedFatG": 19,
+      "fiberG": 0,
+      "sodiumMg": 32
+    }
   },
   {
     "id": "suon-non",
@@ -372,7 +482,17 @@
       "Ngăn mát 1-2 ngày, ngăn đá tối đa 3 tháng"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 290,
+      "proteinG": 18,
+      "carbohydratesG": 0,
+      "fatG": 24,
+      "saturatedFatG": 9,
+      "fiberG": 0,
+      "sodiumMg": 70
+    }
   },
   {
     "id": "thit-heo-xay",
@@ -402,7 +522,17 @@
     "substitutions": [
       "thit-heo-nac-vai"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 240,
+      "proteinG": 18,
+      "carbohydratesG": 0,
+      "fatG": 18,
+      "saturatedFatG": 6,
+      "fiberG": 0,
+      "sodiumMg": 68
+    }
   },
   {
     "id": "thit-bo-than",
@@ -433,7 +563,17 @@
     "substitutions": [
       "bap-bo"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 180,
+      "proteinG": 22,
+      "carbohydratesG": 0,
+      "fatG": 9,
+      "saturatedFatG": 4,
+      "fiberG": 0,
+      "sodiumMg": 55
+    }
   },
   {
     "id": "bap-bo",
@@ -464,7 +604,17 @@
     "substitutions": [
       "thit-bo-than"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 200,
+      "proteinG": 21,
+      "carbohydratesG": 0,
+      "fatG": 11,
+      "saturatedFatG": 5,
+      "fiberG": 0,
+      "sodiumMg": 58
+    }
   },
   {
     "id": "dau-hu",
@@ -495,7 +645,17 @@
     "substitutions": [
       "dau-hu-non"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 76,
+      "proteinG": 8,
+      "carbohydratesG": 2,
+      "fatG": 4.8,
+      "saturatedFatG": 0.7,
+      "fiberG": 1,
+      "sodiumMg": 7
+    }
   },
   {
     "id": "dau-hu-non",
@@ -525,7 +685,17 @@
     "substitutions": [
       "dau-hu"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 55,
+      "proteinG": 5,
+      "carbohydratesG": 2,
+      "fatG": 3,
+      "saturatedFatG": 0.5,
+      "fiberG": 0.5,
+      "sodiumMg": 8
+    }
   },
   {
     "id": "trung-ga",
@@ -555,7 +725,17 @@
     "substitutions": [
       "trung-vit"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 143,
+      "proteinG": 13,
+      "carbohydratesG": 1.1,
+      "fatG": 10,
+      "saturatedFatG": 3.1,
+      "fiberG": 0,
+      "sodiumMg": 142
+    }
   },
   {
     "id": "trung-vit",
@@ -585,7 +765,17 @@
     "substitutions": [
       "trung-ga"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 185,
+      "proteinG": 13,
+      "carbohydratesG": 1.5,
+      "fatG": 14,
+      "saturatedFatG": 3.7,
+      "fiberG": 0,
+      "sodiumMg": 146
+    }
   },
   {
     "id": "rau-muong",
@@ -615,7 +805,17 @@
     "substitutions": [
       "cai-bo-xoi"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 19,
+      "proteinG": 2.6,
+      "carbohydratesG": 3.1,
+      "fatG": 0.2,
+      "saturatedFatG": 0,
+      "fiberG": 2.1,
+      "sodiumMg": 113
+    }
   },
   {
     "id": "cai-thia",
@@ -646,7 +846,17 @@
     "substitutions": [
       "cai-bo-xoi"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 13,
+      "proteinG": 1.5,
+      "carbohydratesG": 2.2,
+      "fatG": 0.2,
+      "saturatedFatG": 0,
+      "fiberG": 1,
+      "sodiumMg": 65
+    }
   },
   {
     "id": "bong-cai-xanh",
@@ -673,7 +883,17 @@
       "Ngăn mát, dùng trong 4 ngày"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 34,
+      "proteinG": 2.8,
+      "carbohydratesG": 6.6,
+      "fatG": 0.4,
+      "saturatedFatG": 0,
+      "fiberG": 2.6,
+      "sodiumMg": 33
+    }
   },
   {
     "id": "ca-rot",
@@ -699,7 +919,17 @@
       "Ngăn mát, dùng trong 2 tuần"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 41,
+      "proteinG": 0.9,
+      "carbohydratesG": 10,
+      "fatG": 0.2,
+      "saturatedFatG": 0,
+      "fiberG": 2.8,
+      "sodiumMg": 69
+    }
   },
   {
     "id": "bi-do",
@@ -725,7 +955,17 @@
       "Nơi khô ráo cả quả 2 tuần, cắt rồi để ngăn mát 3 ngày"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 26,
+      "proteinG": 1,
+      "carbohydratesG": 6.5,
+      "fatG": 0.1,
+      "saturatedFatG": 0,
+      "fiberG": 0.5,
+      "sodiumMg": 1
+    }
   },
   {
     "id": "bi-xanh",
@@ -751,7 +991,17 @@
       "Ngăn mát, dùng trong 1 tuần"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 13,
+      "proteinG": 0.4,
+      "carbohydratesG": 3,
+      "fatG": 0.2,
+      "saturatedFatG": 0,
+      "fiberG": 2.9,
+      "sodiumMg": 111
+    }
   },
   {
     "id": "dau-que",
@@ -777,7 +1027,17 @@
       "Ngăn mát, dùng trong 4 ngày"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 31,
+      "proteinG": 1.8,
+      "carbohydratesG": 7,
+      "fatG": 0.1,
+      "saturatedFatG": 0,
+      "fiberG": 3.4,
+      "sodiumMg": 6
+    }
   },
   {
     "id": "gia-do",
@@ -803,7 +1063,17 @@
       "Ngăn mát, dùng trong 2 ngày"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 30,
+      "proteinG": 3,
+      "carbohydratesG": 6,
+      "fatG": 0.2,
+      "saturatedFatG": 0,
+      "fiberG": 1.8,
+      "sodiumMg": 6
+    }
   },
   {
     "id": "cai-bo-xoi",
@@ -834,7 +1104,17 @@
     "substitutions": [
       "rau-muong"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 23,
+      "proteinG": 2.9,
+      "carbohydratesG": 3.6,
+      "fatG": 0.4,
+      "saturatedFatG": 0.1,
+      "fiberG": 2.2,
+      "sodiumMg": 79
+    }
   },
   {
     "id": "dua-leo",
@@ -860,7 +1140,17 @@
       "Ngăn mát, dùng trong 1 tuần"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 15,
+      "proteinG": 0.7,
+      "carbohydratesG": 3.6,
+      "fatG": 0.1,
+      "saturatedFatG": 0,
+      "fiberG": 0.5,
+      "sodiumMg": 2
+    }
   },
   {
     "id": "toi",
@@ -884,7 +1174,17 @@
       "Nơi khô thoáng, dùng trong 1-2 tháng"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 149,
+      "proteinG": 6.4,
+      "carbohydratesG": 33,
+      "fatG": 0.5,
+      "saturatedFatG": 0.1,
+      "fiberG": 2.1,
+      "sodiumMg": 17
+    }
   },
   {
     "id": "hanh-tim",
@@ -908,7 +1208,17 @@
       "Nơi khô thoáng, dùng trong 1 tháng"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 72,
+      "proteinG": 2.5,
+      "carbohydratesG": 17,
+      "fatG": 0.1,
+      "saturatedFatG": 0,
+      "fiberG": 3.2,
+      "sodiumMg": 12
+    }
   },
   {
     "id": "gung",
@@ -932,7 +1242,17 @@
       "Ngăn mát, dùng trong 3 tuần"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 80,
+      "proteinG": 1.8,
+      "carbohydratesG": 18,
+      "fatG": 0.8,
+      "saturatedFatG": 0.2,
+      "fiberG": 2,
+      "sodiumMg": 13
+    }
   },
   {
     "id": "nghe",
@@ -958,7 +1278,17 @@
       "Ngăn mát, dùng trong 3 tuần"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 97,
+      "proteinG": 2,
+      "carbohydratesG": 21,
+      "fatG": 0.7,
+      "saturatedFatG": 0.2,
+      "fiberG": 6.7,
+      "sodiumMg": 27
+    }
   },
   {
     "id": "sa",
@@ -982,7 +1312,17 @@
       "Ngăn mát, dùng trong 2 tuần"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 99,
+      "proteinG": 1.8,
+      "carbohydratesG": 25,
+      "fatG": 0.5,
+      "saturatedFatG": 0.1,
+      "fiberG": 0,
+      "sodiumMg": 6
+    }
   },
   {
     "id": "ot",
@@ -1006,7 +1346,17 @@
       "Ngăn mát, dùng trong 1 tuần"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 40,
+      "proteinG": 1.9,
+      "carbohydratesG": 9,
+      "fatG": 0.4,
+      "saturatedFatG": 0,
+      "fiberG": 1.5,
+      "sodiumMg": 9
+    }
   },
   {
     "id": "nuoc-mam",
@@ -1034,7 +1384,17 @@
     "substitutions": [
       "nuoc-tuong-it-natri"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 60,
+      "proteinG": 10,
+      "carbohydratesG": 5,
+      "fatG": 0,
+      "saturatedFatG": 0,
+      "fiberG": 0,
+      "sodiumMg": 7800
+    }
   },
   {
     "id": "nuoc-tuong-it-natri",
@@ -1064,7 +1424,17 @@
     "substitutions": [
       "nuoc-mam"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 53,
+      "proteinG": 8,
+      "carbohydratesG": 5,
+      "fatG": 0,
+      "saturatedFatG": 0,
+      "fiberG": 0,
+      "sodiumMg": 4000
+    }
   },
   {
     "id": "dau-canola",
@@ -1090,7 +1460,17 @@
       "Nơi khô thoáng, tránh ánh nắng"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 884,
+      "proteinG": 0,
+      "carbohydratesG": 0,
+      "fatG": 100,
+      "saturatedFatG": 7,
+      "fiberG": 0,
+      "sodiumMg": 0
+    }
   },
   {
     "id": "tieu",
@@ -1114,7 +1494,17 @@
       "Nơi khô thoáng, hũ kín"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 251,
+      "proteinG": 10,
+      "carbohydratesG": 64,
+      "fatG": 3.3,
+      "saturatedFatG": 1.4,
+      "fiberG": 25,
+      "sodiumMg": 20
+    }
   },
   {
     "id": "gao-lut",
@@ -1141,7 +1531,17 @@
       "Nơi khô thoáng, hũ kín, dùng trong 6 tháng"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 370,
+      "proteinG": 7.5,
+      "carbohydratesG": 77,
+      "fatG": 2.7,
+      "saturatedFatG": 0.6,
+      "fiberG": 3.5,
+      "sodiumMg": 7
+    }
   },
   {
     "id": "ca-chua",
@@ -1167,7 +1567,17 @@
       "Ngăn mát, dùng trong 1 tuần"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 18,
+      "proteinG": 0.9,
+      "carbohydratesG": 3.9,
+      "fatG": 0.2,
+      "saturatedFatG": 0,
+      "fiberG": 1.2,
+      "sodiumMg": 5
+    }
   },
   {
     "id": "hanh-la",
@@ -1191,7 +1601,17 @@
       "Ngăn mát, dùng trong 4 ngày"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 32,
+      "proteinG": 1.8,
+      "carbohydratesG": 7.3,
+      "fatG": 0.2,
+      "saturatedFatG": 0,
+      "fiberG": 2.6,
+      "sodiumMg": 16
+    }
   },
   {
     "id": "chanh",
@@ -1215,7 +1635,17 @@
       "Nhiệt độ phòng 1 tuần, ngăn mát 3 tuần"
     ],
     "substitutions": [],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 29,
+      "proteinG": 1.1,
+      "carbohydratesG": 9.3,
+      "fatG": 0.3,
+      "saturatedFatG": 0,
+      "fiberG": 2.8,
+      "sodiumMg": 2
+    }
   },
   {
     "id": "nam-rom",
@@ -1245,7 +1675,17 @@
     "substitutions": [
       "nam-huong-tuoi"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 22,
+      "proteinG": 3.1,
+      "carbohydratesG": 3.3,
+      "fatG": 0.3,
+      "saturatedFatG": 0,
+      "fiberG": 1,
+      "sodiumMg": 5
+    }
   },
   {
     "id": "nam-huong-tuoi",
@@ -1275,6 +1715,177 @@
     "substitutions": [
       "nam-rom"
     ],
-    "allergens": []
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 34,
+      "proteinG": 2.2,
+      "carbohydratesG": 6.8,
+      "fatG": 0.5,
+      "saturatedFatG": 0.1,
+      "fiberG": 2.5,
+      "sodiumMg": 9
+    }
+  },
+  {
+    "id": "xa-lach",
+    "name": "Xà lách",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 25000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 3 ngày",
+    "shelfLifeDays": 3,
+    "freezable": false,
+    "substitutes": [
+      "dua-leo"
+    ],
+    "healthTags": [
+      "giau-chat-xo",
+      "it-calo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Rửa sát giờ ăn để giữ giòn"
+    ],
+    "substitutions": [
+      "dua-leo"
+    ],
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 15,
+      "proteinG": 1.4,
+      "carbohydratesG": 2.9,
+      "fatG": 0.2,
+      "saturatedFatG": 0,
+      "fiberG": 1.3,
+      "sodiumMg": 28
+    }
+  },
+  {
+    "id": "rong-bien-kho",
+    "name": "Rong biển khô",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 85000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Hũ kín, nơi khô ráo",
+    "shelfLifeDays": 180,
+    "freezable": false,
+    "substitutes": [
+      "cai-bo-xoi"
+    ],
+    "healthTags": [
+      "giau-chat-xo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Giữ khô, tránh ẩm"
+    ],
+    "substitutions": [
+      "cai-bo-xoi"
+    ],
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 45,
+      "proteinG": 5,
+      "carbohydratesG": 10,
+      "fatG": 0.6,
+      "saturatedFatG": 0.1,
+      "fiberG": 5,
+      "sodiumMg": 872
+    }
+  },
+  {
+    "id": "rau-ngot",
+    "name": "Rau ngót",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 25000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 2 ngày",
+    "shelfLifeDays": 2,
+    "freezable": false,
+    "substitutes": [
+      "cai-bo-xoi"
+    ],
+    "healthTags": [
+      "giau-chat-xo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Nhặt lá, để ráo trước khi cất"
+    ],
+    "substitutions": [
+      "cai-bo-xoi"
+    ],
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 35,
+      "proteinG": 5.3,
+      "carbohydratesG": 4.8,
+      "fatG": 0.3,
+      "saturatedFatG": 0,
+      "fiberG": 2.5,
+      "sodiumMg": 25
+    }
+  },
+  {
+    "id": "rau-den",
+    "name": "Rau dền",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 22000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "pho-bien",
+    "storage": "Ngăn mát, dùng trong 2 ngày",
+    "shelfLifeDays": 2,
+    "freezable": false,
+    "substitutes": [
+      "cai-bo-xoi"
+    ],
+    "healthTags": [
+      "giau-chat-xo"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Không rửa trước khi cất nếu chưa dùng ngay"
+    ],
+    "substitutions": [
+      "cai-bo-xoi"
+    ],
+    "allergens": [],
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 23,
+      "proteinG": 2.5,
+      "carbohydratesG": 4,
+      "fatG": 0.3,
+      "saturatedFatG": 0,
+      "fiberG": 2.1,
+      "sodiumMg": 20
+    }
   }
 ]

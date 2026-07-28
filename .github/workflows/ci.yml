@@ -29,6 +29,9 @@ jobs:
       - name: Validate JSON
         run: npm run validate:json
 
+      - name: Validate Kitchen OS content
+        run: npm run validate:content
+
       - name: Validate links
         run: npm run validate:links
 

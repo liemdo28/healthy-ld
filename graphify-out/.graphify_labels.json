@@ -33,5 +33,7 @@
   "31": "MEAL_BUNDLE_MODEL.md",
   "32": "NUTRITION_SCORING.md",
   "33": "PLANNER_MIGRATION_V3.md",
-  "34": "SAUCE_SYSTEM.md"
+  "34": "SAUCE_SYSTEM.md",
+  "35": "validate-content.mjs",
+  "36": "repair-kitchen-content.mjs"
 }

@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "data/ingredients.json": {
-    "mtime": 1785165738.0447505,
-    "ast_hash": "b2df8faf492639d10cc97b4a55b0046f",
+    "mtime": 1785201590.1871552,
+    "ast_hash": "a564433b5d3339614868deb119ecf8e8",
     "semantic_hash": ""
   },
   "data/kitchen-reference.json": {
@@ -15,8 +15,8 @@
     "semantic_hash": "7b991649290a991a0d7e2a84fe69c33c"
   },
   "data/meal-plans.json": {
-    "mtime": 1785170330.6805441,
-    "ast_hash": "fcd70c6bddae80411f0a8a2b62c973a9",
+    "mtime": 1785201590.190685,
+    "ast_hash": "aadb142b800c1604715e90b1402f169a",
     "semantic_hash": ""
   },
   "data/pantry.json": {
@@ -30,8 +30,8 @@
     "semantic_hash": "9997798df570745d5710975beb855e78"
   },
   "data/recipes.json": {
-    "mtime": 1785143808.644457,
-    "ast_hash": "0b505f19f44cd8c492bbb40bf4390081",
+    "mtime": 1785201590.1881688,
+    "ast_hash": "bf0398e117b9c121fed5a516e92692a3",
     "semantic_hash": ""
   },
   "eslint.config.js": {
@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "js/data-service.js": {
-    "mtime": 1785169987.8802776,
-    "ast_hash": "beb15f57e2edf6f87dbc903b8466e4ca",
+    "mtime": 1785201457.5584579,
+    "ast_hash": "7771c11d5690467e5a9cf780c0de974d",
     "semantic_hash": ""
   },
   "js/favorites.js": {
@@ -95,8 +95,8 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1785165925.7642682,
-    "ast_hash": "17b46a71f9d3f0a076ed1a143d5f8fec",
+    "mtime": 1785201551.197774,
+    "ast_hash": "269d9c0bcc32f629353c616b5edaba1a",
     "semantic_hash": ""
   },
   "sw.js": {
@@ -105,8 +105,8 @@
     "semantic_hash": ""
   },
   "tests/unit/data-service.test.mjs": {
-    "mtime": 1785170606.899552,
-    "ast_hash": "f6686e4ca1878d3fb8c98d0c1ed2d193",
+    "mtime": 1785201468.6757562,
+    "ast_hash": "1d71baeb607305733bc1b5fe53d3390d",
     "semantic_hash": ""
   },
   "tests/validate-json.mjs": {
@@ -130,8 +130,8 @@
     "semantic_hash": "3cc73164e36e68387a2d81b3bef1a582"
   },
   "tests/e2e/kitchen-workflow.spec.js": {
-    "mtime": 1785170826.836122,
-    "ast_hash": "bf5b652a8fc84dcf502fed43985a59dc",
+    "mtime": 1785201747.0592716,
+    "ast_hash": "15091a4de432b014aebb8f44c876ae1b",
     "semantic_hash": ""
   },
   "tests/lighthouse.mjs": {
@@ -260,8 +260,8 @@
     "semantic_hash": ""
   },
   "tests/e2e/offline.spec.js": {
-    "mtime": 1785170840.390117,
-    "ast_hash": "168033628aae058e6d6cef320516d1c9",
+    "mtime": 1785201754.1977916,
+    "ast_hash": "cd2f0383f6a0ed1fbc2b36c659174a07",
     "semantic_hash": ""
   },
   "tests/e2e/security.spec.js": {
@@ -275,8 +275,8 @@
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1785165638.854886,
-    "ast_hash": "84111e7de4488e645a55ab94c9a2aa57",
+    "mtime": 1785201554.4933298,
+    "ast_hash": "0069f57e19c238576fba86315f0a44d9",
     "semantic_hash": ""
   },
   "CONTRIBUTING.md": {
@@ -340,8 +340,8 @@
     "semantic_hash": ""
   },
   "data/meal-bundles.json": {
-    "mtime": 1785170284.5412512,
-    "ast_hash": "2e6c332178213a6e0ef414d84509e9b9",
+    "mtime": 1785201590.190685,
+    "ast_hash": "6dbe2240a7a51d760002990d01546769",
     "semantic_hash": ""
   },
   "data/sauces.json": {
@@ -365,8 +365,8 @@
     "semantic_hash": ""
   },
   "docs/NUTRITION_SCORING.md": {
-    "mtime": 1785170897.6425962,
-    "ast_hash": "085add55d6e6014d96871c51f9f8fad6",
+    "mtime": 1785201612.8940108,
+    "ast_hash": "23601621cd4af469cbf3a4ffa8b1e1b6",
     "semantic_hash": ""
   },
   "docs/PLANNER_MIGRATION_V3.md": {
@@ -377,6 +377,16 @@
   "docs/SAUCE_SYSTEM.md": {
     "mtime": 1785170897.6425962,
     "ast_hash": "9f69b088dcb4dc41bedb36be0e30d813",
+    "semantic_hash": ""
+  },
+  "scripts/repair-kitchen-content.mjs": {
+    "mtime": 1785201584.3629527,
+    "ast_hash": "8be80f79dc949723a70eb89ddcd76dd1",
+    "semantic_hash": ""
+  },
+  "tests/validate-content.mjs": {
+    "mtime": 1785201647.059881,
+    "ast_hash": "c1ac817809e58db0b27d15dab1a4b59f",
     "semantic_hash": ""
   }
 }

@@ -16,10 +16,11 @@
     "lighthouse": "npm run audit:lighthouse",
     "lint": "eslint js tests sw.js",
     "validate:json": "node tests/validate-json.mjs",
+    "validate:content": "node tests/validate-content.mjs",
     "validate:links": "node tests/validate-links.mjs",
     "build": "npm run prepare:deploy",
-    "test": "npm run validate:json && npm run validate:links && npm run lint && npm run test:unit",
-    "test:ci": "npm run validate:json && npm run validate:links && npm run lint && npm run test:unit && npm run build && npm run test:e2e && npm run test:offline",
+    "test": "npm run validate:json && npm run validate:content && npm run validate:links && npm run lint && npm run test:unit",
+    "test:ci": "npm run validate:json && npm run validate:content && npm run validate:links && npm run lint && npm run test:unit && npm run build && npm run test:e2e && npm run test:offline",
     "prepare:deploy": "node scripts/prepare-deploy.mjs",
     "deploy:cloudflare": "npm run prepare:deploy && wrangler pages deploy dist-pages --project-name healthy-ld"
   },
