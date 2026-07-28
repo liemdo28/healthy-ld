@@ -17,7 +17,18 @@ const unitGrams = {
   "miếng": 120,
   "hộp": 250,
 };
+const bunchReferenceGrams = {
+  "rau-muong": 500,
+  "cai-thia": 500,
+  "cai-bo-xoi": 500,
+  sa: 100,
+};
 const nutritionFields = ["caloriesKcal", "proteinG", "carbohydratesG", "fatG", "saturatedFatG", "fiberG", "sodiumMg"];
+const maxCostByType = {
+  recipe: 500000,
+  component: 250000,
+  bundle: 800000,
+};
 
 async function json(path) {
   return JSON.parse(await readFile(new URL(path, root), "utf8"));
@@ -30,6 +41,39 @@ function round(value, digits = 1) {
 
 function gramsFor(item) {
   return (item.quantity || 0) * (unitGrams[item.unit] || 1);
+}
+
+function priceReferenceAmount(item, ingredient) {
+  const price = ingredient.priceRef;
+  if (price.unit === "kg") return gramsFor(item) / 1000;
+  if (price.unit.startsWith("chai")) {
+    const match = /^chai-(\d+)(ml|l)$/.exec(price.unit);
+    const bottleMl = match ? Number(match[1]) * (match[2] === "l" ? 1000 : 1) : 500;
+    return gramsFor(item) / bottleMl;
+  }
+  if (price.unit === "bo") return gramsFor(item) / (bunchReferenceGrams[item.ingredientId] || 500);
+  if (price.unit === "mieng") return gramsFor(item) / unitGrams["miếng"];
+  if (price.unit === "hop") return gramsFor(item) / unitGrams["hộp"];
+  if (price.unit === "qua") return gramsFor(item) / unitGrams["quả"];
+  return item.quantity || 0;
+}
+
+function estimateCost(items, ingredientsById) {
+  let amount = 0;
+  for (const item of items) {
+    const ingredient = ingredientsById[item.ingredientId];
+    assert.ok(ingredient?.priceRef?.isEstimate, `${item.ingredientId} needs priceRef estimate`);
+    amount += priceReferenceAmount(item, ingredient) * ingredient.priceRef.amount;
+  }
+  return { amount: Math.round(amount / 1000) * 1000, currency: "VND", isEstimate: true };
+}
+
+function assertCostEstimate(actual, expected, label, maxAmount) {
+  assert.ok(actual?.isEstimate, `${label} cost must be marked estimated`);
+  assert.equal(actual.currency, expected.currency, `${label} deterministic cost currency mismatch`);
+  assert.equal(actual.amount, expected.amount, `${label} deterministic cost mismatch`);
+  assert.ok(actual.amount > 0, `${label} cost must be positive`);
+  assert.ok(actual.amount <= maxAmount, `${label} cost ${actual.amount} exceeds commercial plausibility cap ${maxAmount}`);
 }
 
 function estimateNutrition(items, ingredientsById, servings = 4) {
@@ -98,9 +142,15 @@ function assertCompleteSimple(bundle, role, component, ingredientsById) {
   assert.ok(component.steps.length >= 3, `${bundle.id}/${role} needs at least 3 steps`);
   assert.ok(component.storage.instructions, `${bundle.id}/${role} needs storage instructions`);
   assert.ok(component.reheating.method && component.reheating.temperatureGuidance && Number.isFinite(component.reheating.maxReheats), `${bundle.id}/${role} needs complete reheating guidance`);
+  const ingredientIds = new Set();
+  for (const item of component.ingredients) {
+    assert.ok(!ingredientIds.has(item.ingredientId), `${bundle.id}/${role} duplicates ingredient ${item.ingredientId}`);
+    ingredientIds.add(item.ingredientId);
+  }
   for (const item of [...component.ingredients, ...(component.seasonings || [])]) {
     assert.ok(ingredientsById[item.ingredientId], `${bundle.id}/${role} references missing ingredient ${item.ingredientId}`);
   }
+  assertCostEstimate(component.costEstimate, estimateCost([...(component.ingredients || []), ...(component.seasonings || [])], ingredientsById), `${bundle.id}/${role}`, maxCostByType.component);
 }
 
 const recipes = await json("data/recipes.json");
@@ -115,9 +165,11 @@ const saucesById = Object.fromEntries(sauces.map((sauce) => [sauce.id, sauce]));
 const brothsById = Object.fromEntries(broths.map((broth) => [broth.id, broth]));
 
 for (const recipe of recipes) {
-  const expected = estimateNutrition([...(recipe.ingredients || []), ...(recipe.seasonings || [])], ingredientsById, recipe.baseServings || 4);
+  const recipeItems = [...(recipe.ingredients || []), ...(recipe.seasonings || [])];
+  const expected = estimateNutrition(recipeItems, ingredientsById, recipe.baseServings || 4);
   assert.ok(recipe.nutritionEstimate?.isEstimate, `${recipe.id} nutrition must be marked estimated`);
   for (const field of nutritionFields) assert.equal(recipe.nutritionEstimate[field], expected[field], `${recipe.id} deterministic nutrition mismatch: ${field}`);
+  assertCostEstimate(recipe.estimatedCost, estimateCost(recipeItems, ingredientsById), recipe.id, maxCostByType.recipe);
 }
 
 for (const bundle of bundles) {
@@ -147,9 +199,11 @@ for (const bundle of bundles) {
     assert.ok(brothsById[req.brothId], `${bundle.id} unknown broth ${req.brothId}`);
     assert.ok(req.substitute || req.optional === false, `${bundle.id}/${req.brothId} needs broth fallback or non-optional flag`);
   }
-  const expectedNutrition = estimateNutrition(bundleItems(bundle, recipesById, saucesById, brothsById), ingredientsById, bundle.servings || 4);
+  const expectedBundleItems = bundleItems(bundle, recipesById, saucesById, brothsById);
+  const expectedNutrition = estimateNutrition(expectedBundleItems, ingredientsById, bundle.servings || 4);
   assert.ok(bundle.nutritionSummary?.isEstimate, `${bundle.id} nutrition must be marked estimated`);
   for (const field of nutritionFields) assert.equal(bundle.nutritionSummary[field], expectedNutrition[field], `${bundle.id} deterministic nutrition mismatch: ${field}`);
+  assertCostEstimate(bundle.estimatedCost, estimateCost(expectedBundleItems, ingredientsById), bundle.id, maxCostByType.bundle);
   assert.deepEqual(bundle.scores, expectedScores(bundle, expectedNutrition, recipesById), `${bundle.id} deterministic score mismatch`);
   assert.equal(bundle.mealPrepScore, bundle.scores.mealPrepScore, `${bundle.id} mealPrepScore must mirror generated score`);
   assert.ok(bundle.storage?.instructions, `${bundle.id} needs storage instructions`);

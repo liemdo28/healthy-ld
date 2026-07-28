@@ -80,7 +80,7 @@
             "sodiumMg": 276
           },
           "costEstimate": {
-            "amount": 6001000,
+            "amount": 13000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -263,7 +263,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 6040000,
+        "amount": 132000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -385,7 +385,7 @@
             "sodiumMg": 365
           },
           "costEstimate": {
-            "amount": 6001000,
+            "amount": 13000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -474,7 +474,7 @@
             "sodiumMg": 300
           },
           "costEstimate": {
-            "amount": 1752000,
+            "amount": 9000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -568,7 +568,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 7764000,
+        "amount": 105000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -766,7 +766,7 @@
             "sodiumMg": 366
           },
           "costEstimate": {
-            "amount": 5402000,
+            "amount": 13000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -860,7 +860,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 5430000,
+        "amount": 134000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -979,7 +979,7 @@
             "sodiumMg": 284
           },
           "costEstimate": {
-            "amount": 6601000,
+            "amount": 14000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -1150,7 +1150,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 6622000,
+        "amount": 138000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -1305,7 +1305,7 @@
         "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 11000,
+        "amount": 86000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -1502,7 +1502,7 @@
             "sodiumMg": 382
           },
           "costEstimate": {
-            "amount": 9902000,
+            "amount": 22000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -1596,7 +1596,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 9930000,
+        "amount": 147000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -1668,24 +1668,6 @@
               "unit": "g"
             },
             {
-              "ingredientId": "xa-lach",
-              "name": "Xà lách",
-              "quantity": 200,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "xa-lach",
-              "name": "Xà lách",
-              "quantity": 200,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "xa-lach",
-              "name": "Xà lách",
-              "quantity": 200,
-              "unit": "g"
-            },
-            {
               "ingredientId": "dua-leo",
               "name": "Dưa leo",
               "quantity": 350,
@@ -1700,24 +1682,6 @@
           ],
           "description": "Salad dưa leo cà chua hoàn chỉnh cho mâm cơm 4 người.",
           "ingredients": [
-            {
-              "ingredientId": "xa-lach",
-              "name": "Xà lách",
-              "quantity": 200,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "xa-lach",
-              "name": "Xà lách",
-              "quantity": 200,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "xa-lach",
-              "name": "Xà lách",
-              "quantity": 200,
-              "unit": "g"
-            },
             {
               "ingredientId": "xa-lach",
               "name": "Xà lách",
@@ -1766,16 +1730,16 @@
           },
           "nutritionEstimate": {
             "isEstimate": true,
-            "caloriesKcal": 58,
-            "proteinG": 4.3,
-            "carbohydratesG": 12,
-            "fatG": 0.6,
+            "caloriesKcal": 36,
+            "proteinG": 2.2,
+            "carbohydratesG": 7.7,
+            "fatG": 0.3,
             "saturatedFatG": 0,
-            "fiberG": 3.9,
-            "sodiumMg": 257
+            "fiberG": 2,
+            "sodiumMg": 215
           },
           "costEstimate": {
-            "amount": 31000,
+            "amount": 16000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -1930,23 +1894,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 721,
-        "proteinG": 54.1,
-        "carbohydratesG": 90.8,
-        "fatG": 17.1,
+        "caloriesKcal": 699,
+        "proteinG": 52,
+        "carbohydratesG": 86.5,
+        "fatG": 16.8,
         "saturatedFatG": 2.4,
-        "fiberG": 9.8,
-        "sodiumMg": 1100
+        "fiberG": 7.9,
+        "sodiumMg": 1058
       },
       "scores": {
-        "heartHealthyScore": 91,
-        "fattyLiverFriendlyScore": 90,
+        "heartHealthyScore": 89,
+        "fattyLiverFriendlyScore": 89,
         "mealPrepScore": 58,
         "lunchFriendlyScore": 44,
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 52000,
+        "amount": 104000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -2066,7 +2030,7 @@
             "sodiumMg": 284
           },
           "costEstimate": {
-            "amount": 6601000,
+            "amount": 14000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -2237,7 +2201,7 @@
         "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 6625000,
+        "amount": 134000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -2445,7 +2409,7 @@
             "sodiumMg": 382
           },
           "costEstimate": {
-            "amount": 9902000,
+            "amount": 22000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -2539,7 +2503,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 9929000,
+        "amount": 176000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -2829,7 +2793,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 38000,
+        "amount": 100000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -2970,24 +2934,6 @@
               "unit": "g"
             },
             {
-              "ingredientId": "rong-bien-kho",
-              "name": "Rong biển khô",
-              "quantity": 12,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "rong-bien-kho",
-              "name": "Rong biển khô",
-              "quantity": 12,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "rong-bien-kho",
-              "name": "Rong biển khô",
-              "quantity": 12,
-              "unit": "g"
-            },
-            {
               "ingredientId": "dau-hu-non",
               "name": "Đậu hũ non",
               "quantity": 220,
@@ -3002,24 +2948,6 @@
           ],
           "description": "Canh rong biển hoàn chỉnh cho mâm cơm 4 người.",
           "ingredients": [
-            {
-              "ingredientId": "rong-bien-kho",
-              "name": "Rong biển khô",
-              "quantity": 12,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "rong-bien-kho",
-              "name": "Rong biển khô",
-              "quantity": 12,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "rong-bien-kho",
-              "name": "Rong biển khô",
-              "quantity": 12,
-              "unit": "g"
-            },
             {
               "ingredientId": "rong-bien-kho",
               "name": "Rong biển khô",
@@ -3077,16 +3005,16 @@
           },
           "nutritionEstimate": {
             "isEstimate": true,
-            "caloriesKcal": 42,
-            "proteinG": 4,
-            "carbohydratesG": 3.4,
+            "caloriesKcal": 38,
+            "proteinG": 3.5,
+            "carbohydratesG": 2.5,
             "fatG": 1.7,
             "saturatedFatG": 0.3,
-            "fiberG": 1.2,
-            "sodiumMg": 404
+            "fiberG": 0.8,
+            "sodiumMg": 325
           },
           "costEstimate": {
-            "amount": 1546000,
+            "amount": 10000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -3164,23 +3092,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 764,
-        "proteinG": 45.7,
-        "carbohydratesG": 87.3,
-        "fatG": 26.1,
+        "caloriesKcal": 760,
+        "proteinG": 45.2,
+        "carbohydratesG": 86.4,
+        "fatG": 26,
         "saturatedFatG": 6.5,
-        "fiberG": 10.4,
-        "sodiumMg": 1669
+        "fiberG": 10,
+        "sodiumMg": 1591
       },
       "scores": {
-        "heartHealthyScore": 71,
+        "heartHealthyScore": 72,
         "fattyLiverFriendlyScore": 79,
         "mealPrepScore": 58,
         "lunchFriendlyScore": 44,
         "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 1564000,
+        "amount": 197000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -3299,7 +3227,7 @@
             "sodiumMg": 284
           },
           "costEstimate": {
-            "amount": 6601000,
+            "amount": 14000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -3470,7 +3398,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 6624000,
+        "amount": 107000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -3772,7 +3700,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 30000,
+        "amount": 121000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -3891,7 +3819,7 @@
             "sodiumMg": 365
           },
           "costEstimate": {
-            "amount": 6001000,
+            "amount": 13000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -3968,7 +3896,7 @@
             "sodiumMg": 382
           },
           "costEstimate": {
-            "amount": 9902000,
+            "amount": 22000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -4062,7 +3990,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 15914000,
+        "amount": 159000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -4175,7 +4103,7 @@
             "sodiumMg": 276
           },
           "costEstimate": {
-            "amount": 6001000,
+            "amount": 13000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -4358,7 +4286,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 6040000,
+        "amount": 132000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -4480,7 +4408,7 @@
             "sodiumMg": 365
           },
           "costEstimate": {
-            "amount": 6001000,
+            "amount": 13000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -4569,7 +4497,7 @@
             "sodiumMg": 300
           },
           "costEstimate": {
-            "amount": 1752000,
+            "amount": 9000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -4663,7 +4591,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 7764000,
+        "amount": 105000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -4861,7 +4789,7 @@
             "sodiumMg": 366
           },
           "costEstimate": {
-            "amount": 5402000,
+            "amount": 13000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -4955,7 +4883,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 5430000,
+        "amount": 134000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -5074,7 +5002,7 @@
             "sodiumMg": 284
           },
           "costEstimate": {
-            "amount": 6601000,
+            "amount": 14000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -5245,7 +5173,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 6622000,
+        "amount": 138000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -5400,7 +5328,7 @@
         "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 11000,
+        "amount": 86000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -5597,7 +5525,7 @@
             "sodiumMg": 382
           },
           "costEstimate": {
-            "amount": 9902000,
+            "amount": 22000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -5691,7 +5619,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 9930000,
+        "amount": 147000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -5763,24 +5691,6 @@
               "unit": "g"
             },
             {
-              "ingredientId": "xa-lach",
-              "name": "Xà lách",
-              "quantity": 200,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "xa-lach",
-              "name": "Xà lách",
-              "quantity": 200,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "xa-lach",
-              "name": "Xà lách",
-              "quantity": 200,
-              "unit": "g"
-            },
-            {
               "ingredientId": "dua-leo",
               "name": "Dưa leo",
               "quantity": 350,
@@ -5795,24 +5705,6 @@
           ],
           "description": "Salad dưa leo cà chua hoàn chỉnh cho mâm cơm 4 người.",
           "ingredients": [
-            {
-              "ingredientId": "xa-lach",
-              "name": "Xà lách",
-              "quantity": 200,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "xa-lach",
-              "name": "Xà lách",
-              "quantity": 200,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "xa-lach",
-              "name": "Xà lách",
-              "quantity": 200,
-              "unit": "g"
-            },
             {
               "ingredientId": "xa-lach",
               "name": "Xà lách",
@@ -5861,16 +5753,16 @@
           },
           "nutritionEstimate": {
             "isEstimate": true,
-            "caloriesKcal": 58,
-            "proteinG": 4.3,
-            "carbohydratesG": 12,
-            "fatG": 0.6,
+            "caloriesKcal": 36,
+            "proteinG": 2.2,
+            "carbohydratesG": 7.7,
+            "fatG": 0.3,
             "saturatedFatG": 0,
-            "fiberG": 3.9,
-            "sodiumMg": 257
+            "fiberG": 2,
+            "sodiumMg": 215
           },
           "costEstimate": {
-            "amount": 31000,
+            "amount": 16000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -6025,23 +5917,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 721,
-        "proteinG": 54.1,
-        "carbohydratesG": 90.8,
-        "fatG": 17.1,
+        "caloriesKcal": 699,
+        "proteinG": 52,
+        "carbohydratesG": 86.5,
+        "fatG": 16.8,
         "saturatedFatG": 2.4,
-        "fiberG": 9.8,
-        "sodiumMg": 1100
+        "fiberG": 7.9,
+        "sodiumMg": 1058
       },
       "scores": {
-        "heartHealthyScore": 91,
-        "fattyLiverFriendlyScore": 90,
+        "heartHealthyScore": 89,
+        "fattyLiverFriendlyScore": 89,
         "mealPrepScore": 58,
         "lunchFriendlyScore": 44,
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 52000,
+        "amount": 104000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -6161,7 +6053,7 @@
             "sodiumMg": 284
           },
           "costEstimate": {
-            "amount": 6601000,
+            "amount": 14000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -6332,7 +6224,7 @@
         "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 6625000,
+        "amount": 134000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -6540,7 +6432,7 @@
             "sodiumMg": 382
           },
           "costEstimate": {
-            "amount": 9902000,
+            "amount": 22000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -6634,7 +6526,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 9929000,
+        "amount": 176000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -6924,7 +6816,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 38000,
+        "amount": 100000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -7065,24 +6957,6 @@
               "unit": "g"
             },
             {
-              "ingredientId": "rong-bien-kho",
-              "name": "Rong biển khô",
-              "quantity": 12,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "rong-bien-kho",
-              "name": "Rong biển khô",
-              "quantity": 12,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "rong-bien-kho",
-              "name": "Rong biển khô",
-              "quantity": 12,
-              "unit": "g"
-            },
-            {
               "ingredientId": "dau-hu-non",
               "name": "Đậu hũ non",
               "quantity": 220,
@@ -7097,24 +6971,6 @@
           ],
           "description": "Canh rong biển hoàn chỉnh cho mâm cơm 4 người.",
           "ingredients": [
-            {
-              "ingredientId": "rong-bien-kho",
-              "name": "Rong biển khô",
-              "quantity": 12,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "rong-bien-kho",
-              "name": "Rong biển khô",
-              "quantity": 12,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "rong-bien-kho",
-              "name": "Rong biển khô",
-              "quantity": 12,
-              "unit": "g"
-            },
             {
               "ingredientId": "rong-bien-kho",
               "name": "Rong biển khô",
@@ -7172,16 +7028,16 @@
           },
           "nutritionEstimate": {
             "isEstimate": true,
-            "caloriesKcal": 42,
-            "proteinG": 4,
-            "carbohydratesG": 3.4,
+            "caloriesKcal": 38,
+            "proteinG": 3.5,
+            "carbohydratesG": 2.5,
             "fatG": 1.7,
             "saturatedFatG": 0.3,
-            "fiberG": 1.2,
-            "sodiumMg": 404
+            "fiberG": 0.8,
+            "sodiumMg": 325
           },
           "costEstimate": {
-            "amount": 1546000,
+            "amount": 10000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -7259,23 +7115,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 764,
-        "proteinG": 45.7,
-        "carbohydratesG": 87.3,
-        "fatG": 26.1,
+        "caloriesKcal": 760,
+        "proteinG": 45.2,
+        "carbohydratesG": 86.4,
+        "fatG": 26,
         "saturatedFatG": 6.5,
-        "fiberG": 10.4,
-        "sodiumMg": 1669
+        "fiberG": 10,
+        "sodiumMg": 1591
       },
       "scores": {
-        "heartHealthyScore": 71,
+        "heartHealthyScore": 72,
         "fattyLiverFriendlyScore": 79,
         "mealPrepScore": 58,
         "lunchFriendlyScore": 44,
         "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 1564000,
+        "amount": 197000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -7394,7 +7250,7 @@
             "sodiumMg": 284
           },
           "costEstimate": {
-            "amount": 6601000,
+            "amount": 14000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -7565,7 +7421,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 6624000,
+        "amount": 107000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -7867,7 +7723,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 30000,
+        "amount": 121000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -7986,7 +7842,7 @@
             "sodiumMg": 365
           },
           "costEstimate": {
-            "amount": 6001000,
+            "amount": 13000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -8063,7 +7919,7 @@
             "sodiumMg": 382
           },
           "costEstimate": {
-            "amount": 9902000,
+            "amount": 22000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -8157,7 +8013,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 15914000,
+        "amount": 159000,
         "currency": "VND",
         "isEstimate": true
       },

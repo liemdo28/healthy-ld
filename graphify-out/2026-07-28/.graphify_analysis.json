@@ -1,0 +1,374 @@
+{
+  "communities": {
+    "0": [
+      "js_data_service",
+      "js_data_service_aggregateshoppingitems",
+      "js_data_service_availability_labels",
+      "js_data_service_buildshoppingitemsfromplanner",
+      "js_data_service_cache",
+      "js_data_service_difficulty_labels",
+      "js_data_service_findrecipesbyingredient",
+      "js_data_service_formatdatevi",
+      "js_data_service_formatquantity",
+      "js_data_service_fraction_symbols",
+      "js_data_service_getingredientbyid",
+      "js_data_service_getrecipebyid",
+      "js_data_service_ingredient_group_labels",
+      "js_data_service_loadhealthtags",
+      "js_data_service_loadingredients",
+      "js_data_service_loadjson",
+      "js_data_service_loadkitchenreference",
+      "js_data_service_loadmealplans",
+      "js_data_service_loadpantryseed",
+      "js_data_service_loadprojectprogress",
+      "js_data_service_loadrecipes",
+      "js_data_service_normalizetext",
+      "js_data_service_pantry_status_labels",
+      "js_data_service_pantrystatus",
+      "js_data_service_scalequantity",
+      "js_data_service_scalerecipeingredients",
+      "js_data_service_searchrecipes",
+      "js_data_service_shopping_category_by_group",
+      "js_data_service_shopping_category_labels",
+      "js_data_service_shoppingcategoryforingredient",
+      "js_data_service_todayiso",
+      "tests_unit_data_service_test"
+    ],
+    "1": [
+      "js_app",
+      "js_app_init",
+      "js_app_initdatastatus",
+      "js_app_initheadersearch",
+      "js_app_initkeyboardshortcut",
+      "js_app_registerserviceworker",
+      "js_shell",
+      "js_shell_linkhtml",
+      "js_shell_nav_items",
+      "js_shell_rendershellnav",
+      "js_ui",
+      "js_ui_applytheme",
+      "js_ui_confirmdialog",
+      "js_ui_debounce",
+      "js_ui_default_settings",
+      "js_ui_escapehtml",
+      "js_ui_getsettings",
+      "js_ui_icon",
+      "js_ui_icons",
+      "js_ui_initmobilenav",
+      "js_ui_inittheme",
+      "js_ui_savesettings",
+      "js_ui_setactivenav",
+      "js_ui_toast",
+      "js_ui_toastregion"
+    ],
+    "2": [
+      "js_data_service_category_labels",
+      "js_data_service_cost_tier_labels",
+      "js_data_service_costtier",
+      "js_data_service_filterrecipes",
+      "js_data_service_method_labels",
+      "js_data_service_sortrecipes",
+      "js_data_service_totalminutes",
+      "js_recipes",
+      "js_recipes_allrecipes",
+      "js_recipes_el",
+      "js_recipes_healthtags",
+      "js_recipes_init",
+      "js_recipes_params",
+      "js_recipes_recipecardhtml",
+      "js_recipes_render",
+      "js_recipes_rendertoolbar",
+      "js_recipes_state",
+      "js_ui_formatvnd"
+    ],
+    "3": [
+      "package",
+      "package_description",
+      "package_license",
+      "package_name",
+      "package_private",
+      "package_scripts",
+      "package_scripts_audit_a11y",
+      "package_scripts_audit_lighthouse",
+      "package_scripts_dev",
+      "package_scripts_lint",
+      "package_scripts_test",
+      "package_scripts_test_e2e",
+      "package_scripts_test_e2e_ui",
+      "package_scripts_test_unit",
+      "package_scripts_validate_json",
+      "package_scripts_validate_links",
+      "package_type",
+      "package_version"
+    ],
+    "4": [
+      "js_dashboard",
+      "js_dashboard_activeshoppingitems",
+      "js_dashboard_el",
+      "js_dashboard_init",
+      "js_dashboard_plannedslots",
+      "js_dashboard_rendercommand",
+      "js_dashboard_renderopsqueue",
+      "js_dashboard_renderpantryalerts",
+      "js_dashboard_renderprepflow",
+      "js_dashboard_renderprogress",
+      "js_dashboard_renderrecommended",
+      "js_dashboard_rendershoppingfocus",
+      "js_dashboard_rendertodayplan",
+      "js_dashboard_slothtml"
+    ],
+    "5": [
+      "js_pages",
+      "js_pages_el",
+      "js_pages_init",
+      "js_pages_recipeoptionhtml",
+      "js_pages_renderhealth",
+      "js_pages_renderingredients",
+      "js_pages_renderpantry",
+      "js_pages_renderplanner",
+      "js_pages_renderprogresspage",
+      "js_pages_renderrecipedetail",
+      "js_pages_renderreference",
+      "js_pages_rendersettings",
+      "js_pages_rendershopping",
+      "js_pages_slotlabel"
+    ],
+    "6": [
+      "js_favorites",
+      "js_favorites_getfavorites",
+      "js_favorites_isfavorite",
+      "js_favorites_togglefavorite",
+      "js_storage",
+      "js_storage_clearall",
+      "js_storage_exportall",
+      "js_storage_fullkey",
+      "js_storage_get",
+      "js_storage_importall",
+      "js_storage_known_keys",
+      "js_storage_remove",
+      "js_storage_set"
+    ],
+    "7": [
+      "js_add_to_planner",
+      "js_add_to_planner_openaddtoplannermodal",
+      "js_data_service_adddaysiso",
+      "js_planner_store",
+      "js_planner_store_clearslot",
+      "js_planner_store_copyday",
+      "js_planner_store_createplanner",
+      "js_planner_store_getplanner",
+      "js_planner_store_loadsampleplan",
+      "js_planner_store_recipeusagecounts",
+      "js_planner_store_saveplanner",
+      "js_planner_store_setslot"
+    ],
+    "8": [
+      "axe_core_playwright",
+      "eslint",
+      "lighthouse",
+      "package_devdependencies",
+      "package_devdependencies_axe_core_playwright",
+      "package_devdependencies_eslint",
+      "package_devdependencies_lighthouse",
+      "package_devdependencies_playwright_test",
+      "package_devdependencies_vite",
+      "playwright_test",
+      "vite"
+    ],
+    "9": [
+      "tests_validate_json",
+      "tests_validate_json_data",
+      "tests_validate_json_ingredientids",
+      "tests_validate_json_jsonfiles",
+      "tests_validate_json_readjson",
+      "tests_validate_json_recipeids"
+    ],
+    "10": [
+      "tests_validate_links",
+      "tests_validate_links_htmlfiles",
+      "tests_validate_links_localtarget",
+      "tests_validate_links_root"
+    ],
+    "11": [
+      "tests_lighthouse",
+      "tests_lighthouse_thresholds",
+      "tests_lighthouse_urls"
+    ],
+    "12": [
+      "sw",
+      "sw_assets"
+    ],
+    "13": [
+      "tests_e2e_accessibility_spec",
+      "tests_e2e_accessibility_spec_pages"
+    ],
+    "14": [
+      "eslint_config"
+    ],
+    "15": [
+      "js_storage_storage_keys"
+    ],
+    "16": [
+      "playwright_config"
+    ],
+    "17": [
+      "tests_e2e_kitchen_workflow_spec"
+    ]
+  },
+  "cohesion": {
+    "0": 0.0967741935483871,
+    "1": 0.15666666666666668,
+    "2": 0.19607843137254902,
+    "3": 0.1111111111111111,
+    "4": 0.37362637362637363,
+    "5": 0.2967032967032967,
+    "6": 0.32051282051282054,
+    "7": 0.3181818181818182,
+    "8": 0.18181818181818182,
+    "9": 0.3333333333333333,
+    "10": 0.5,
+    "11": 0.6666666666666666,
+    "12": 1.0,
+    "13": 1.0,
+    "14": 1.0,
+    "15": 1.0,
+    "16": 1.0,
+    "17": 1.0
+  },
+  "gods": [
+    {
+      "id": "js_recipes_render",
+      "label": "render()",
+      "degree": 11
+    },
+    {
+      "id": "js_dashboard_init",
+      "label": "init()",
+      "degree": 11
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "degree": 11
+    },
+    {
+      "id": "js_ui_icon",
+      "label": "icon()",
+      "degree": 10
+    },
+    {
+      "id": "js_dashboard_el",
+      "label": "el()",
+      "degree": 10
+    },
+    {
+      "id": "js_pages_init",
+      "label": "init()",
+      "degree": 10
+    },
+    {
+      "id": "js_app_init",
+      "label": "init()",
+      "degree": 9
+    },
+    {
+      "id": "js_storage_get",
+      "label": "get()",
+      "degree": 9
+    },
+    {
+      "id": "js_data_service_loadjson",
+      "label": "loadJSON()",
+      "degree": 8
+    },
+    {
+      "id": "js_recipes_init",
+      "label": "init()",
+      "degree": 7
+    }
+  ],
+  "surprises": [
+    {
+      "source": "openAddToPlannerModal()",
+      "target": "getSettings()",
+      "source_files": [
+        "js/add-to-planner.js",
+        "js/ui.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "render()",
+      "target": "openAddToPlannerModal()",
+      "source_files": [
+        "js/recipes.js",
+        "js/add-to-planner.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "init()",
+      "target": "loadRecipes()",
+      "source_files": [
+        "js/recipes.js",
+        "js/data-service.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "init()",
+      "target": "loadHealthTags()",
+      "source_files": [
+        "js/recipes.js",
+        "js/data-service.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "render()",
+      "target": "searchRecipes()",
+      "source_files": [
+        "js/recipes.js",
+        "js/data-service.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `icon()` connect `ui.js` to `recipes.js`, `planner-store.js`?",
+      "why": "High betweenness centrality (0.018) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `devDependencies` connect `devDependencies` to `scripts`?",
+      "why": "High betweenness centrality (0.014) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `cache`, `INGREDIENT_GROUP_LABELS`, `DIFFICULTY_LABELS` to the rest of the system?",
+      "why": "47 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `data-service.js` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.0967741935483871 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `scripts` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

@@ -13,7 +13,7 @@
     "cookMinutes": 25,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 65000,
+      "amount": 27000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -129,7 +129,7 @@
     "cookMinutes": 20,
     "difficulty": "medium",
     "estimatedCost": {
-      "amount": 90000,
+      "amount": 42000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -250,7 +250,7 @@
     "cookMinutes": 15,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 70000,
+      "amount": 36000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -356,7 +356,7 @@
     "cookMinutes": 30,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 55000,
+      "amount": 30000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -464,7 +464,7 @@
     "cookMinutes": 10,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 95000,
+      "amount": 59000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -558,7 +558,7 @@
     "cookMinutes": 15,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 60000,
+      "amount": 32000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -673,7 +673,7 @@
     "cookMinutes": 30,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 75000,
+      "amount": 40000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -780,7 +780,7 @@
     "cookMinutes": 30,
     "difficulty": "medium",
     "estimatedCost": {
-      "amount": 130000,
+      "amount": 87000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -881,7 +881,7 @@
     "cookMinutes": 25,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 95000,
+      "amount": 35000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -987,7 +987,7 @@
     "cookMinutes": 12,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 65000,
+      "amount": 34000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1089,7 +1089,7 @@
     "cookMinutes": 30,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 85000,
+      "amount": 65000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1209,7 +1209,7 @@
     "cookMinutes": 45,
     "difficulty": "medium",
     "estimatedCost": {
-      "amount": 140000,
+      "amount": 87000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1324,7 +1324,7 @@
     "cookMinutes": 10,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 70000,
+      "amount": 43000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1437,7 +1437,7 @@
     "cookMinutes": 10,
     "difficulty": "medium",
     "estimatedCost": {
-      "amount": 110000,
+      "amount": 78000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1552,7 +1552,7 @@
     "cookMinutes": 60,
     "difficulty": "medium",
     "estimatedCost": {
-      "amount": 180000,
+      "amount": 128000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1668,7 +1668,7 @@
     "cookMinutes": 15,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 40000,
+      "amount": 32000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1789,7 +1789,7 @@
     "cookMinutes": 12,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 35000,
+      "amount": 26000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1895,7 +1895,7 @@
     "cookMinutes": 15,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 30000,
+      "amount": 16000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1995,7 +1995,7 @@
     "cookMinutes": 15,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 45000,
+      "amount": 38000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2108,7 +2108,7 @@
     "cookMinutes": 10,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 25000,
+      "amount": 15000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2214,7 +2214,7 @@
     "cookMinutes": 20,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 70000,
+      "amount": 32000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2327,7 +2327,7 @@
     "cookMinutes": 0,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 20000,
+      "amount": 9000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2436,7 +2436,7 @@
     "cookMinutes": 6,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 15000,
+      "amount": 9000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2535,7 +2535,7 @@
     "cookMinutes": 10,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 30000,
+      "amount": 18000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2630,7 +2630,7 @@
     "cookMinutes": 16,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 959000,
+      "amount": 67000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2737,7 +2737,7 @@
     "cookMinutes": 28,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 82000,
+      "amount": 83000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2837,7 +2837,7 @@
     "cookMinutes": 35,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 86000,
+      "amount": 87000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2943,7 +2943,7 @@
     "cookMinutes": 14,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 31000,
+      "amount": 32000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -3142,7 +3142,7 @@
     "cookMinutes": 16,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 58000,
+      "amount": 57000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -3242,7 +3242,7 @@
     "cookMinutes": 18,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 85000,
+      "amount": 86000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -3348,7 +3348,7 @@
     "cookMinutes": 24,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 46000,
+      "amount": 47000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -3455,7 +3455,7 @@
     "cookMinutes": 16,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 82000,
+      "amount": 81000,
       "currency": "VND",
       "isEstimate": true
     },
