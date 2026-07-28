@@ -10,6 +10,7 @@ test-results/
 dist/
 dist-pages/
 reports/
+audit-live-*/
 .env
 .env.local
 graphify-out/cache/

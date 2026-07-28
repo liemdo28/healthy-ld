@@ -25,7 +25,7 @@
     "test:offline:raw": "playwright test tests/e2e/offline.spec.js --project=offline-chromium",
     "test:offline": "npm run build && npm run test:offline:raw",
     "prepare:deploy": "node scripts/prepare-deploy.mjs",
-    "deploy:cloudflare": "npm run prepare:deploy && wrangler pages deploy dist-pages --project-name healthy-ld"
+    "deploy:cloudflare": "npm run prepare:deploy && npx wrangler pages deploy dist-pages --project-name healthy-ld"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.9.1",
