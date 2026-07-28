@@ -1,8 +1,33 @@
 import { estimateBundleCost } from "./cost-engine.js";
 import { estimateBundleNutrition, estimateWeeklyNutrition } from "./nutrition-engine.js";
-import { applyPantryDeductionToShopping } from "./pantry-engine.js";
+import { applyPantryDeductionToShopping, calculateRequiredQuantity, deductInventory } from "./pantry-engine.js";
 
 export const PLANNER_ENGINE_VERSION = "planner-v1";
+
+export const PLANNER_SCORE_TARGETS = {
+  defaultTargetCostPerMeal: 160000,
+  defaultTargetCostPerServing: 40000,
+  defaultMaxTotalMinutes: 60,
+  lunchMaxMinutesBuffer: 15,
+  sameBundlePenalty: 40,
+  sameMainRecipePenalty: 24,
+  sameMainCategoryPenalty: 10,
+  sameVegetablePenalty: 8,
+  sameSoupPenalty: 6,
+  sameCookingMethodPenalty: 6,
+  sodiumBaselineMg: 1800,
+  lowerSodiumBaselineMg: 650,
+  saturatedFatPenalty: 4,
+  lowerSaturatedFatPenalty: 7,
+  completeProteinBaseScore: 70,
+  completeVegetableBaseScore: 80,
+  completeSoupBaseScore: 80,
+  defaultCookingMethodScore: 75,
+  missingCookingMethodScore: 40,
+  noReheatScore: 55,
+  reheatableScore: 85,
+  defaultFamilyScore: 75,
+};
 
 export const PLANNER_PRESETS = {
   balanced: {
@@ -67,6 +92,8 @@ export const PLANNER_PRESETS = {
   },
 };
 
+PLANNER_PRESETS["high-protein"] = { ...PLANNER_PRESETS["higher-protein"], id: "high-protein", label: "High protein" };
+
 function byId(items = []) {
   return Object.fromEntries(items.map((item) => [item.id, item]));
 }
@@ -108,11 +135,30 @@ function clamp(value) {
   return Math.max(0, Math.min(100, Math.round(value)));
 }
 
-function diversityPenalty(candidate, previous) {
-  if (!previous) return 0;
-  if (candidate.id === previous.id) return 40;
-  if (componentRecipeId(candidate, "main") === componentRecipeId(previous, "main")) return 24;
-  return 0;
+function mainRecipe(bundle, context) {
+  return context.recipesById[componentRecipeId(bundle, "main")];
+}
+
+function methodOverlap(candidateMain = {}, previousMain = {}) {
+  const previousMethods = new Set(previousMain.cookingMethods || []);
+  return (candidateMain.cookingMethods || []).some((method) => previousMethods.has(method));
+}
+
+function diversityPenalty(candidate, previous, context = null) {
+  if (!previous) return { total: 0, reasons: [] };
+  const penalties = [];
+  if (candidate.id === previous.id) penalties.push(["same bundle", PLANNER_SCORE_TARGETS.sameBundlePenalty]);
+  if (componentRecipeId(candidate, "main") === componentRecipeId(previous, "main")) penalties.push(["same main recipe", PLANNER_SCORE_TARGETS.sameMainRecipePenalty]);
+  const candidateMain = context ? mainRecipe(candidate, context) : null;
+  const previousMain = context ? mainRecipe(previous, context) : null;
+  if (candidateMain?.category && candidateMain.category === previousMain?.category) penalties.push(["same protein category", PLANNER_SCORE_TARGETS.sameMainCategoryPenalty]);
+  if (componentLabel(candidate, "vegetable") && componentLabel(candidate, "vegetable") === componentLabel(previous, "vegetable")) penalties.push(["same vegetable", PLANNER_SCORE_TARGETS.sameVegetablePenalty]);
+  if (componentLabel(candidate, "soup") && componentLabel(candidate, "soup") === componentLabel(previous, "soup")) penalties.push(["same soup", PLANNER_SCORE_TARGETS.sameSoupPenalty]);
+  if (methodOverlap(candidateMain, previousMain)) penalties.push(["same cooking method", PLANNER_SCORE_TARGETS.sameCookingMethodPenalty]);
+  return {
+    total: penalties.reduce((sum, [, value]) => sum + value, 0),
+    reasons: penalties.map(([label, value]) => `${value} point diversity penalty: ${label}`),
+  };
 }
 
 function costAmount(bundle, context) {
@@ -133,6 +179,36 @@ export function buildPlanningContext({ recipes = [], ingredients = [], mealBundl
     brothsById: byId(broths),
     options,
   };
+}
+
+function pantryCoverage(requirementRows, context, options = {}) {
+  const required = requirementRows.reduce((sum, item) => sum + calculateRequiredQuantity(item, context.ingredients).quantity, 0);
+  const deducted = deductInventory(context.pantry, requirementRows, context.ingredients, { now: options.now, sourceType: "planner-score", type: "meal-consumption" });
+  const covered = deducted.deductions.reduce((sum, item) => sum + (item.normalizedQuantity || 0), 0);
+  const expiringBefore = options.expiringBefore || "9999-12-31";
+  const expiringCovered = deducted.deductions
+    .filter((item) => {
+      const pantryItem = context.pantry.find((candidate) => (candidate.id || `${candidate.ingredientId}-${candidate.purchaseDate || ""}`) === item.pantryItemId);
+      return pantryItem?.expiryDate && pantryItem.expiryDate <= expiringBefore;
+    })
+    .reduce((sum, item) => sum + (item.normalizedQuantity || 0), 0);
+  return { required, covered, expiringCovered, deductions: deducted.deductions, shortages: deducted.shortages };
+}
+
+function scoreNutritionFit(nutrition, main, preset, options = {}) {
+  const constraints = { ...(preset.constraints || {}), ...(options.constraints || {}) };
+  const proteinMultiplier = options.preset === "higher-protein" || options.preset === "high-protein" ? 3 : 2;
+  const fiberMultiplier = constraints.preferHigherFiber || options.preset === "higher-fiber" ? 7 : 5;
+  const sodiumBaseline = constraints.preferLowerSodium ? PLANNER_SCORE_TARGETS.lowerSodiumBaselineMg : PLANNER_SCORE_TARGETS.sodiumBaselineMg;
+  const saturatedPenalty = constraints.preferLowerSaturatedFat ? PLANNER_SCORE_TARGETS.lowerSaturatedFatPenalty : PLANNER_SCORE_TARGETS.saturatedFatPenalty;
+  const fishBonus = constraints.preferFish && main?.category === "fish" ? 10 : 0;
+  return clamp(
+    (nutrition.proteinG || 0) * proteinMultiplier
+      + (nutrition.fiberG || 0) * fiberMultiplier
+      - (nutrition.saturatedFatG || 0) * saturatedPenalty
+      - Math.max(0, (nutrition.sodiumMg || 0) - sodiumBaseline) / 20
+      + fishBonus
+  );
 }
 
 export function filterEligibleBundles(context, constraints = {}) {
@@ -160,50 +236,52 @@ export function scoreMealBundle(bundle, context, options = {}) {
   const cost = costAmount(bundle, context);
   const requirementRows = bundleRequirementRows(bundle, context.recipesById, context.saucesById, context.brothsById);
   const pantryRows = applyPantryDeductionToShopping(requirementRows, context.pantry, context.ingredients, { now: options.now });
-  const required = pantryRows.reduce((sum, item) => sum + (item.requiredQuantity || item.quantity || 0), 0);
-  const covered = pantryRows.reduce((sum, item) => sum + (item.deductedQuantity || 0), 0);
-  const expiringCovered = pantryRows
-    .filter((row) => context.pantry.some((item) => item.ingredientId === row.ingredientId && item.expiryDate && item.expiryDate <= (options.expiringBefore || "9999-12-31")))
-    .reduce((sum, item) => sum + (item.deductedQuantity || 0), 0);
-  const targetCost = options.targetCostPerMeal || options.targetCostPerServing * 4 || 160000;
+  const coverage = pantryCoverage(requirementRows, context, options);
+  const targetCost = options.targetCostPerMeal || (options.targetCostPerServing || PLANNER_SCORE_TARGETS.defaultTargetCostPerServing) * 4 || PLANNER_SCORE_TARGETS.defaultTargetCostPerMeal;
   const totalMinutes = bundle.estimatedTime?.elapsedMinutes || (main?.prepMinutes || 0) + (main?.cookMinutes || 0) + 20;
   const subScores = {
-    pantryUtilization: required ? clamp((covered / required) * 100) : 0,
-    expiryUtilization: required ? clamp((expiringCovered / required) * 100) : 0,
+    pantryUtilization: coverage.required ? clamp((coverage.covered / coverage.required) * 100) : 0,
+    expiryUtilization: coverage.required ? clamp((coverage.expiringCovered / coverage.required) * 100) : 0,
     budgetFit: clamp(100 - Math.max(0, ((cost - targetCost) / targetCost) * 100)),
-    proteinRotation: main ? 70 : 0,
-    vegetableDiversity: componentLabel(bundle, "vegetable") ? 80 : 0,
-    soupDiversity: componentLabel(bundle, "soup") ? 80 : 0,
-    cookingMethodDiversity: main?.cookingMethods?.length ? 75 : 40,
-    nutritionFit: clamp((nutrition.proteinG || 0) * 2 + (nutrition.fiberG || 0) * 5 - (nutrition.saturatedFatG || 0) * 4 - Math.max(0, (nutrition.sodiumMg || 0) - 1800) / 30),
-    reheatingSuitability: bundle.reheating?.maxReheats === 0 ? 55 : 85,
-    kitchenWorkload: clamp(100 - Math.max(0, totalMinutes - (options.maxTotalMinutes || 60))),
-    familySuitability: bundle.scores?.familyFriendlyScore ?? 75,
+    proteinRotation: main ? PLANNER_SCORE_TARGETS.completeProteinBaseScore : 0,
+    vegetableDiversity: componentLabel(bundle, "vegetable") ? PLANNER_SCORE_TARGETS.completeVegetableBaseScore : 0,
+    soupDiversity: componentLabel(bundle, "soup") ? PLANNER_SCORE_TARGETS.completeSoupBaseScore : 0,
+    cookingMethodDiversity: main?.cookingMethods?.length ? PLANNER_SCORE_TARGETS.defaultCookingMethodScore : PLANNER_SCORE_TARGETS.missingCookingMethodScore,
+    nutritionFit: scoreNutritionFit(nutrition, main, preset, options),
+    reheatingSuitability: bundle.reheating?.maxReheats === 0 ? PLANNER_SCORE_TARGETS.noReheatScore : PLANNER_SCORE_TARGETS.reheatableScore,
+    kitchenWorkload: clamp(100 - Math.max(0, totalMinutes - (options.maxTotalMinutes || PLANNER_SCORE_TARGETS.defaultMaxTotalMinutes))),
+    familySuitability: bundle.scores?.familyFriendlyScore ?? PLANNER_SCORE_TARGETS.defaultFamilyScore,
   };
   const score = clamp(Object.entries(weights).reduce((sum, [key, weight]) => sum + (subScores[key] || 0) * weight, 0) / Object.values(weights).reduce((sum, weight) => sum + weight, 0));
-  const reasons = explainRecommendation(bundle, { subScores, pantryRows, cost, nutrition, main });
-  return { bundleId: bundle.id, score, subScores, reasons, cost, nutrition, pantryRows };
+  const reasons = explainRecommendation(bundle, { subScores, pantryRows, cost, nutrition, main, targetCost, coverage });
+  return { bundleId: bundle.id, score, subScores, reasons, cost, nutrition, pantryRows, coverage };
 }
 
 export function scorePlanCandidate(pair, context, options = {}) {
   const dinner = scoreMealBundle(pair.dinner, context, options);
-  const lunch = scoreMealBundle(pair.lunchNextDay, context, { ...options, maxTotalMinutes: (options.maxTotalMinutes || 90) + 15 });
-  const penalty = diversityPenalty(pair.dinner, options.previousDinner) + diversityPenalty(pair.lunchNextDay, options.previousLunch);
+  const lunch = scoreMealBundle(pair.lunchNextDay, context, { ...options, maxTotalMinutes: (options.maxTotalMinutes || 90) + PLANNER_SCORE_TARGETS.lunchMaxMinutesBuffer });
+  const dinnerPenalty = diversityPenalty(pair.dinner, options.previousDinner, context);
+  const lunchPenalty = diversityPenalty(pair.lunchNextDay, options.previousLunch, context);
+  const penalty = dinnerPenalty.total + lunchPenalty.total;
   return {
     dinner,
     lunchNextDay: lunch,
     score: clamp((dinner.score + lunch.score) / 2 - penalty),
-    reasons: [...dinner.reasons.slice(0, 2), ...lunch.reasons.slice(0, 2)],
+    reasons: [...dinner.reasons.slice(0, 2), ...lunch.reasons.slice(0, 2), ...dinnerPenalty.reasons, ...lunchPenalty.reasons],
   };
 }
 
 export function generatePlan(context, input = {}) {
   const durationDays = Math.max(1, Math.min(30, input.durationDays || 7));
-  const constraints = { ...(PLANNER_PRESETS[input.preset || "balanced"]?.constraints || {}), ...(input.constraints || {}) };
+  const presetId = input.preset || "balanced";
+  const constraints = { ...(PLANNER_PRESETS[presetId]?.constraints || {}), ...(input.constraints || {}) };
   const eligible = filterEligibleBundles(context, constraints).filter((bundle) => !input.rejectedBundleIds?.includes(bundle.id));
   const dinners = eligible.filter((bundle) => bundle.slot === "dinner" || bundle.mealType === "dinner");
   const lunches = eligible.filter((bundle) => bundle.slot === "lunch" || bundle.mealType === "tomorrowLunch");
   if (!dinners.length || !lunches.length) throw new Error("Không đủ bundle hợp lệ để tạo kế hoạch.");
+  const baseOptions = { ...input, preset: presetId };
+  const dinnerScores = new Map(dinners.map((bundle) => [bundle.id, scoreMealBundle(bundle, context, baseOptions)]));
+  const lunchScores = new Map(lunches.map((bundle) => [bundle.id, scoreMealBundle(bundle, context, { ...baseOptions, maxTotalMinutes: (baseOptions.maxTotalMinutes || 90) + PLANNER_SCORE_TARGETS.lunchMaxMinutesBuffer })]));
   const days = [];
   const explanations = [];
   let previousDinner = null;
@@ -212,7 +290,21 @@ export function generatePlan(context, input = {}) {
     const pairs = dinners.flatMap((dinner) => lunches.map((lunchNextDay) => ({ dinner, lunchNextDay })));
     const ranked = pairs
       .filter((pair) => !input.lockedDays?.[i] && pair.dinner.id !== previousDinner?.id && pair.lunchNextDay.id !== previousLunch?.id)
-      .map((pair) => ({ pair, result: scorePlanCandidate(pair, context, { ...input, previousDinner, previousLunch }) }))
+      .map((pair) => {
+        const dinner = dinnerScores.get(pair.dinner.id);
+        const lunchNextDay = lunchScores.get(pair.lunchNextDay.id);
+        const dinnerPenalty = diversityPenalty(pair.dinner, previousDinner, context);
+        const lunchPenalty = diversityPenalty(pair.lunchNextDay, previousLunch, context);
+        return {
+          pair,
+          result: {
+            dinner,
+            lunchNextDay,
+            score: clamp((dinner.score + lunchNextDay.score) / 2 - dinnerPenalty.total - lunchPenalty.total),
+            reasons: [...dinner.reasons.slice(0, 2), ...lunchNextDay.reasons.slice(0, 2), ...dinnerPenalty.reasons, ...lunchPenalty.reasons],
+          },
+        };
+      })
       .sort((a, b) => b.result.score - a.result.score || a.pair.dinner.id.localeCompare(b.pair.dinner.id) || a.pair.lunchNextDay.id.localeCompare(b.pair.lunchNextDay.id));
     const selected = input.lockedDays?.[i] || ranked[0]?.pair;
     if (!selected) throw new Error(`Không tạo được ngày ${i + 1}.`);
@@ -222,24 +314,25 @@ export function generatePlan(context, input = {}) {
       dinner: { type: "mealBundle", mealBundleId: selected.dinner.id, servings: input.servings || 4 },
       lunchNextDay: { type: "mealBundle", mealBundleId: selected.lunchNextDay.id, servings: input.servings || 4 },
     });
-    const result = scorePlanCandidate(selected, context, { ...input, previousDinner, previousLunch });
+    const result = input.lockedDays?.[i] ? scorePlanCandidate(selected, context, { ...baseOptions, previousDinner, previousLunch }) : ranked[0].result;
     explanations.push({ day: i + 1, dinner: selected.dinner.id, lunchNextDay: selected.lunchNextDay.id, score: result.score, reasons: result.reasons });
     previousDinner = selected.dinner;
     previousLunch = selected.lunchNextDay;
   }
+  const generatedAt = input.generatedAt || `${input.startDate || "2026-07-27"}T00:00:00.000Z`;
   const plan = {
-    id: `generated-${Date.now()}-${input.preset || "balanced"}`,
-    name: `Kế hoạch ${durationDays} ngày - ${PLANNER_PRESETS[input.preset || "balanced"]?.label || "Balanced"}`,
+    id: input.id || `generated-${input.startDate || "2026-07-27"}-${durationDays}-${presetId}`,
+    name: `Kế hoạch ${durationDays} ngày - ${PLANNER_PRESETS[presetId]?.label || "Balanced"}`,
     planType: "generated",
     isProtected: false,
     sourcePlanId: null,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    generatedAt: new Date().toISOString(),
+    createdAt: input.createdAt || generatedAt,
+    updatedAt: input.updatedAt || generatedAt,
+    generatedAt,
     generatorVersion: PLANNER_ENGINE_VERSION,
-    planningPreset: input.preset || "balanced",
+    planningPreset: presetId,
     constraints,
-    preferenceWeights: input.preferenceWeights || PLANNER_PRESETS[input.preset || "balanced"]?.weights,
+    preferenceWeights: input.preferenceWeights || PLANNER_PRESETS[presetId]?.weights,
     startDate: input.startDate || "2026-07-27",
     durationDays,
     days,
@@ -262,10 +355,11 @@ export function validateGeneratedPlan(plan, context) {
 export function explainRecommendation(bundle, details = {}) {
   const reasons = [];
   const sub = details.subScores || {};
-  if (sub.pantryUtilization >= 30) reasons.push("uses meaningful pantry stock already available");
-  if (sub.expiryUtilization > 0) reasons.push("prioritizes ingredients that should be used soon");
-  if (sub.budgetFit >= 80) reasons.push("estimated cost fits the selected budget target");
-  if (sub.nutritionFit >= 70) reasons.push("matches nutrition preferences such as protein, fiber, saturated fat and sodium");
+  const coverage = details.coverage || {};
+  if (sub.pantryUtilization > 0) reasons.push(`uses ${Math.round(coverage.covered || 0)}g/ml from pantry (${sub.pantryUtilization}/100 pantry score)`);
+  if (sub.expiryUtilization > 0) reasons.push(`uses ${Math.round(coverage.expiringCovered || 0)}g/ml expiring soon (${sub.expiryUtilization}/100 expiry score)`);
+  if (sub.budgetFit >= 80) reasons.push(`estimated ${details.cost?.amount || 0} VND stays near the ${details.targetCost || 0} VND budget target`);
+  if (sub.nutritionFit >= 70) reasons.push(`nutrition score ${sub.nutritionFit}/100: ${details.nutrition?.proteinG || 0}g protein, ${details.nutrition?.fiberG || 0}g fiber, ${details.nutrition?.sodiumMg || 0}mg sodium`);
   if (sub.reheatingSuitability >= 80) reasons.push("tomorrow's lunch should reheat cleanly");
   if (!reasons.length) reasons.push(`keeps a complete meal with ${componentLabel(bundle, "main")}, vegetable, soup and rice`);
   return reasons;

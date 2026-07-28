@@ -5,7 +5,7 @@
     "semantic_hash": ""
   },
   "data/ingredients.json": {
-    "mtime": 1785221667.679976,
+    "mtime": 1785222885.3861635,
     "ast_hash": "129c6552078108b12ef617ad9edcc32b",
     "semantic_hash": ""
   },
@@ -15,7 +15,7 @@
     "semantic_hash": ""
   },
   "data/meal-plans.json": {
-    "mtime": 1785221667.687975,
+    "mtime": 1785222885.3961623,
     "ast_hash": "5dc08fcfa45070af6206e1c9380ade5b",
     "semantic_hash": ""
   },
@@ -30,7 +30,7 @@
     "semantic_hash": ""
   },
   "data/recipes.json": {
-    "mtime": 1785221667.6819773,
+    "mtime": 1785222885.3891613,
     "ast_hash": "137a9f16ca9ce8d37e4cf8b3a1f3a732",
     "semantic_hash": ""
   },
@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "js/data-service.js": {
-    "mtime": 1785221103.061854,
-    "ast_hash": "8aae79f3a02d495d80601f84ed6ba5c6",
+    "mtime": 1785222873.0269907,
+    "ast_hash": "59219c81d6028f62497d337819ca3774",
     "semantic_hash": ""
   },
   "js/favorites.js": {
@@ -95,13 +95,13 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1785221103.0598528,
-    "ast_hash": "adf6f9273993793d0c144d3645a4c236",
+    "mtime": 1785222641.8028495,
+    "ast_hash": "3409680dfad5165f36e723c9d6e4b1c2",
     "semantic_hash": ""
   },
   "sw.js": {
-    "mtime": 1785221103.0628538,
-    "ast_hash": "96a80dc88e08ec3b123461844ebf45ed",
+    "mtime": 1785222873.0280015,
+    "ast_hash": "438c0b8068b382e7b08df501462a7595",
     "semantic_hash": ""
   },
   "tests/unit/data-service.test.mjs": {
@@ -340,8 +340,8 @@
     "semantic_hash": ""
   },
   "data/meal-bundles.json": {
-    "mtime": 1785221667.6869733,
-    "ast_hash": "e1a4dc8c30f604668413408da6406489",
+    "mtime": 1785222885.395163,
+    "ast_hash": "d8298c3bcd94975d42bd5c4f54cf85a0",
     "semantic_hash": ""
   },
   "data/sauces.json": {
@@ -410,8 +410,8 @@
     "semantic_hash": ""
   },
   "scripts/expand-daily-use-content.mjs": {
-    "mtime": 1785220061.5543256,
-    "ast_hash": "a6b3d561e9c0e8be395e393af41d3be4",
+    "mtime": 1785222765.1129856,
+    "ast_hash": "28b05612e27f91a14ed888aa5ef6fb7d",
     "semantic_hash": ""
   },
   "tests/unit/pantry-engine.test.mjs": {
@@ -430,8 +430,8 @@
     "semantic_hash": ""
   },
   "js/domain/planner-engine.js": {
-    "mtime": 1785220417.698953,
-    "ast_hash": "0f87d392a1b263a58a5f5c5a11944c2b",
+    "mtime": 1785222790.2480485,
+    "ast_hash": "668cf9f641138d8939f55ca59d3dec2c",
     "semantic_hash": ""
   },
   "scripts/sync-canonical-owner-menu.mjs": {
@@ -457,6 +457,21 @@
   "docs/PLANNER_ENGINE.md": {
     "mtime": 1785220796.1019762,
     "ast_hash": "98c3b43c98ec49db6d354b3276c76684",
+    "semantic_hash": ""
+  },
+  "scripts/sync-plan-quality.mjs": {
+    "mtime": 1785222765.113988,
+    "ast_hash": "164366afec0626f239d8353f68c496e5",
+    "semantic_hash": ""
+  },
+  "tests/unit/planner-quality.test.mjs": {
+    "mtime": 1785222601.2422545,
+    "ast_hash": "e266dad1ce480f54ec6e9a58e1927846",
+    "semantic_hash": ""
+  },
+  "tests/validate-plan-quality.mjs": {
+    "mtime": 1785222765.1149883,
+    "ast_hash": "297f63c1b28e74c7b1f37d29f2b0176c",
     "semantic_hash": ""
   }
 }

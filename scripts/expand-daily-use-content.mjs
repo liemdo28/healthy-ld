@@ -212,7 +212,8 @@ function bundle(id, dayIndex, slot, recipeId, recipesById, ingredients) {
   const main = recipesById[recipeId];
   const veg = vegetableComponents[(dayIndex + (slot === "lunch" ? 2 : 0)) % vegetableComponents.length];
   const soup = soupComponents[(dayIndex + (slot === "lunch" ? 3 : 1)) % soupComponents.length];
-  const timeline = main.cookingMethods.includes("hap") ? ["wash-veg", "start-rice", "steam-main", "cook-soup", "pack-lunch"] : main.cookingMethods.includes("kho") || main.cookingMethods.includes("ham") ? ["wash-veg", "start-rice", "start-kho", "cook-soup", "pack-lunch"] : ["wash-veg", "start-rice", "pan-sear-main", "cook-soup", "pack-lunch"];
+  const methodTasks = main.cookingMethods.includes("hap") ? ["steam-main"] : main.cookingMethods.includes("kho") || main.cookingMethods.includes("ham") ? ["start-kho"] : ["pan-sear-main"];
+  const timeline = ["wash-veg", "start-rice", ...methodTasks, "cook-soup", "pack-rice", "cool-lunch", "pack-lunch", "label-fridge"];
   return {
     id,
     name: `${main.name}, ${veg.label.toLowerCase()}, ${soup.label.toLowerCase()} và cơm`,

@@ -1,6 +1,6 @@
-const CACHE_NAME = "hld-v7";
-const DATA_CACHE = "hld-data-v7";
-const STATIC_CACHE = "hld-static-v7";
+const CACHE_NAME = "hld-v8";
+const DATA_CACHE = "hld-data-v8";
+const STATIC_CACHE = "hld-static-v8";
 
 const NAVIGATION_ASSETS = [
   "./",

@@ -610,7 +610,9 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-lunch",
+        "cool-lunch",
+        "label-fridge"
       ],
       "tags": [
         "family-4",
@@ -1191,7 +1193,9 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-lunch",
+        "cool-lunch",
+        "label-fridge"
       ],
       "tags": [
         "family-4",
@@ -1649,7 +1653,9 @@
         "start-rice",
         "steam-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-lunch",
+        "cool-lunch",
+        "label-fridge"
       ],
       "tags": [
         "family-4",
@@ -2253,7 +2259,9 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-lunch",
+        "cool-lunch",
+        "label-fridge"
       ],
       "tags": [
         "family-4",
@@ -2770,7 +2778,9 @@
         "steam-lunch-veg",
         "cook-lunch-soup",
         "cool-lunch",
-        "pack-lunch"
+        "pack-lunch",
+        "pack-rice",
+        "label-fridge"
       ],
       "tags": [
         "family-4",
@@ -3375,7 +3385,9 @@
         "boil-lunch-veg",
         "cook-lunch-soup",
         "cool-lunch",
-        "pack-lunch"
+        "pack-lunch",
+        "pack-rice",
+        "label-fridge"
       ],
       "tags": [
         "family-4",
@@ -3960,7 +3972,9 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-lunch",
+        "cool-lunch",
+        "label-fridge"
       ],
       "tags": [
         "family-4",
@@ -4568,7 +4582,8 @@
         "cook-lunch-soup",
         "cool-lunch",
         "pack-lunch",
-        "label-fridge"
+        "label-fridge",
+        "pack-rice"
       ],
       "tags": [
         "family-4",
@@ -5149,7 +5164,9 @@
         "boil-lunch-veg",
         "cook-lunch-soup",
         "cool-lunch",
-        "pack-lunch"
+        "pack-lunch",
+        "pack-rice",
+        "label-fridge"
       ],
       "tags": [
         "family-4",
@@ -5595,7 +5612,9 @@
         "boil-lunch-veg",
         "cook-lunch-soup",
         "cool-lunch",
-        "pack-lunch"
+        "pack-lunch",
+        "pack-rice",
+        "label-fridge"
       ],
       "tags": [
         "family-4",
@@ -6200,7 +6219,9 @@
         "boil-lunch-veg",
         "cook-lunch-soup",
         "cool-lunch",
-        "pack-lunch"
+        "pack-lunch",
+        "pack-rice",
+        "label-fridge"
       ],
       "tags": [
         "family-4",
@@ -6792,7 +6813,9 @@
         "steam-lunch-veg",
         "cook-lunch-soup",
         "cool-lunch",
-        "pack-lunch"
+        "pack-lunch",
+        "pack-rice",
+        "label-fridge"
       ],
       "tags": [
         "family-4",
@@ -7397,7 +7420,9 @@
         "boil-lunch-veg",
         "cook-lunch-soup",
         "cool-lunch",
-        "pack-lunch"
+        "pack-lunch",
+        "pack-rice",
+        "label-fridge"
       ],
       "tags": [
         "family-4",
@@ -7983,7 +8008,8 @@
         "cook-lunch-soup",
         "cool-lunch",
         "pack-lunch",
-        "label-fridge"
+        "label-fridge",
+        "pack-rice"
       ],
       "tags": [
         "family-4",
@@ -8240,7 +8266,10 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -8514,7 +8543,10 @@
         "start-rice",
         "steam-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -8797,7 +8829,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -9080,7 +9115,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -9354,7 +9392,10 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -9628,7 +9669,10 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -9902,7 +9946,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -10176,7 +10223,10 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -10450,7 +10500,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -10736,7 +10789,10 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -11019,7 +11075,10 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -11302,7 +11361,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -11588,7 +11650,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -11862,7 +11927,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -12136,7 +12204,10 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -12410,7 +12481,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -12684,7 +12758,10 @@
         "start-rice",
         "steam-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -12958,7 +13035,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -13241,7 +13321,10 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -13524,7 +13607,10 @@
         "start-rice",
         "steam-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -13798,7 +13884,10 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -14084,7 +14173,10 @@
         "start-rice",
         "steam-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -14358,7 +14450,10 @@
         "start-rice",
         "steam-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -14632,7 +14727,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -14918,7 +15016,10 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -15192,7 +15293,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -15475,7 +15579,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -15758,7 +15865,10 @@
         "start-rice",
         "steam-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -16032,7 +16142,10 @@
         "start-rice",
         "start-kho",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -16306,7 +16419,10 @@
         "start-rice",
         "steam-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -16580,7 +16696,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,
@@ -16854,7 +16973,10 @@
         "start-rice",
         "pan-sear-main",
         "cook-soup",
-        "pack-lunch"
+        "pack-rice",
+        "cool-lunch",
+        "pack-lunch",
+        "label-fridge"
       ],
       "storage": {
         "separateComponents": true,

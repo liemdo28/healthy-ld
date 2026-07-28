@@ -4,7 +4,7 @@ import { applyPantryDeductionToShopping } from "./domain/pantry-engine.js";
 // wherever possible so they can be unit tested without a DOM/fetch.
 
 const cache = new Map();
-const DATA_VERSION = "v7";
+const DATA_VERSION = "v8";
 export const VALID_PLANNER_SLOT_KEYS = ["breakfast", "lunch", "dinner", "snack", "lunchNextDay"];
 
 async function loadJSON(path) {

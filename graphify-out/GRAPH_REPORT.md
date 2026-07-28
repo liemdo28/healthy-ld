@@ -1,16 +1,16 @@
 # Graph Report - healthy-ld  (2026-07-28)
 
 ## Corpus Check
-- 66 files · ~144,489 words
+- 69 files · ~146,449 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 500 nodes · 1255 edges · 40 communities (23 shown, 17 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 8 edges (avg confidence: 0.73)
+- 530 nodes · 1314 edges · 42 communities (25 shown, 17 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.74)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3254de46`
+- Built from commit: `4d21894d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -50,6 +50,8 @@
 - validate-canonical-menu.mjs
 - Planner Engine
 - content-scripts.test.mjs
+- validate-plan-quality.mjs
+- sync-plan-quality.mjs
 
 ## God Nodes (most connected - your core abstractions)
 1. `icon()` - 30 edges
@@ -57,9 +59,9 @@
 3. `escapeHtml()` - 27 edges
 4. `get()` - 24 edges
 5. `renderShopping()` - 23 edges
-6. `init()` - 21 edges
-7. `renderPantry()` - 21 edges
-8. `scripts` - 21 edges
+6. `scripts` - 22 edges
+7. `init()` - 21 edges
+8. `renderPantry()` - 21 edges
 9. `estimateCost()` - 20 edges
 10. `Healthy LD Kitchen OS` - 19 edges
 
@@ -70,23 +72,23 @@
   js/data-service.js → scripts/expand-daily-use-content.mjs
 - `filterEligibleBundles()` --indirect_call--> `bundle()`  [INFERRED]
   js/domain/planner-engine.js → scripts/expand-daily-use-content.mjs
-- `calculatePlanRequirements()` --indirect_call--> `bundle()`  [INFERRED]
+- `generatePlan()` --indirect_call--> `bundle()`  [INFERRED]
   js/domain/planner-engine.js → scripts/expand-daily-use-content.mjs
-- `calculatePlanCost()` --indirect_call--> `bundle()`  [INFERRED]
+- `calculatePlanRequirements()` --indirect_call--> `bundle()`  [INFERRED]
   js/domain/planner-engine.js → scripts/expand-daily-use-content.mjs
 
 ## Import Cycles
 - None detected.
 
-## Communities (40 total, 17 thin omitted)
+## Communities (42 total, 17 thin omitted)
 
 ### Community 0 - "data-service.js"
-Cohesion: 0.14
-Nodes (21): CATEGORY_LABELS, COST_TIER_LABELS, costTier(), filterRecipes(), isCompleteMealBundle(), METHOD_LABELS, normalizeText(), searchRecipes() (+13 more)
+Cohesion: 0.16
+Nodes (19): CATEGORY_LABELS, COST_TIER_LABELS, costTier(), filterRecipes(), METHOD_LABELS, normalizeText(), searchRecipes(), getFavorites() (+11 more)
 
 ### Community 1 - "ui.js"
 Cohesion: 0.19
-Nodes (19): init(), initDataStatus(), initHeaderSearch(), initKeyboardShortcut(), initNetworkStatus(), registerServiceWorker(), linkHtml(), NAV_ITEMS (+11 more)
+Nodes (20): init(), initDataStatus(), initHeaderSearch(), initKeyboardShortcut(), initNetworkStatus(), registerServiceWorker(), renderSettings(), linkHtml() (+12 more)
 
 ### Community 2 - "recipes.js"
 Cohesion: 0.29
@@ -94,11 +96,11 @@ Nodes (6): Data Schema, Import Payload, Ingredient, Meal Bundle, Recipe, Sauce A
 
 ### Community 3 - "scripts"
 Cohesion: 0.05
-Nodes (38): @axe-core/playwright, eslint, lighthouse, description, devDependencies, @axe-core/playwright, eslint, lighthouse (+30 more)
+Nodes (39): @axe-core/playwright, eslint, lighthouse, description, devDependencies, @axe-core/playwright, eslint, lighthouse (+31 more)
 
 ### Community 4 - "dashboard.js"
 Cohesion: 0.08
-Nodes (90): openAddToPlannerModal(), activeShoppingItems(), bundleComponentHtml(), el(), init(), plannedSlots(), recipesById(), renderCommand() (+82 more)
+Nodes (93): openAddToPlannerModal(), activeShoppingItems(), bundleComponentHtml(), el(), init(), plannedSlots(), recipesById(), renderCommand() (+85 more)
 
 ### Community 5 - "pages.js"
 Cohesion: 0.10
@@ -106,10 +108,10 @@ Nodes (19): Adding Content, Browser Support, Build And Preview, Content Disclaim
 
 ### Community 6 - "storage.js"
 Cohesion: 0.16
-Nodes (42): renderSettings(), addDaysISO(), assertBoolean(), assertDate(), assertNumber(), assertString(), backupCorruptKey(), clearAll() (+34 more)
+Nodes (41): addDaysISO(), assertBoolean(), assertDate(), assertNumber(), assertString(), backupCorruptKey(), clearAll(), exportAll() (+33 more)
 
 ### Community 7 - "recipes.js"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (24): addDays(), applyPantryDeductionToShopping(), byId(), calculateAvailableQuantity(), calculateRequiredQuantity(), calculateShortage(), consumeBatch(), createTransaction() (+16 more)
 
 ### Community 8 - "devDependencies"
@@ -129,8 +131,8 @@ Cohesion: 0.29
 Nodes (9): cacheFirstStatic(), DATA_ASSETS, isDataRequest(), isStaticRequest(), isSuccessful(), NAVIGATION_ASSETS, networkFirstNavigation(), staleWhileRevalidate() (+1 more)
 
 ### Community 28 - "data-service.js"
-Cohesion: 0.18
-Nodes (23): addDays(), buildPlanningContext(), bundleItems(), bundleRequirementRows(), byId(), calculatePlanCost(), calculatePlanNutrition(), calculatePlanRequirements() (+15 more)
+Cohesion: 0.12
+Nodes (33): addDays(), buildPlanningContext(), bundleItems(), bundleRequirementRows(), byId(), calculatePlanCost(), calculatePlanNutrition(), calculatePlanRequirements() (+25 more)
 
 ### Community 35 - "validate-content.mjs"
 Cohesion: 0.05
@@ -152,8 +154,16 @@ Nodes (5): Engine Inputs, Plan Types, Planner Engine, Presets, Scoring
 Cohesion: 0.40
 Nodes (3): cwd, root, tracked
 
+### Community 40 - "validate-plan-quality.mjs"
+Cohesion: 0.27
+Nodes (9): assertPlanQuality(), bundleForSlot(), bundlesById, componentLabel(), mainForBundle(), plannedBundles(), recipesById, report (+1 more)
+
+### Community 41 - "sync-plan-quality.mjs"
+Cohesion: 0.60
+Nodes (4): appendMissing(), DATA, json(), main()
+
 ## Knowledge Gaps
-- **157 isolated node(s):** `cache`, `VALID_PLANNER_SLOT_KEYS`, `DIFFICULTY_LABELS`, `SHOPPING_CATEGORY_BY_GROUP`, `FRACTION_SYMBOLS` (+152 more)
+- **168 isolated node(s):** `cache`, `VALID_PLANNER_SLOT_KEYS`, `DIFFICULTY_LABELS`, `SHOPPING_CATEGORY_BY_GROUP`, `FRACTION_SYMBOLS` (+163 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -161,16 +171,16 @@ Nodes (3): cwd, root, tracked
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `estimateBundleCost()` connect `validate-content.mjs` to `dashboard.js`, `data-service.js`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
-- **Why does `icon()` connect `dashboard.js` to `data-service.js`, `ui.js`, `storage.js`, `recipes.js`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `icon()` connect `dashboard.js` to `data-service.js`, `ui.js`?**
   _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **Why does `get()` connect `storage.js` to `data-service.js`, `ui.js`, `dashboard.js`, `recipes.js`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `get()` connect `storage.js` to `data-service.js`, `ui.js`, `dashboard.js`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **What connects `cache`, `VALID_PLANNER_SLOT_KEYS`, `DIFFICULTY_LABELS` to the rest of the system?**
-  _157 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `data-service.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.14130434782608695 - nodes in this community are weakly interconnected._
+  _168 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `scripts` be split into smaller, more focused modules?**
-  _Cohesion score 0.05128205128205128 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05 - nodes in this community are weakly interconnected._
 - **Should `dashboard.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.07882302405498282 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07742574257425743 - nodes in this community are weakly interconnected._
+- **Should `pages.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.1 - nodes in this community are weakly interconnected._

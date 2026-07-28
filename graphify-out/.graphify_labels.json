@@ -38,5 +38,7 @@
   "36": "Pantry Engine",
   "37": "validate-canonical-menu.mjs",
   "38": "Planner Engine",
-  "39": "content-scripts.test.mjs"
+  "39": "content-scripts.test.mjs",
+  "40": "validate-plan-quality.mjs",
+  "41": "sync-plan-quality.mjs"
 }
