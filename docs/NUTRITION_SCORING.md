@@ -24,6 +24,8 @@ by `baseServings`. Meal bundle nutrition is calculated from:
 
 All calculated nutrition objects must set `isEstimate: true`.
 
+`js/domain/nutrition-engine.js` is the single implementation for nutrition and score calculations. It uses `data/ingredients.json` as the canonical nutrition database and delegates unit conversion to `js/domain/cost-engine.js`. Repair scripts, validators and future UI should import the engine rather than duplicating formulas.
+
 Scores are deterministic product signals generated from the calculated bundle
 nutrition and component methods:
 

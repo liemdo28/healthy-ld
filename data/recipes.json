@@ -13,7 +13,7 @@
     "cookMinutes": 25,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 27000,
+      "amount": 24500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -106,13 +106,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 246,
-      "proteinG": 28.3,
-      "carbohydratesG": 9.1,
+      "caloriesKcal": 225,
+      "proteinG": 27.6,
+      "carbohydratesG": 4.2,
       "fatG": 12.1,
       "saturatedFatG": 2.1,
-      "fiberG": 1.7,
-      "sodiumMg": 1257
+      "fiberG": 0.8,
+      "sodiumMg": 1254
     }
   },
   {
@@ -129,7 +129,7 @@
     "cookMinutes": 20,
     "difficulty": "medium",
     "estimatedCost": {
-      "amount": 42000,
+      "amount": 46500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -227,13 +227,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 309,
-      "proteinG": 32,
-      "carbohydratesG": 6.8,
-      "fatG": 18.2,
+      "caloriesKcal": 339,
+      "proteinG": 33.9,
+      "carbohydratesG": 13.5,
+      "fatG": 18.5,
       "saturatedFatG": 3.5,
-      "fiberG": 1.8,
-      "sodiumMg": 689
+      "fiberG": 4.5,
+      "sodiumMg": 707
     }
   },
   {
@@ -250,7 +250,7 @@
     "cookMinutes": 15,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 36000,
+      "amount": 42500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -333,13 +333,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 218,
-      "proteinG": 32.8,
-      "carbohydratesG": 2.4,
-      "fatG": 8.4,
+      "caloriesKcal": 253,
+      "proteinG": 34.7,
+      "carbohydratesG": 10.5,
+      "fatG": 8.6,
       "saturatedFatG": 2,
-      "fiberG": 0.4,
-      "sodiumMg": 502
+      "fiberG": 3.3,
+      "sodiumMg": 520
     }
   },
   {
@@ -356,7 +356,7 @@
     "cookMinutes": 30,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 30000,
+      "amount": 29000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -441,13 +441,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 264,
-      "proteinG": 43.4,
-      "carbohydratesG": 8.5,
-      "fatG": 8.1,
+      "caloriesKcal": 252,
+      "proteinG": 43.1,
+      "carbohydratesG": 5.6,
+      "fatG": 8.2,
       "saturatedFatG": 2,
-      "fiberG": 1.7,
-      "sodiumMg": 1900
+      "fiberG": 1.1,
+      "sodiumMg": 1898
     }
   },
   {
@@ -464,7 +464,7 @@
     "cookMinutes": 10,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 59000,
+      "amount": 101500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -535,13 +535,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 197,
-      "proteinG": 37.1,
-      "carbohydratesG": 13.3,
-      "fatG": 0.8,
-      "saturatedFatG": 0.2,
+      "caloriesKcal": 339,
+      "proteinG": 39.7,
+      "carbohydratesG": 48.9,
+      "fatG": 1.5,
+      "saturatedFatG": 0.3,
       "fiberG": 1.2,
-      "sodiumMg": 170
+      "sodiumMg": 178
     }
   },
   {
@@ -558,7 +558,7 @@
     "cookMinutes": 15,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 32000,
+      "amount": 31500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -673,7 +673,7 @@
     "cookMinutes": 30,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 40000,
+      "amount": 37000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -757,13 +757,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 316,
-      "proteinG": 33.5,
-      "carbohydratesG": 6.8,
-      "fatG": 15.2,
+      "caloriesKcal": 302,
+      "proteinG": 33,
+      "carbohydratesG": 3.5,
+      "fatG": 15.1,
       "saturatedFatG": 4.2,
-      "fiberG": 1.3,
-      "sodiumMg": 901
+      "fiberG": 0.6,
+      "sodiumMg": 898
     }
   },
   {
@@ -780,7 +780,7 @@
     "cookMinutes": 30,
     "difficulty": "medium",
     "estimatedCost": {
-      "amount": 87000,
+      "amount": 115500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -858,13 +858,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 335,
-      "proteinG": 35.8,
-      "carbohydratesG": 4.6,
-      "fatG": 17.6,
+      "caloriesKcal": 382,
+      "proteinG": 36.6,
+      "carbohydratesG": 16.5,
+      "fatG": 17.9,
       "saturatedFatG": 5.3,
       "fiberG": 0.3,
-      "sodiumMg": 425
+      "sodiumMg": 428
     }
   },
   {
@@ -881,7 +881,7 @@
     "cookMinutes": 25,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 35000,
+      "amount": 39500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -964,13 +964,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 146,
-      "proteinG": 15.6,
-      "carbohydratesG": 3.5,
-      "fatG": 7,
+      "caloriesKcal": 163,
+      "proteinG": 16.6,
+      "carbohydratesG": 7.5,
+      "fatG": 7.1,
       "saturatedFatG": 1.9,
-      "fiberG": 1.2,
-      "sodiumMg": 349
+      "fiberG": 2.7,
+      "sodiumMg": 358
     }
   },
   {
@@ -987,7 +987,7 @@
     "cookMinutes": 12,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 34000,
+      "amount": 64000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1066,13 +1066,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 281,
-      "proteinG": 36.2,
-      "carbohydratesG": 7.5,
-      "fatG": 11.6,
-      "saturatedFatG": 1.6,
-      "fiberG": 0.1,
-      "sodiumMg": 970
+      "caloriesKcal": 384,
+      "proteinG": 38.4,
+      "carbohydratesG": 33.3,
+      "fatG": 12.1,
+      "saturatedFatG": 1.7,
+      "fiberG": 0.5,
+      "sodiumMg": 977
     }
   },
   {
@@ -1089,7 +1089,7 @@
     "cookMinutes": 30,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 65000,
+      "amount": 66000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1186,12 +1186,12 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 724,
+      "caloriesKcal": 723,
       "proteinG": 14.4,
-      "carbohydratesG": 6.8,
-      "fatG": 70.8,
+      "carbohydratesG": 6.5,
+      "fatG": 70.9,
       "saturatedFatG": 25.3,
-      "fiberG": 1.1,
+      "fiberG": 1,
       "sodiumMg": 1216
     }
   },
@@ -1209,7 +1209,7 @@
     "cookMinutes": 45,
     "difficulty": "medium",
     "estimatedCost": {
-      "amount": 87000,
+      "amount": 89000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1301,13 +1301,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 407,
-      "proteinG": 24.8,
-      "carbohydratesG": 10.2,
-      "fatG": 30.1,
+      "caloriesKcal": 414,
+      "proteinG": 25.4,
+      "carbohydratesG": 11.7,
+      "fatG": 30.2,
       "saturatedFatG": 11.3,
-      "fiberG": 1.3,
-      "sodiumMg": 676
+      "fiberG": 2.2,
+      "sodiumMg": 683
     }
   },
   {
@@ -1437,7 +1437,7 @@
     "cookMinutes": 10,
     "difficulty": "medium",
     "estimatedCost": {
-      "amount": 78000,
+      "amount": 78500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1552,7 +1552,7 @@
     "cookMinutes": 60,
     "difficulty": "medium",
     "estimatedCost": {
-      "amount": 128000,
+      "amount": 125000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1645,13 +1645,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 300,
-      "proteinG": 28.4,
-      "carbohydratesG": 11.6,
+      "caloriesKcal": 290,
+      "proteinG": 28,
+      "carbohydratesG": 9.1,
       "fatG": 13.9,
       "saturatedFatG": 6.3,
-      "fiberG": 2.3,
-      "sodiumMg": 694
+      "fiberG": 1.8,
+      "sodiumMg": 693
     }
   },
   {
@@ -1668,7 +1668,7 @@
     "cookMinutes": 15,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 32000,
+      "amount": 30500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1766,13 +1766,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 207,
-      "proteinG": 13.1,
-      "carbohydratesG": 12.1,
+      "caloriesKcal": 197,
+      "proteinG": 12.7,
+      "carbohydratesG": 9.6,
       "fatG": 13.7,
       "saturatedFatG": 1.5,
-      "fiberG": 3.8,
-      "sodiumMg": 618
+      "fiberG": 3.3,
+      "sodiumMg": 616
     }
   },
   {
@@ -1789,7 +1789,7 @@
     "cookMinutes": 12,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 26000,
+      "amount": 56500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1872,13 +1872,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 271,
-      "proteinG": 14,
-      "carbohydratesG": 12.5,
-      "fatG": 18.9,
-      "saturatedFatG": 2.1,
-      "fiberG": 1.4,
-      "sodiumMg": 472
+      "caloriesKcal": 374,
+      "proteinG": 16.1,
+      "carbohydratesG": 38.3,
+      "fatG": 19.5,
+      "saturatedFatG": 2.2,
+      "fiberG": 1.7,
+      "sodiumMg": 480
     }
   },
   {
@@ -1895,7 +1895,7 @@
     "cookMinutes": 15,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 16000,
+      "amount": 21500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -1972,13 +1972,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 74,
-      "proteinG": 7.4,
-      "carbohydratesG": 4.2,
-      "fatG": 3.9,
+      "caloriesKcal": 101,
+      "proteinG": 8.9,
+      "carbohydratesG": 10.4,
+      "fatG": 4.1,
       "saturatedFatG": 0.6,
-      "fiberG": 1.6,
-      "sodiumMg": 399
+      "fiberG": 3.7,
+      "sodiumMg": 412
     }
   },
   {
@@ -1995,7 +1995,7 @@
     "cookMinutes": 15,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 38000,
+      "amount": 40500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2085,13 +2085,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 245,
-      "proteinG": 20.4,
-      "carbohydratesG": 2.8,
-      "fatG": 17.1,
-      "saturatedFatG": 5.5,
-      "fiberG": 0.6,
-      "sodiumMg": 540
+      "caloriesKcal": 248,
+      "proteinG": 20.2,
+      "carbohydratesG": 5.4,
+      "fatG": 16.5,
+      "saturatedFatG": 5.3,
+      "fiberG": 1.6,
+      "sodiumMg": 536
     }
   },
   {
@@ -2108,7 +2108,7 @@
     "cookMinutes": 10,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 15000,
+      "amount": 18000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2191,12 +2191,12 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 210,
-      "proteinG": 12.7,
-      "carbohydratesG": 3.9,
-      "fatG": 16.6,
-      "saturatedFatG": 3.3,
-      "fiberG": 0.9,
+      "caloriesKcal": 222,
+      "proteinG": 13,
+      "carbohydratesG": 9,
+      "fatG": 16,
+      "saturatedFatG": 3.1,
+      "fiberG": 2.6,
       "sodiumMg": 424
     }
   },
@@ -2214,7 +2214,7 @@
     "cookMinutes": 20,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 32000,
+      "amount": 35000,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2304,13 +2304,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 73,
-      "proteinG": 10.7,
-      "carbohydratesG": 8.6,
-      "fatG": 0.2,
+      "caloriesKcal": 86,
+      "proteinG": 11.5,
+      "carbohydratesG": 11.4,
+      "fatG": 0.3,
       "saturatedFatG": 0,
-      "fiberG": 1,
-      "sodiumMg": 337
+      "fiberG": 2.2,
+      "sodiumMg": 345
     }
   },
   {
@@ -2327,7 +2327,7 @@
     "cookMinutes": 0,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 9000,
+      "amount": 8500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2607,13 +2607,13 @@
     "status": "published",
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 147,
-      "proteinG": 12.4,
+      "caloriesKcal": 140,
+      "proteinG": 11.8,
       "carbohydratesG": 13.8,
-      "fatG": 6.7,
-      "saturatedFatG": 1.9,
+      "fatG": 6.2,
+      "saturatedFatG": 1.7,
       "fiberG": 4.9,
-      "sodiumMg": 135
+      "sodiumMg": 128
     }
   },
   {
@@ -2630,7 +2630,7 @@
     "cookMinutes": 16,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 67000,
+      "amount": 66500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -2943,7 +2943,7 @@
     "cookMinutes": 14,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 32000,
+      "amount": 31500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -3043,19 +3043,19 @@
     "cookMinutes": 12,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 16000,
+      "amount": 17500,
       "currency": "VND",
       "isEstimate": true
     },
     "nutritionEstimate": {
       "isEstimate": true,
-      "caloriesKcal": 78,
-      "proteinG": 6.8,
-      "carbohydratesG": 3.1,
-      "fatG": 4.6,
-      "saturatedFatG": 1.4,
-      "fiberG": 0.8,
-      "sodiumMg": 360
+      "caloriesKcal": 76,
+      "proteinG": 6.5,
+      "carbohydratesG": 4,
+      "fatG": 4.3,
+      "saturatedFatG": 1.3,
+      "fiberG": 1.1,
+      "sodiumMg": 356
     },
     "ingredients": [
       {
@@ -3242,7 +3242,7 @@
     "cookMinutes": 18,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 86000,
+      "amount": 85500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -3455,7 +3455,7 @@
     "cookMinutes": 16,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 81000,
+      "amount": 80500,
       "currency": "VND",
       "isEstimate": true
     },
@@ -3562,7 +3562,7 @@
     "cookMinutes": 45,
     "difficulty": "easy",
     "estimatedCost": {
-      "amount": 86000,
+      "amount": 85500,
       "currency": "VND",
       "isEstimate": true
     },

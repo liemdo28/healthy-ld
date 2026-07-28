@@ -1,80 +1,39 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { estimateBundleCost, estimateCost, estimateRecipeCost } from "../js/domain/cost-engine.js";
+import { estimateBundleNutrition, estimateRecipeNutrition, scoreBundle } from "../js/domain/nutrition-engine.js";
 
 const DATA = new URL("../data/", import.meta.url);
 
-const nutrition = {
-  "ca-basa": [90, 17, 0, 3, 1, 0, 55],
-  "ca-nuc": [110, 20, 0, 4, 1, 0, 70],
-  "ca-thu": [140, 20, 0, 7, 2, 0, 65],
-  "ca-dieu-hong": [96, 19, 0, 2, 1, 0, 60],
-  "tom-the": [99, 24, 0.2, 0.3, 0.1, 0, 111],
-  "ca-hoi": [208, 20, 0, 13, 3, 0, 59],
-  "uc-ga": [120, 23, 0, 2.6, 0.7, 0, 60],
-  "dui-ga": [170, 19, 0, 9, 2.5, 0, 70],
-  "ga-ta": [180, 20, 0, 10, 3, 0, 75],
-  "thit-heo-nac-vai": [190, 21, 0, 11, 4, 0, 62],
-  "thit-ba-roi": [518, 9, 0, 53, 19, 0, 32],
-  "suon-non": [290, 18, 0, 24, 9, 0, 70],
-  "thit-heo-xay": [240, 18, 0, 18, 6, 0, 68],
-  "thit-bo-than": [180, 22, 0, 9, 4, 0, 55],
-  "bap-bo": [200, 21, 0, 11, 5, 0, 58],
-  "dau-hu": [76, 8, 2, 4.8, 0.7, 1, 7],
-  "dau-hu-non": [55, 5, 2, 3, 0.5, 0.5, 8],
-  "trung-ga": [143, 13, 1.1, 10, 3.1, 0, 142],
-  "trung-vit": [185, 13, 1.5, 14, 3.7, 0, 146],
-  "rau-muong": [19, 2.6, 3.1, 0.2, 0, 2.1, 113],
-  "cai-thia": [13, 1.5, 2.2, 0.2, 0, 1, 65],
-  "bong-cai-xanh": [34, 2.8, 6.6, 0.4, 0, 2.6, 33],
-  "ca-rot": [41, 0.9, 10, 0.2, 0, 2.8, 69],
-  "bi-do": [26, 1, 6.5, 0.1, 0, 0.5, 1],
-  "bi-xanh": [13, 0.4, 3, 0.2, 0, 2.9, 111],
-  "dau-que": [31, 1.8, 7, 0.1, 0, 3.4, 6],
-  "gia-do": [30, 3, 6, 0.2, 0, 1.8, 6],
-  "cai-bo-xoi": [23, 2.9, 3.6, 0.4, 0.1, 2.2, 79],
-  "dua-leo": [15, 0.7, 3.6, 0.1, 0, 0.5, 2],
-  "xa-lach": [15, 1.4, 2.9, 0.2, 0, 1.3, 28],
-  "rau-ngot": [35, 5.3, 4.8, 0.3, 0, 2.5, 25],
-  "rau-den": [23, 2.5, 4, 0.3, 0, 2.1, 20],
-  "rong-bien-kho": [45, 5, 10, 0.6, 0.1, 5, 872],
-  toi: [149, 6.4, 33, 0.5, 0.1, 2.1, 17],
-  "hanh-tim": [72, 2.5, 17, 0.1, 0, 3.2, 12],
-  gung: [80, 1.8, 18, 0.8, 0.2, 2, 13],
-  nghe: [97, 2, 21, 0.7, 0.2, 6.7, 27],
-  sa: [99, 1.8, 25, 0.5, 0.1, 0, 6],
-  ot: [40, 1.9, 9, 0.4, 0, 1.5, 9],
-  "hanh-la": [32, 1.8, 7.3, 0.2, 0, 2.6, 16],
-  chanh: [29, 1.1, 9.3, 0.3, 0, 2.8, 2],
-  "nam-rom": [22, 3.1, 3.3, 0.3, 0, 1, 5],
-  "nam-huong-tuoi": [34, 2.2, 6.8, 0.5, 0.1, 2.5, 9],
-  "nuoc-mam": [60, 10, 5, 0, 0, 0, 7800],
-  "nuoc-tuong-it-natri": [53, 8, 5, 0, 0, 0, 4000],
-  "dau-canola": [884, 0, 0, 100, 7, 0, 0],
-  tieu: [251, 10, 64, 3.3, 1.4, 25, 20],
-  "gao-lut": [370, 7.5, 77, 2.7, 0.6, 3.5, 7],
-  "ca-chua": [18, 0.9, 3.9, 0.2, 0, 1.2, 5],
+const ingredientUnitConversions = {
+  "dau-hu": { piece: { grams: 120, aliases: ["miếng", "mieng"] } },
+  "dau-hu-non": { box: { grams: 250, aliases: ["hộp", "hop"] } },
+  "trung-ga": { egg: { grams: 55, aliases: ["quả", "qua"] } },
+  "trung-vit": { egg: { grams: 65, aliases: ["quả", "qua"] } },
+  "ca-chua": { fruit: { grams: 90, aliases: ["quả", "trái", "qua", "trai"] } },
+  chanh: { fruit: { grams: 60, aliases: ["quả", "trái", "qua", "trai"] } },
+  "rau-muong": { bunch: { grams: 500, aliases: ["bó", "bo"] } },
+  "cai-thia": { bunch: { grams: 500, aliases: ["bó", "bo"] } },
+  "cai-bo-xoi": { bunch: { grams: 500, aliases: ["bó", "bo"] } },
+  sa: { bunch: { grams: 100, aliases: ["bó", "bo"] } },
+  toi: { clove: { grams: 5, aliases: ["tép", "tep"] } },
+  "dau-canola": { bottle: { ml: 1000, aliases: ["chai"] }, tablespoon: { ml: 15, grams: 15, aliases: ["muỗng canh"] }, teaspoon: { ml: 5, grams: 5, aliases: ["muỗng cà phê"] } },
+  "nuoc-mam": { bottle: { ml: 500, aliases: ["chai"] }, tablespoon: { ml: 15, grams: 15, aliases: ["muỗng canh"] }, teaspoon: { ml: 5, grams: 5, aliases: ["muỗng cà phê"] } },
+  "nuoc-tuong-it-natri": { bottle: { ml: 300, aliases: ["chai"] }, tablespoon: { ml: 15, grams: 15, aliases: ["muỗng canh"] }, teaspoon: { ml: 5, grams: 5, aliases: ["muỗng cà phê"] } },
 };
 
-const unitGrams = {
-  g: 1,
-  ml: 1,
-  "muỗng canh": 15,
-  "muỗng cà phê": 5,
-  "tép": 5,
-  "củ": 30,
-  "cây": 25,
-  "trái": 15,
-  "quả": 60,
-  "nhánh": 10,
-  "miếng": 120,
-  "hộp": 250,
-};
-
-const bunchReferenceGrams = {
-  "rau-muong": 500,
-  "cai-thia": 500,
-  "cai-bo-xoi": 500,
-  sa: 100,
-};
+function defaultUnitConversions(ingredient) {
+  const conversions = ingredient.group === "pantry-sauce"
+    ? { ml: { ml: 1, grams: 1 }, l: { ml: 1000, grams: 1000 } }
+    : { g: { grams: 1 }, kg: { grams: 1000 } };
+  const priceUnit = ingredient.priceRef?.unit;
+  if (priceUnit === "mieng") conversions.piece = { grams: 120, aliases: ["miếng", "mieng"] };
+  if (priceUnit === "hop") conversions.box = { grams: 250, aliases: ["hộp", "hop"] };
+  if (priceUnit === "qua") conversions[ingredient.id?.startsWith("trung-") ? "egg" : "fruit"] = { grams: ingredient.id?.startsWith("trung-") ? 55 : 60, aliases: ["quả", "qua"] };
+  if (priceUnit === "bo") conversions.bunch = { grams: 500, aliases: ["bó", "bo"] };
+  const bottle = /^chai-(\d+)(ml|l)$/.exec(priceUnit || "");
+  if (bottle) conversions.bottle = { ml: Number(bottle[1]) * (bottle[2] === "l" ? 1000 : 1), aliases: ["chai"] };
+  return conversions;
+}
 
 async function json(name) {
   return JSON.parse(await readFile(new URL(name, DATA), "utf8"));
@@ -82,59 +41,6 @@ async function json(name) {
 
 function slugify(value) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
-function round(value, digits = 1) {
-  const factor = 10 ** digits;
-  return Math.round(value * factor) / factor;
-}
-
-function gramsFor(item) {
-  return (item.quantity || 0) * (unitGrams[item.unit] || 1);
-}
-
-function estimateNutrition(items, ingredients, servings = 4) {
-  const totals = { caloriesKcal: 0, proteinG: 0, carbohydratesG: 0, fatG: 0, saturatedFatG: 0, fiberG: 0, sodiumMg: 0 };
-  for (const item of items) {
-    const ref = nutrition[item.ingredientId];
-    if (!ref) continue;
-    const grams = gramsFor(item);
-    const factor = grams / 100;
-    totals.caloriesKcal += ref[0] * factor;
-    totals.proteinG += ref[1] * factor;
-    totals.carbohydratesG += ref[2] * factor;
-    totals.fatG += ref[3] * factor;
-    totals.saturatedFatG += ref[4] * factor;
-    totals.fiberG += ref[5] * factor;
-    totals.sodiumMg += ref[6] * factor;
-  }
-  return Object.fromEntries(Object.entries(totals).map(([key, value]) => [key, round(value / servings, key === "sodiumMg" || key === "caloriesKcal" ? 0 : 1)]));
-}
-
-function priceReferenceAmount(item, price) {
-  if (price.unit === "kg") return gramsFor(item) / 1000;
-  if (price.unit.startsWith("chai")) {
-    const match = /^chai-(\d+)(ml|l)$/.exec(price.unit);
-    const bottleMl = match ? Number(match[1]) * (match[2] === "l" ? 1000 : 1) : 500;
-    return gramsFor(item) / bottleMl;
-  }
-  if (price.unit === "bo") return gramsFor(item) / (bunchReferenceGrams[item.ingredientId] || 500);
-  if (price.unit === "mieng") return gramsFor(item) / unitGrams["miếng"];
-  if (price.unit === "hop") return gramsFor(item) / unitGrams["hộp"];
-  if (price.unit === "qua") return gramsFor(item) / unitGrams["quả"];
-  return item.quantity || 0;
-}
-
-function estimateCost(items, ingredients) {
-  const byId = Object.fromEntries(ingredients.map((item) => [item.id, item]));
-  let amount = 0;
-  for (const item of items) {
-    const ingredient = byId[item.ingredientId];
-    const price = ingredient?.priceRef;
-    if (!price) continue;
-    amount += priceReferenceAmount(item, price) * price.amount;
-  }
-  return { amount: Math.round(amount / 1000) * 1000, currency: "VND", isEstimate: true };
 }
 
 function recipe(def, ingredients) {
@@ -151,7 +57,7 @@ function recipe(def, ingredients) {
     cookMinutes: def.cookMinutes,
     difficulty: def.difficulty || "easy",
     estimatedCost: estimateCost(all, ingredients),
-    nutritionEstimate: { isEstimate: true, ...estimateNutrition(all, ingredients, def.baseServings || 4) },
+    nutritionEstimate: estimateRecipeNutrition(def, ingredients),
     ingredients: def.ingredients.map((item) => ({ scalable: true, ...item })),
     seasonings: (def.seasonings || []).map((item) => ({ scalable: true, ...item })),
     steps: def.steps,
@@ -183,7 +89,7 @@ function completeSimple(component, role, ingredients) {
       : method === "salad"
         ? ["Rửa sạch rau củ và để thật ráo.", "Cắt miếng vừa ăn.", "Để sốt riêng cho đến sát giờ ăn.", "Trộn nhanh ngay trước khi dùng."]
         : ["Rửa sạch nguyên liệu.", method === "hap" ? "Hấp đến khi vừa chín." : "Luộc trong nước sôi đến khi vừa chín.", "Vớt ra để ráo.", "Để riêng khỏi món mặn và cơm."]);
-  const nutritionEstimate = { isEstimate: true, ...estimateNutrition([...items, ...seasonings], ingredients, 4) };
+  const nutritionEstimate = { isEstimate: true, ...estimateRecipeNutrition({ ingredients: items, seasonings, baseServings: 4 }, ingredients) };
   const costEstimate = estimateCost([...items, ...seasonings], ingredients);
   return {
     ...component,
@@ -212,63 +118,10 @@ function completeSimple(component, role, ingredients) {
   };
 }
 
-function scoreBundle(bundle, nutritionValue, recipesById) {
-  const recipeIds = Object.values(bundle.components).filter((c) => c?.kind === "recipe").map((c) => c.recipeId);
-  const methods = recipeIds.flatMap((id) => recipesById[id]?.cookingMethods || []);
-  const hasSalad = Object.values(bundle.components).some((c) => /salad|trộn/i.test(c?.label || ""));
-  const isLunch = bundle.mealType === "tomorrowLunch";
-  const heart = Math.max(55, Math.min(95, 92 - nutritionValue.saturatedFatG * 3 - Math.max(0, nutritionValue.sodiumMg - 700) / 70 + nutritionValue.fiberG * 1.2));
-  const fatty = Math.max(55, Math.min(95, 88 + nutritionValue.proteinG * 0.2 + nutritionValue.fiberG - nutritionValue.fatG * 0.8 - Math.max(0, nutritionValue.caloriesKcal - 620) / 20));
-  const prep = Math.max(40, Math.min(95, 70 + (isLunch ? 14 : 0) + (methods.includes("kho") || methods.includes("ham") ? 8 : 0) - (hasSalad ? 12 : 0)));
-  const lunch = Math.max(35, Math.min(95, prep + (isLunch ? 4 : -6) - (hasSalad ? 8 : 0)));
-  const family = Math.max(60, Math.min(95, 88 - (methods.includes("salad") ? 3 : 0) - (methods.includes("xao") ? 1 : 0)));
-  return {
-    heartHealthyScore: Math.round(heart),
-    fattyLiverFriendlyScore: Math.round(fatty),
-    mealPrepScore: Math.round(prep),
-    lunchFriendlyScore: Math.round(lunch),
-    familyFriendlyScore: Math.round(family),
-  };
-}
-
-function scaleItems(items, from, to) {
-  return items.map((item) => ({ ...item, quantity: round(item.quantity * to / from, 2) }));
-}
-
 function ensureFirstItem(component, item) {
   const items = component.items || component.ingredients || [];
   const rest = items.filter((existing) => existing.ingredientId !== item.ingredientId);
   component.items = [item, ...rest];
-}
-
-function bundleItems(bundle, recipesById, saucesById, brothsById) {
-  const items = [];
-  for (const component of Object.values(bundle.components)) {
-    if (!component) continue;
-    if (component.kind === "recipe") {
-      const recipeData = recipesById[component.recipeId];
-      items.push(...scaleItems([...(recipeData.ingredients || []), ...(recipeData.seasonings || [])], recipeData.baseServings || 4, bundle.servings));
-    } else {
-      items.push(...(component.ingredients || component.items || []), ...(component.seasonings || []));
-    }
-  }
-  for (const req of bundle.sauceRequirements || []) {
-    const sauce = saucesById[req.sauceId];
-    if (sauce?.batchYield?.quantity) items.push(...scaleItems(sauce.ingredients || [], sauce.batchYield.quantity, req.quantity || 0));
-  }
-  for (const req of bundle.brothRequirements || []) {
-    const broth = brothsById[req.brothId];
-    if (broth?.totalYield?.quantity) items.push(...scaleItems(broth.batchRecipe || [], broth.totalYield.quantity, req.quantity || 0));
-  }
-  return items;
-}
-
-function bundleNutrition(bundle, recipesById, saucesById, brothsById, ingredients) {
-  return { isEstimate: true, ...estimateNutrition(bundleItems(bundle, recipesById, saucesById, brothsById), ingredients, bundle.servings || 4) };
-}
-
-function bundleCost(bundle, recipesById, saucesById, brothsById, ingredients) {
-  return estimateCost(bundleItems(bundle, recipesById, saucesById, brothsById), ingredients);
 }
 
 const extraIngredients = [
@@ -298,10 +151,7 @@ async function main() {
     if (!ingredientById.has(item.id)) ingredients.push(item);
   }
   for (const item of ingredients) {
-    if (nutrition[item.id]) {
-      const [caloriesKcal, proteinG, carbohydratesG, fatG, saturatedFatG, fiberG, sodiumMg] = nutrition[item.id];
-      item.nutritionPer100gEstimate = { isEstimate: true, caloriesKcal, proteinG, carbohydratesG, fatG, saturatedFatG, fiberG, sodiumMg };
-    }
+    item.unitConversions = { ...defaultUnitConversions(item), ...(item.unitConversions || {}), ...(ingredientUnitConversions[item.id] || {}) };
   }
 
   const recipes = await json("recipes.json");
@@ -313,8 +163,8 @@ async function main() {
     const all = [...(item.ingredients || []), ...(item.seasonings || [])];
     return {
       ...item,
-      nutritionEstimate: { isEstimate: true, ...estimateNutrition(all, ingredients, item.baseServings || 4) },
-      estimatedCost: estimateCost(all, ingredients),
+      nutritionEstimate: estimateRecipeNutrition(item, ingredients),
+      estimatedCost: estimateRecipeCost(item, ingredients),
       reheating: {
         method: item.reheating?.method || "Hâm đến nóng đều bằng chảo hoặc lò vi sóng mức vừa.",
         temperatureGuidance: item.reheating?.temperatureGuidance || "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
@@ -375,10 +225,10 @@ async function main() {
   const saucesById = Object.fromEntries(sauces.sauces.map((item) => [item.id, item]));
   const brothsById = Object.fromEntries(broths.broths.map((item) => [item.id, item]));
   for (const bundle of mealBundlesData.bundles) {
-    bundle.nutritionSummary = bundleNutrition(bundle, recipesById, saucesById, brothsById, ingredients);
+    bundle.nutritionSummary = estimateBundleNutrition(bundle, recipesById, saucesById, brothsById, ingredients);
     bundle.scores = scoreBundle(bundle, bundle.nutritionSummary, recipesById);
     bundle.mealPrepScore = bundle.scores.mealPrepScore;
-    bundle.estimatedCost = bundleCost(bundle, recipesById, saucesById, brothsById, ingredients);
+    bundle.estimatedCost = estimateBundleCost(bundle, recipesById, saucesById, brothsById, ingredients);
     if (!bundle.reheating.temperatureGuidance) bundle.reheating.temperatureGuidance = bundle.reheating.method.includes("Không") ? "Giữ lạnh hoặc dùng ngay; không hâm món sống/salad." : "Hâm đến nóng đều, bốc hơi nhẹ.";
     if (!Number.isFinite(bundle.reheating.maxReheats)) bundle.reheating.maxReheats = bundle.reheating.maxReheatCount ?? 1;
     if (!bundle.reheating.containerRecommendation) bundle.reheating.containerRecommendation = bundle.storage?.separateComponents ? "Hộp riêng cho cơm, món chính, rau và canh; canh dùng hộp chống rò." : "Hộp thủy tinh hoặc hộp chịu nhiệt.";

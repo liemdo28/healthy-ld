@@ -36,6 +36,7 @@ css/                    Design system, layout, page and responsive CSS
 data/                   Static recipe, ingredient, pantry and reference JSON
 docs/                   Architecture, schema, deployment and release docs
 js/                     App shell, data layer, storage, planner and page modules
+js/domain/              Shared cost, unit conversion, nutrition and scoring engines
 scripts/                Build/deploy packaging helpers
 tests/                  Unit, E2E, accessibility, offline and validation tests
 .github/workflows/      CI quality gate
@@ -116,6 +117,8 @@ Primary JSON files live in `data/`:
 - `health-tags.json`: health and meal-prep tag definitions.
 
 See `docs/DATA_SCHEMA.md`, `docs/MEAL_BUNDLE_MODEL.md`, `docs/SAUCE_SYSTEM.md`, `docs/BROTH_SYSTEM.md` and `docs/NUTRITION_SCORING.md` for contribution rules.
+
+Cost, unit conversion, nutrition and scoring logic lives in `js/domain/`. Content repair scripts and validators import those engines so recipe, bundle, shopping and future UI calculations share the same source of truth.
 
 ## Adding Content
 

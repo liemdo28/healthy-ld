@@ -22,9 +22,28 @@ Required:
 - `id`, `name`, `group`
 - `aliases`
 - `priceRef`
+- `unitConversions`
+- `nutritionPer100gEstimate`
 - `storageTips`
 - `substitutions`
 - `allergens`
+
+`priceRef` is the commercial price source. Supported units include `kg`, `g`, `ml`, `l`, `mieng`, `hop`, `qua`, `bo` and bottle forms such as `chai-500ml`.
+
+`unitConversions` is the ingredient-specific conversion source used by `js/domain/cost-engine.js` and `js/domain/nutrition-engine.js`.
+
+Examples:
+
+```json
+{
+  "unitConversions": {
+    "egg": { "grams": 55, "aliases": ["quả", "qua"] },
+    "bottle": { "ml": 500, "aliases": ["chai"] }
+  }
+}
+```
+
+Use exact commercial units when possible: eggs price per egg, tofu price per piece or box, sauces price per bottle and leafy vegetables price per bunch. Generic fallbacks exist only for older content that has not yet declared ingredient-specific conversions.
 
 ## Import Payload
 

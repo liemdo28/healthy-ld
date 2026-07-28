@@ -31,17 +31,47 @@ const sauces = data["data/sauces.json"].sauces;
 const sauceIds = new Set(sauces.map((sauce) => sauce.id));
 const broths = data["data/broths.json"].broths;
 const brothIds = new Set(broths.map((broth) => broth.id));
+const nutritionFields = ["caloriesKcal", "proteinG", "carbohydratesG", "fatG", "saturatedFatG", "fiberG", "sodiumMg"];
+
+function assertUniqueIds(items, label) {
+  const ids = new Set(items.map((item) => item.id));
+  assert.equal(ids.size, items.length, `${label} ids must be unique`);
+}
+
+function assertFiniteNonNegative(value, label) {
+  assert.ok(Number.isFinite(value) && value >= 0, `${label} must be finite and non-negative`);
+}
+
+function assertNoDuplicateIngredients(items, label) {
+  const ids = new Set();
+  for (const item of items || []) {
+    assert.ok(!ids.has(item.ingredientId), `${label} duplicates ingredient ${item.ingredientId}`);
+    ids.add(item.ingredientId);
+  }
+}
 
 assert.ok(ingredients.length >= 45, "Expected at least 45 ingredients");
-assert.equal(ingredientIds.size, ingredients.length, "Ingredient ids must be unique");
+assertUniqueIds(ingredients, "Ingredient");
 assert.ok(recipes.length >= 24, "Expected at least 24 recipes");
-assert.equal(recipeIds.size, recipes.length, "Recipe ids must be unique");
+assertUniqueIds(recipes, "Recipe");
 assert.equal(recipeSlugs.size, recipes.length, "Recipe slugs must be unique");
+assertUniqueIds(sauces, "Sauce");
+assertUniqueIds(broths, "Broth");
 
 for (const ingredient of ingredients) {
   assert.ok(ingredient.id && ingredient.name && ingredient.group, `Ingredient ${ingredient.id} needs id/name/group`);
   assert.ok(Array.isArray(ingredient.aliases), `${ingredient.id} needs aliases array`);
   assert.ok(ingredient.priceRef?.unit, `${ingredient.id} needs default price unit`);
+  assertFiniteNonNegative(ingredient.priceRef.amount, `${ingredient.id} price amount`);
+  assert.ok(ingredient.priceRef.isEstimate, `${ingredient.id} price must be marked estimated`);
+  assert.ok(ingredient.unitConversions && Object.keys(ingredient.unitConversions).length > 0, `${ingredient.id} needs unitConversions`);
+  for (const [unit, conversion] of Object.entries(ingredient.unitConversions)) {
+    assert.ok(conversion.grams || conversion.ml, `${ingredient.id}/${unit} conversion needs grams or ml`);
+    if (conversion.grams !== undefined) assertFiniteNonNegative(conversion.grams, `${ingredient.id}/${unit} grams`);
+    if (conversion.ml !== undefined) assertFiniteNonNegative(conversion.ml, `${ingredient.id}/${unit} ml`);
+  }
+  assert.ok(ingredient.nutritionPer100gEstimate?.isEstimate, `${ingredient.id} needs nutritionPer100gEstimate`);
+  for (const field of nutritionFields) assertFiniteNonNegative(ingredient.nutritionPer100gEstimate[field], `${ingredient.id} nutrition ${field}`);
 }
 
 for (const recipe of recipes) {
@@ -54,9 +84,10 @@ for (const recipe of recipes) {
   await access(new URL(`../${recipe.image}`, import.meta.url));
   assert.ok(Array.isArray(recipe.steps) && recipe.steps.length >= 3, `${recipe.id} needs at least 3 steps`);
   assert.ok(Array.isArray(recipe.ingredients) && recipe.ingredients.length > 0, `${recipe.id} needs ingredients`);
+  assertNoDuplicateIngredients(recipe.ingredients, `${recipe.id}/ingredients`);
   for (const item of [...recipe.ingredients, ...(recipe.seasonings || [])]) {
     assert.ok(ingredientIds.has(item.ingredientId), `${recipe.id} references missing ingredient ${item.ingredientId}`);
-    assert.ok(Number.isFinite(item.quantity), `${recipe.id}/${item.name} needs numeric quantity`);
+    assert.ok(Number.isFinite(item.quantity) && item.quantity > 0, `${recipe.id}/${item.name} needs positive numeric quantity`);
   }
 }
 
@@ -75,6 +106,7 @@ function validateComponent(bundle, key) {
   } else {
     const items = component.items || component.ingredients || [];
     assert.ok(items.length > 0, `${bundle.id}/${key} needs shopping items`);
+    assertNoDuplicateIngredients(items, `${bundle.id}/${key}`);
     for (const item of items) {
       assert.ok(ingredientIds.has(item.ingredientId), `${bundle.id}/${key} references missing ingredient ${item.ingredientId}`);
       assert.ok(Number.isFinite(item.quantity) && item.quantity > 0, `${bundle.id}/${key}/${item.name} needs positive quantity`);
@@ -89,7 +121,7 @@ for (const bundle of mealBundles) {
   assert.equal(bundle.servings, 4, `${bundle.id} must default to 4 servings`);
   for (const key of ["main", "vegetable", "soup", "carb"]) validateComponent(bundle, key);
   assert.ok(bundle.nutritionSummary?.isEstimate, `${bundle.id} nutrition must be labeled estimate`);
-  for (const field of ["caloriesKcal", "proteinG", "carbohydratesG", "fatG", "saturatedFatG", "fiberG", "sodiumMg"]) {
+  for (const field of nutritionFields) {
     assert.ok(Number.isFinite(bundle.nutritionSummary[field]) && bundle.nutritionSummary[field] >= 0, `${bundle.id} invalid nutrition ${field}`);
   }
   for (const score of ["heartHealthyScore", "fattyLiverFriendlyScore", "mealPrepScore", "lunchFriendlyScore", "familyFriendlyScore"]) {
@@ -101,11 +133,15 @@ for (const bundle of mealBundles) {
 
 for (const sauce of sauces) {
   assert.ok(sauce.id && sauce.name && sauce.batchYield, `${sauce.id} sauce needs core fields`);
+  assertFiniteNonNegative(sauce.batchYield.quantity, `${sauce.id} batch yield`);
+  assertNoDuplicateIngredients(sauce.ingredients, `${sauce.id}/ingredients`);
   for (const item of sauce.ingredients || []) assert.ok(ingredientIds.has(item.ingredientId), `${sauce.id} references missing ingredient ${item.ingredientId}`);
 }
 
 for (const broth of broths) {
   assert.ok(broth.id && broth.name && broth.totalYield && broth.cubeSize, `${broth.id} broth needs core fields`);
+  assertFiniteNonNegative(broth.totalYield.quantity, `${broth.id} total yield`);
+  assertNoDuplicateIngredients(broth.batchRecipe, `${broth.id}/batchRecipe`);
   for (const item of broth.batchRecipe || []) assert.ok(ingredientIds.has(item.ingredientId), `${broth.id} references missing ingredient ${item.ingredientId}`);
 }
 

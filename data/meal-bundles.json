@@ -474,7 +474,7 @@
             "sodiumMg": 300
           },
           "costEstimate": {
-            "amount": 9000,
+            "amount": 9500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -552,23 +552,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 653,
-        "proteinG": 45,
-        "carbohydratesG": 85.7,
+        "caloriesKcal": 632,
+        "proteinG": 44.2,
+        "carbohydratesG": 80.7,
         "fatG": 16.7,
         "saturatedFatG": 2.9,
-        "fiberG": 10.6,
-        "sodiumMg": 3155
+        "fiberG": 9.6,
+        "sodiumMg": 3151
       },
       "scores": {
-        "heartHealthyScore": 61,
-        "fattyLiverFriendlyScore": 93,
+        "heartHealthyScore": 60,
+        "fattyLiverFriendlyScore": 92,
         "mealPrepScore": 92,
         "lunchFriendlyScore": 95,
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 105000,
+        "amount": 99500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -689,7 +689,7 @@
             "sodiumMg": 240
           },
           "costEstimate": {
-            "amount": 17000,
+            "amount": 17500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -766,7 +766,7 @@
             "sodiumMg": 366
           },
           "costEstimate": {
-            "amount": 13000,
+            "amount": 12500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -1056,7 +1056,7 @@
             "sodiumMg": 446
           },
           "costEstimate": {
-            "amount": 9000,
+            "amount": 9500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -1150,7 +1150,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 138000,
+        "amount": 138500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -1289,23 +1289,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 699,
-        "proteinG": 29.2,
-        "carbohydratesG": 82.1,
-        "fatG": 30.6,
-        "saturatedFatG": 4,
-        "fiberG": 10.3,
-        "sodiumMg": 1471
+        "caloriesKcal": 697,
+        "proteinG": 28.9,
+        "carbohydratesG": 82.9,
+        "fatG": 30.3,
+        "saturatedFatG": 3.9,
+        "fiberG": 10.5,
+        "sodiumMg": 1467
       },
       "scores": {
-        "heartHealthyScore": 81,
+        "heartHealthyScore": 82,
         "fattyLiverFriendlyScore": 76,
         "mealPrepScore": 70,
         "lunchFriendlyScore": 64,
         "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 86000,
+        "amount": 87000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -1425,7 +1425,7 @@
             "sodiumMg": 240
           },
           "costEstimate": {
-            "amount": 17000,
+            "amount": 17500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -1502,7 +1502,7 @@
             "sodiumMg": 382
           },
           "costEstimate": {
-            "amount": 22000,
+            "amount": 21500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -1580,23 +1580,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 709,
-        "proteinG": 47.2,
-        "carbohydratesG": 87.7,
-        "fatG": 21.5,
+        "caloriesKcal": 739,
+        "proteinG": 49.1,
+        "carbohydratesG": 94.4,
+        "fatG": 21.8,
         "saturatedFatG": 4.2,
-        "fiberG": 12.5,
-        "sodiumMg": 1692
+        "fiberG": 15.3,
+        "sodiumMg": 1709
       },
       "scores": {
-        "heartHealthyScore": 80,
-        "fattyLiverFriendlyScore": 88,
+        "heartHealthyScore": 83,
+        "fattyLiverFriendlyScore": 90,
         "mealPrepScore": 84,
         "lunchFriendlyScore": 88,
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 147000,
+        "amount": 155500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -1739,7 +1739,7 @@
             "sodiumMg": 215
           },
           "costEstimate": {
-            "amount": 16000,
+            "amount": 15500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -2332,7 +2332,7 @@
             "sodiumMg": 267
           },
           "costEstimate": {
-            "amount": 16000,
+            "amount": 16500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -2409,7 +2409,7 @@
             "sodiumMg": 382
           },
           "costEstimate": {
-            "amount": 22000,
+            "amount": 21500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -2487,13 +2487,13 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 601,
-        "proteinG": 51.2,
-        "carbohydratesG": 96.1,
-        "fatG": 4,
-        "saturatedFatG": 0.8,
+        "caloriesKcal": 742,
+        "proteinG": 53.7,
+        "carbohydratesG": 131.7,
+        "fatG": 4.7,
+        "saturatedFatG": 1,
         "fiberG": 12.4,
-        "sodiumMg": 1196
+        "sodiumMg": 1205
       },
       "scores": {
         "heartHealthyScore": 95,
@@ -2503,7 +2503,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 176000,
+        "amount": 261500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -2622,7 +2622,7 @@
             "sodiumMg": 240
           },
           "costEstimate": {
-            "amount": 17000,
+            "amount": 17500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -2699,7 +2699,7 @@
             "sodiumMg": 446
           },
           "costEstimate": {
-            "amount": 9000,
+            "amount": 9500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -2793,7 +2793,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 100000,
+        "amount": 99500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -2913,7 +2913,7 @@
             "sodiumMg": 197
           },
           "costEstimate": {
-            "amount": 6000,
+            "amount": 6500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -3014,7 +3014,7 @@
             "sodiumMg": 325
           },
           "costEstimate": {
-            "amount": 10000,
+            "amount": 9500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -3108,7 +3108,7 @@
         "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 197000,
+        "amount": 197500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -3304,7 +3304,7 @@
             "sodiumMg": 316
           },
           "costEstimate": {
-            "amount": 12000,
+            "amount": 11500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -3382,23 +3382,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 700,
-        "proteinG": 47.8,
-        "carbohydratesG": 84.1,
+        "caloriesKcal": 686,
+        "proteinG": 47.3,
+        "carbohydratesG": 80.8,
         "fatG": 18.1,
         "saturatedFatG": 4.7,
-        "fiberG": 10.1,
-        "sodiumMg": 2732
+        "fiberG": 9.5,
+        "sodiumMg": 2729
       },
       "scores": {
-        "heartHealthyScore": 61,
+        "heartHealthyScore": 60,
         "fattyLiverFriendlyScore": 89,
         "mealPrepScore": 92,
         "lunchFriendlyScore": 95,
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 107000,
+        "amount": 103500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -3896,7 +3896,7 @@
             "sodiumMg": 382
           },
           "costEstimate": {
-            "amount": 22000,
+            "amount": 21500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -3990,7 +3990,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 159000,
+        "amount": 158500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -4497,7 +4497,7 @@
             "sodiumMg": 300
           },
           "costEstimate": {
-            "amount": 9000,
+            "amount": 9500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -4575,23 +4575,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 653,
-        "proteinG": 45,
-        "carbohydratesG": 85.7,
+        "caloriesKcal": 632,
+        "proteinG": 44.2,
+        "carbohydratesG": 80.7,
         "fatG": 16.7,
         "saturatedFatG": 2.9,
-        "fiberG": 10.6,
-        "sodiumMg": 3155
+        "fiberG": 9.6,
+        "sodiumMg": 3151
       },
       "scores": {
-        "heartHealthyScore": 61,
-        "fattyLiverFriendlyScore": 93,
+        "heartHealthyScore": 60,
+        "fattyLiverFriendlyScore": 92,
         "mealPrepScore": 92,
         "lunchFriendlyScore": 95,
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 105000,
+        "amount": 99500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -4712,7 +4712,7 @@
             "sodiumMg": 240
           },
           "costEstimate": {
-            "amount": 17000,
+            "amount": 17500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -4789,7 +4789,7 @@
             "sodiumMg": 366
           },
           "costEstimate": {
-            "amount": 13000,
+            "amount": 12500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -5079,7 +5079,7 @@
             "sodiumMg": 446
           },
           "costEstimate": {
-            "amount": 9000,
+            "amount": 9500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -5173,7 +5173,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 138000,
+        "amount": 138500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -5312,23 +5312,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 699,
-        "proteinG": 29.2,
-        "carbohydratesG": 82.1,
-        "fatG": 30.6,
-        "saturatedFatG": 4,
-        "fiberG": 10.3,
-        "sodiumMg": 1471
+        "caloriesKcal": 697,
+        "proteinG": 28.9,
+        "carbohydratesG": 82.9,
+        "fatG": 30.3,
+        "saturatedFatG": 3.9,
+        "fiberG": 10.5,
+        "sodiumMg": 1467
       },
       "scores": {
-        "heartHealthyScore": 81,
+        "heartHealthyScore": 82,
         "fattyLiverFriendlyScore": 76,
         "mealPrepScore": 70,
         "lunchFriendlyScore": 64,
         "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 86000,
+        "amount": 87000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -5448,7 +5448,7 @@
             "sodiumMg": 240
           },
           "costEstimate": {
-            "amount": 17000,
+            "amount": 17500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -5525,7 +5525,7 @@
             "sodiumMg": 382
           },
           "costEstimate": {
-            "amount": 22000,
+            "amount": 21500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -5603,23 +5603,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 709,
-        "proteinG": 47.2,
-        "carbohydratesG": 87.7,
-        "fatG": 21.5,
+        "caloriesKcal": 739,
+        "proteinG": 49.1,
+        "carbohydratesG": 94.4,
+        "fatG": 21.8,
         "saturatedFatG": 4.2,
-        "fiberG": 12.5,
-        "sodiumMg": 1692
+        "fiberG": 15.3,
+        "sodiumMg": 1709
       },
       "scores": {
-        "heartHealthyScore": 80,
-        "fattyLiverFriendlyScore": 88,
+        "heartHealthyScore": 83,
+        "fattyLiverFriendlyScore": 90,
         "mealPrepScore": 84,
         "lunchFriendlyScore": 88,
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 147000,
+        "amount": 155500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -5762,7 +5762,7 @@
             "sodiumMg": 215
           },
           "costEstimate": {
-            "amount": 16000,
+            "amount": 15500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -6355,7 +6355,7 @@
             "sodiumMg": 267
           },
           "costEstimate": {
-            "amount": 16000,
+            "amount": 16500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -6432,7 +6432,7 @@
             "sodiumMg": 382
           },
           "costEstimate": {
-            "amount": 22000,
+            "amount": 21500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -6510,13 +6510,13 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 601,
-        "proteinG": 51.2,
-        "carbohydratesG": 96.1,
-        "fatG": 4,
-        "saturatedFatG": 0.8,
+        "caloriesKcal": 742,
+        "proteinG": 53.7,
+        "carbohydratesG": 131.7,
+        "fatG": 4.7,
+        "saturatedFatG": 1,
         "fiberG": 12.4,
-        "sodiumMg": 1196
+        "sodiumMg": 1205
       },
       "scores": {
         "heartHealthyScore": 95,
@@ -6526,7 +6526,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 176000,
+        "amount": 261500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -6645,7 +6645,7 @@
             "sodiumMg": 240
           },
           "costEstimate": {
-            "amount": 17000,
+            "amount": 17500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -6722,7 +6722,7 @@
             "sodiumMg": 446
           },
           "costEstimate": {
-            "amount": 9000,
+            "amount": 9500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -6816,7 +6816,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 100000,
+        "amount": 99500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -6936,7 +6936,7 @@
             "sodiumMg": 197
           },
           "costEstimate": {
-            "amount": 6000,
+            "amount": 6500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -7037,7 +7037,7 @@
             "sodiumMg": 325
           },
           "costEstimate": {
-            "amount": 10000,
+            "amount": 9500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -7131,7 +7131,7 @@
         "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 197000,
+        "amount": 197500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -7327,7 +7327,7 @@
             "sodiumMg": 316
           },
           "costEstimate": {
-            "amount": 12000,
+            "amount": 11500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -7405,23 +7405,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 700,
-        "proteinG": 47.8,
-        "carbohydratesG": 84.1,
+        "caloriesKcal": 686,
+        "proteinG": 47.3,
+        "carbohydratesG": 80.8,
         "fatG": 18.1,
         "saturatedFatG": 4.7,
-        "fiberG": 10.1,
-        "sodiumMg": 2732
+        "fiberG": 9.5,
+        "sodiumMg": 2729
       },
       "scores": {
-        "heartHealthyScore": 61,
+        "heartHealthyScore": 60,
         "fattyLiverFriendlyScore": 89,
         "mealPrepScore": 92,
         "lunchFriendlyScore": 95,
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 107000,
+        "amount": 103500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -7919,7 +7919,7 @@
             "sodiumMg": 382
           },
           "costEstimate": {
-            "amount": 22000,
+            "amount": 21500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -8013,7 +8013,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 159000,
+        "amount": 158500,
         "currency": "VND",
         "isEstimate": true
       },
