@@ -35,5 +35,8 @@
   "33": "PLANNER_MIGRATION_V3.md",
   "34": "SAUCE_SYSTEM.md",
   "35": "validate-content.mjs",
-  "36": "Pantry Engine"
+  "36": "Pantry Engine",
+  "37": "validate-canonical-menu.mjs",
+  "38": "Planner Engine",
+  "39": "content-scripts.test.mjs"
 }

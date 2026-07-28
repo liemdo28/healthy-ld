@@ -40,3 +40,23 @@ test("JSON requests are not fulfilled with HTML while offline", async ({ context
   expect(String(response)).not.toContain("<!DOCTYPE html>");
   await context.setOffline(false);
 });
+
+test("offline AI planner can generate and save a plan", async ({ context, page }) => {
+  await page.goto("/index.html");
+  await page.waitForFunction(() => navigator.serviceWorker?.controller || navigator.serviceWorker?.ready);
+  await page.goto("/shopping.html");
+  await expect(page.getByRole("heading", { name: "Danh sách mua sắm" })).toBeVisible();
+  await page.goto("/planner.html");
+  await expect(page.getByText("Planner thông minh offline")).toBeVisible();
+
+  await context.setOffline(true);
+  await page.getByLabel("Số ngày planner").selectOption("3");
+  await page.getByLabel("Preset planner").selectOption("pantry-first");
+  await page.getByRole("button", { name: /Tạo plan/ }).click();
+  await expect(page.getByText("Đang xem plan AI")).toBeVisible();
+  await expect(page.locator(".planner-day")).toHaveCount(3);
+
+  await page.goto("/shopping.html");
+  await expect(page.getByRole("heading", { name: "Danh sách mua sắm" })).toBeVisible();
+  await context.setOffline(false);
+});

@@ -58,6 +58,14 @@ function renderCommand({ pantry, planner, shoppingItems, mealBundles }) {
 
   const cards = [
     {
+      title: "Loại kế hoạch",
+      value: planner?.planType === "generated" ? "AI offline" : planner?.sourcePlanId === "mau-7-ngay" ? "Menu gốc" : planner?.planType || "Chưa có",
+      meta: planner?.sourcePlanId === "mau-7-ngay" ? "bản dùng từ Menu gốc của Liem" : planner?.planningPreset ? `preset ${planner.planningPreset}` : "phân biệt menu gốc, curated và AI",
+      href: "planner.html",
+      action: "Mở planner",
+      iconName: "sparkles",
+    },
+    {
       title: "Bữa hoàn chỉnh",
       value: planner ? `${planPct}%` : "Chưa có",
       meta: planner ? `${completeSlots}/${totalSlots} bữa đủ đạm + rau + canh + cơm` : "Tạo kế hoạch để mở khóa Kitchen OS",
@@ -258,17 +266,10 @@ function recipesById(recipes) {
   return Object.fromEntries(recipes.map((recipe) => [recipe.id, recipe]));
 }
 
-function plansForNutrition(planner, mealBundles) {
-  const byBundle = Object.fromEntries(mealBundles.map((bundle) => [bundle.id, bundle]));
-  return (planner?.days || []).map((day) => ({
-    ...day,
-    meals: ["dinner", "lunchNextDay"].map((slotKey) => byBundle[day[slotKey]?.mealBundleId]).filter(Boolean),
-  }));
-}
-
 function renderCostNutritionSummary({ planner, recipes, ingredients, mealBundles, sauces, broths, shoppingItems }) {
   const pendingCost = shoppingItems.reduce((sum, item) => sum + (item.checked ? 0 : item.estimatedCost?.amount || 0), 0);
   const recipeMap = recipesById(recipes);
+  const bundleMap = Object.fromEntries(mealBundles.map((bundle) => [bundle.id, bundle]));
   const sauceMap = Object.fromEntries(sauces.map((sauce) => [sauce.id, sauce]));
   const brothMap = Object.fromEntries(broths.map((broth) => [broth.id, broth]));
   const plannedBundles = (planner?.days || [])
@@ -276,7 +277,15 @@ function renderCostNutritionSummary({ planner, recipes, ingredients, mealBundles
     .map((slot) => resolveMealSlot(slot, mealBundles))
     .filter(Boolean);
   const weeklyCost = plannedBundles.reduce((sum, bundle) => sum + estimateBundleCost(bundle, recipeMap, sauceMap, brothMap, ingredients).amount, 0);
-  const weeklyNutrition = estimateWeeklyNutrition(plansForNutrition(planner, mealBundles), recipeMap);
+  const weeklyNutrition = estimateWeeklyNutrition(planner?.days || [], bundleMap, recipeMap, sauceMap, brothMap, ingredients);
+  const costPerServing = plannedBundles.length ? weeklyCost / (plannedBundles.length * 4) : 0;
+  const monthlyEstimate = weeklyCost ? Math.round((weeklyCost / Math.max(planner?.durationDays || 7, 1)) * 30 / 500) * 500 : 0;
+  const pantrySavings = shoppingItems.reduce((sum, item) => sum + ((item.deductedQuantity || 0) > 0 ? item.estimatedCost?.amount || 0 : 0), 0);
+  const proteinTypes = new Set(plannedBundles.map((bundle) => recipeMap[bundle.components?.main?.recipeId]?.category).filter(Boolean));
+  const vegetableTypes = new Set(plannedBundles.map((bundle) => bundle.components?.vegetable?.label).filter(Boolean));
+  const fishCount = plannedBundles.filter((bundle) => recipeMap[bundle.components?.main?.recipeId]?.category === "fish").length;
+  const plantCount = plannedBundles.filter((bundle) => ["tofu", "egg", "tofu-egg"].includes(recipeMap[bundle.components?.main?.recipeId]?.category)).length;
+  const redMeatCount = plannedBundles.filter((bundle) => ["beef", "pork"].includes(recipeMap[bundle.components?.main?.recipeId]?.category)).length;
   const firstCard = document.querySelector("#kitchen-command .kitchen-command-card:last-child");
   if (!firstCard) return;
   firstCard.insertAdjacentHTML(
@@ -286,7 +295,7 @@ function renderCostNutritionSummary({ planner, recipes, ingredients, mealBundles
       <div>
         <p class="text-xs text-muted">Chi phí tuần</p>
         <strong class="kitchen-command-card__value">${escapeHtml(formatVnd(weeklyCost || pendingCost))}</strong>
-        <p class="text-sm text-muted">Cần mua còn lại ${escapeHtml(formatVnd(pendingCost))}</p>
+        <p class="text-sm text-muted">Tháng ${escapeHtml(formatVnd(monthlyEstimate))} · ${escapeHtml(formatVnd(costPerServing))}/khẩu phần · tiết kiệm pantry ${escapeHtml(formatVnd(pantrySavings))}</p>
       </div>
       <a class="btn btn--outline btn--sm" href="shopping.html">Xem mua sắm</a>
     </article>
@@ -294,10 +303,19 @@ function renderCostNutritionSummary({ planner, recipes, ingredients, mealBundles
       <div class="kitchen-command-card__icon">${icon("heart")}</div>
       <div>
         <p class="text-xs text-muted">Dinh dưỡng tuần</p>
-        <strong class="kitchen-command-card__value">${Math.round(weeklyNutrition.proteinGrams || 0)}g đạm</strong>
-        <p class="text-sm text-muted">${Math.round(weeklyNutrition.fiberGrams || 0)}g xơ · ${Math.round(weeklyNutrition.sodiumMg || 0)}mg natri</p>
+        <strong class="kitchen-command-card__value">${Math.round(weeklyNutrition.proteinG || 0)}g đạm</strong>
+        <p class="text-sm text-muted">${Math.round(weeklyNutrition.fiberG || 0)}g xơ · ${Math.round(weeklyNutrition.sodiumMg || 0)}mg natri · ${Math.round(weeklyNutrition.saturatedFatG || 0)}g béo bão hòa</p>
       </div>
       <a class="btn btn--outline btn--sm" href="health.html">Xem sức khỏe</a>
+    </article>
+    <article class="card kitchen-command-card">
+      <div class="kitchen-command-card__icon">${icon("activity")}</div>
+      <div>
+        <p class="text-xs text-muted">Đa dạng tuần</p>
+        <strong class="kitchen-command-card__value">${proteinTypes.size} nhóm đạm</strong>
+        <p class="text-sm text-muted">${vegetableTypes.size} kiểu rau · cá ${fishCount} · đạm thực vật ${plantCount} · thịt đỏ ${redMeatCount}</p>
+      </div>
+      <a class="btn btn--outline btn--sm" href="planner.html">Xem plan</a>
     </article>`
   );
 }

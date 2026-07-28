@@ -1,0 +1,311 @@
+import { estimateBundleCost } from "./cost-engine.js";
+import { estimateBundleNutrition, estimateWeeklyNutrition } from "./nutrition-engine.js";
+import { applyPantryDeductionToShopping } from "./pantry-engine.js";
+
+export const PLANNER_ENGINE_VERSION = "planner-v1";
+
+export const PLANNER_PRESETS = {
+  balanced: {
+    id: "balanced",
+    label: "Balanced family",
+    weights: { nutritionFit: 18, proteinRotation: 14, vegetableDiversity: 12, soupDiversity: 8, reheatingSuitability: 10, kitchenWorkload: 10, familySuitability: 10, budgetFit: 8, pantryUtilization: 5, expiryUtilization: 5 },
+    constraints: {},
+  },
+  "weight-management": {
+    id: "weight-management",
+    label: "Weight-management support",
+    weights: { nutritionFit: 24, vegetableDiversity: 14, budgetFit: 8, kitchenWorkload: 8, proteinRotation: 12, reheatingSuitability: 8, familySuitability: 8, pantryUtilization: 8, expiryUtilization: 10 },
+    constraints: { preferLowerSaturatedFat: true },
+  },
+  "higher-protein": {
+    id: "higher-protein",
+    label: "Higher protein",
+    weights: { nutritionFit: 28, proteinRotation: 16, familySuitability: 10, reheatingSuitability: 10, vegetableDiversity: 10, budgetFit: 8, kitchenWorkload: 8, pantryUtilization: 5, expiryUtilization: 5 },
+    constraints: {},
+  },
+  "higher-fiber": {
+    id: "higher-fiber",
+    label: "Higher fiber",
+    weights: { nutritionFit: 28, vegetableDiversity: 18, soupDiversity: 10, pantryUtilization: 8, expiryUtilization: 8, budgetFit: 8, kitchenWorkload: 8, proteinRotation: 6, familySuitability: 6 },
+    constraints: {},
+  },
+  "lower-sodium": {
+    id: "lower-sodium",
+    label: "Lower sodium",
+    weights: { nutritionFit: 32, vegetableDiversity: 12, proteinRotation: 10, reheatingSuitability: 10, budgetFit: 8, kitchenWorkload: 8, pantryUtilization: 6, expiryUtilization: 6, familySuitability: 8 },
+    constraints: { preferLowerSodium: true },
+  },
+  "heart-friendly": {
+    id: "heart-friendly",
+    label: "Heart-friendly planning",
+    weights: { nutritionFit: 30, proteinRotation: 14, vegetableDiversity: 14, budgetFit: 8, reheatingSuitability: 8, kitchenWorkload: 8, pantryUtilization: 6, expiryUtilization: 6, familySuitability: 6 },
+    constraints: { preferLowerSaturatedFat: true, preferFish: true },
+  },
+  "fatty-liver-friendly": {
+    id: "fatty-liver-friendly",
+    label: "Fatty-liver-friendly planning",
+    weights: { nutritionFit: 30, vegetableDiversity: 16, proteinRotation: 12, budgetFit: 8, kitchenWorkload: 8, reheatingSuitability: 8, pantryUtilization: 6, expiryUtilization: 6, familySuitability: 6 },
+    constraints: { preferLowerSaturatedFat: true, preferHigherFiber: true },
+  },
+  "pantry-first": {
+    id: "pantry-first",
+    label: "Pantry-first",
+    weights: { pantryUtilization: 32, expiryUtilization: 18, budgetFit: 14, nutritionFit: 10, kitchenWorkload: 8, reheatingSuitability: 6, proteinRotation: 6, vegetableDiversity: 4, familySuitability: 2 },
+    constraints: { pantryMode: "prioritize" },
+  },
+  "expiry-first": {
+    id: "expiry-first",
+    label: "Expiry-first",
+    weights: { expiryUtilization: 34, pantryUtilization: 22, budgetFit: 10, nutritionFit: 10, kitchenWorkload: 8, reheatingSuitability: 6, proteinRotation: 4, vegetableDiversity: 4, familySuitability: 2 },
+    constraints: { pantryMode: "prioritize-expiring" },
+  },
+  "budget-first": {
+    id: "budget-first",
+    label: "Budget-first",
+    weights: { budgetFit: 32, pantryUtilization: 18, expiryUtilization: 12, kitchenWorkload: 10, nutritionFit: 10, proteinRotation: 8, vegetableDiversity: 4, soupDiversity: 3, familySuitability: 3 },
+    constraints: { budgetMode: "flexible" },
+  },
+};
+
+function byId(items = []) {
+  return Object.fromEntries(items.map((item) => [item.id, item]));
+}
+
+function componentRecipeId(bundle, role) {
+  return bundle.components?.[role]?.kind === "recipe" ? bundle.components[role].recipeId : null;
+}
+
+function componentLabel(bundle, role) {
+  const component = bundle.components?.[role];
+  return component?.label || component?.name || component?.recipeId || "";
+}
+
+function bundleItems(bundle) {
+  return Object.values(bundle.components || {}).flatMap((component) => {
+    if (!component || component.kind === "recipe") return [];
+    return [...(component.items || []), ...(component.ingredients || []), ...(component.seasonings || [])];
+  });
+}
+
+function bundleRequirementRows(bundle, recipesById, saucesById, brothsById) {
+  const rows = [...bundleItems(bundle)];
+  for (const role of ["main", "vegetable", "soup"]) {
+    const recipe = recipesById[componentRecipeId(bundle, role)];
+    if (recipe) rows.push(...(recipe.ingredients || []), ...(recipe.seasonings || []));
+  }
+  for (const req of bundle.sauceRequirements || []) {
+    const sauce = saucesById[req.sauceId];
+    if (sauce?.ingredients) rows.push(...sauce.ingredients);
+  }
+  for (const req of bundle.brothRequirements || []) {
+    const broth = brothsById[req.brothId];
+    if (broth?.batchRecipe) rows.push(...broth.batchRecipe);
+  }
+  return rows;
+}
+
+function clamp(value) {
+  return Math.max(0, Math.min(100, Math.round(value)));
+}
+
+function diversityPenalty(candidate, previous) {
+  if (!previous) return 0;
+  if (candidate.id === previous.id) return 40;
+  if (componentRecipeId(candidate, "main") === componentRecipeId(previous, "main")) return 24;
+  return 0;
+}
+
+function costAmount(bundle, context) {
+  return estimateBundleCost(bundle, context.recipesById, context.saucesById, context.brothsById, context.ingredients).amount;
+}
+
+export function buildPlanningContext({ recipes = [], ingredients = [], mealBundles = [], sauces = [], broths = [], pantry = [], options = {} } = {}) {
+  return {
+    recipes,
+    ingredients,
+    mealBundles,
+    sauces,
+    broths,
+    pantry,
+    recipesById: byId(recipes),
+    ingredientsById: byId(ingredients),
+    saucesById: byId(sauces),
+    brothsById: byId(broths),
+    options,
+  };
+}
+
+export function filterEligibleBundles(context, constraints = {}) {
+  return context.mealBundles.filter((bundle) => {
+    if (!bundle.components?.main || !bundle.components?.vegetable || !bundle.components?.soup || !bundle.components?.carb) return false;
+    const main = context.recipesById[componentRecipeId(bundle, "main")];
+    if (!main) return false;
+    const allItems = bundleRequirementRows(bundle, context.recipesById, context.saucesById, context.brothsById);
+    if ((constraints.excludedIngredients || []).some((id) => allItems.some((item) => item.ingredientId === id))) return false;
+    if ((constraints.allergies || []).some((id) => allItems.some((item) => item.ingredientId === id || context.ingredientsById[item.ingredientId]?.allergens?.includes(id)))) return false;
+    if (constraints.preferredProteins?.length && !constraints.preferredProteins.includes(main.category)) return false;
+    if (constraints.excludedMethods?.some((method) => main.cookingMethods?.includes(method))) return false;
+    if (constraints.easyOnly && main.difficulty && main.difficulty !== "easy") return false;
+    if (constraints.maxTotalMinutes && (bundle.estimatedTime?.elapsedMinutes || main.prepMinutes + main.cookMinutes) > constraints.maxTotalMinutes) return false;
+    if (constraints.strictBudgetPerMeal && costAmount(bundle, context) > constraints.strictBudgetPerMeal) return false;
+    return true;
+  });
+}
+
+export function scoreMealBundle(bundle, context, options = {}) {
+  const preset = PLANNER_PRESETS[options.preset || "balanced"] || PLANNER_PRESETS.balanced;
+  const weights = { ...preset.weights, ...(options.preferenceWeights || {}) };
+  const main = context.recipesById[componentRecipeId(bundle, "main")];
+  const nutrition = estimateBundleNutrition(bundle, context.recipesById, context.saucesById, context.brothsById, context.ingredients);
+  const cost = costAmount(bundle, context);
+  const requirementRows = bundleRequirementRows(bundle, context.recipesById, context.saucesById, context.brothsById);
+  const pantryRows = applyPantryDeductionToShopping(requirementRows, context.pantry, context.ingredients, { now: options.now });
+  const required = pantryRows.reduce((sum, item) => sum + (item.requiredQuantity || item.quantity || 0), 0);
+  const covered = pantryRows.reduce((sum, item) => sum + (item.deductedQuantity || 0), 0);
+  const expiringCovered = pantryRows
+    .filter((row) => context.pantry.some((item) => item.ingredientId === row.ingredientId && item.expiryDate && item.expiryDate <= (options.expiringBefore || "9999-12-31")))
+    .reduce((sum, item) => sum + (item.deductedQuantity || 0), 0);
+  const targetCost = options.targetCostPerMeal || options.targetCostPerServing * 4 || 160000;
+  const totalMinutes = bundle.estimatedTime?.elapsedMinutes || (main?.prepMinutes || 0) + (main?.cookMinutes || 0) + 20;
+  const subScores = {
+    pantryUtilization: required ? clamp((covered / required) * 100) : 0,
+    expiryUtilization: required ? clamp((expiringCovered / required) * 100) : 0,
+    budgetFit: clamp(100 - Math.max(0, ((cost - targetCost) / targetCost) * 100)),
+    proteinRotation: main ? 70 : 0,
+    vegetableDiversity: componentLabel(bundle, "vegetable") ? 80 : 0,
+    soupDiversity: componentLabel(bundle, "soup") ? 80 : 0,
+    cookingMethodDiversity: main?.cookingMethods?.length ? 75 : 40,
+    nutritionFit: clamp((nutrition.proteinG || 0) * 2 + (nutrition.fiberG || 0) * 5 - (nutrition.saturatedFatG || 0) * 4 - Math.max(0, (nutrition.sodiumMg || 0) - 1800) / 30),
+    reheatingSuitability: bundle.reheating?.maxReheats === 0 ? 55 : 85,
+    kitchenWorkload: clamp(100 - Math.max(0, totalMinutes - (options.maxTotalMinutes || 60))),
+    familySuitability: bundle.scores?.familyFriendlyScore ?? 75,
+  };
+  const score = clamp(Object.entries(weights).reduce((sum, [key, weight]) => sum + (subScores[key] || 0) * weight, 0) / Object.values(weights).reduce((sum, weight) => sum + weight, 0));
+  const reasons = explainRecommendation(bundle, { subScores, pantryRows, cost, nutrition, main });
+  return { bundleId: bundle.id, score, subScores, reasons, cost, nutrition, pantryRows };
+}
+
+export function scorePlanCandidate(pair, context, options = {}) {
+  const dinner = scoreMealBundle(pair.dinner, context, options);
+  const lunch = scoreMealBundle(pair.lunchNextDay, context, { ...options, maxTotalMinutes: (options.maxTotalMinutes || 90) + 15 });
+  const penalty = diversityPenalty(pair.dinner, options.previousDinner) + diversityPenalty(pair.lunchNextDay, options.previousLunch);
+  return {
+    dinner,
+    lunchNextDay: lunch,
+    score: clamp((dinner.score + lunch.score) / 2 - penalty),
+    reasons: [...dinner.reasons.slice(0, 2), ...lunch.reasons.slice(0, 2)],
+  };
+}
+
+export function generatePlan(context, input = {}) {
+  const durationDays = Math.max(1, Math.min(30, input.durationDays || 7));
+  const constraints = { ...(PLANNER_PRESETS[input.preset || "balanced"]?.constraints || {}), ...(input.constraints || {}) };
+  const eligible = filterEligibleBundles(context, constraints).filter((bundle) => !input.rejectedBundleIds?.includes(bundle.id));
+  const dinners = eligible.filter((bundle) => bundle.slot === "dinner" || bundle.mealType === "dinner");
+  const lunches = eligible.filter((bundle) => bundle.slot === "lunch" || bundle.mealType === "tomorrowLunch");
+  if (!dinners.length || !lunches.length) throw new Error("Không đủ bundle hợp lệ để tạo kế hoạch.");
+  const days = [];
+  const explanations = [];
+  let previousDinner = null;
+  let previousLunch = null;
+  for (let i = 0; i < durationDays; i += 1) {
+    const pairs = dinners.flatMap((dinner) => lunches.map((lunchNextDay) => ({ dinner, lunchNextDay })));
+    const ranked = pairs
+      .filter((pair) => !input.lockedDays?.[i] && pair.dinner.id !== previousDinner?.id && pair.lunchNextDay.id !== previousLunch?.id)
+      .map((pair) => ({ pair, result: scorePlanCandidate(pair, context, { ...input, previousDinner, previousLunch }) }))
+      .sort((a, b) => b.result.score - a.result.score || a.pair.dinner.id.localeCompare(b.pair.dinner.id) || a.pair.lunchNextDay.id.localeCompare(b.pair.lunchNextDay.id));
+    const selected = input.lockedDays?.[i] || ranked[0]?.pair;
+    if (!selected) throw new Error(`Không tạo được ngày ${i + 1}.`);
+    const date = addDays(input.startDate || "2026-07-27", i);
+    days.push({
+      date,
+      dinner: { type: "mealBundle", mealBundleId: selected.dinner.id, servings: input.servings || 4 },
+      lunchNextDay: { type: "mealBundle", mealBundleId: selected.lunchNextDay.id, servings: input.servings || 4 },
+    });
+    const result = scorePlanCandidate(selected, context, { ...input, previousDinner, previousLunch });
+    explanations.push({ day: i + 1, dinner: selected.dinner.id, lunchNextDay: selected.lunchNextDay.id, score: result.score, reasons: result.reasons });
+    previousDinner = selected.dinner;
+    previousLunch = selected.lunchNextDay;
+  }
+  const plan = {
+    id: `generated-${Date.now()}-${input.preset || "balanced"}`,
+    name: `Kế hoạch ${durationDays} ngày - ${PLANNER_PRESETS[input.preset || "balanced"]?.label || "Balanced"}`,
+    planType: "generated",
+    isProtected: false,
+    sourcePlanId: null,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    generatedAt: new Date().toISOString(),
+    generatorVersion: PLANNER_ENGINE_VERSION,
+    planningPreset: input.preset || "balanced",
+    constraints,
+    preferenceWeights: input.preferenceWeights || PLANNER_PRESETS[input.preset || "balanced"]?.weights,
+    startDate: input.startDate || "2026-07-27",
+    durationDays,
+    days,
+    explanations,
+  };
+  return { ...plan, ...summarizePlan(plan, context) };
+}
+
+export function validateGeneratedPlan(plan, context) {
+  if (plan.planType === "canonical-owner" || plan.isProtected) throw new Error("Generated planner must not mutate protected plans.");
+  const bundleIds = new Set(context.mealBundles.map((bundle) => bundle.id));
+  for (const day of plan.days || []) {
+    for (const slot of [day.dinner, day.lunchNextDay]) {
+      if (!bundleIds.has(slot?.mealBundleId)) throw new Error(`Generated plan references missing bundle ${slot?.mealBundleId}`);
+    }
+  }
+  return true;
+}
+
+export function explainRecommendation(bundle, details = {}) {
+  const reasons = [];
+  const sub = details.subScores || {};
+  if (sub.pantryUtilization >= 30) reasons.push("uses meaningful pantry stock already available");
+  if (sub.expiryUtilization > 0) reasons.push("prioritizes ingredients that should be used soon");
+  if (sub.budgetFit >= 80) reasons.push("estimated cost fits the selected budget target");
+  if (sub.nutritionFit >= 70) reasons.push("matches nutrition preferences such as protein, fiber, saturated fat and sodium");
+  if (sub.reheatingSuitability >= 80) reasons.push("tomorrow's lunch should reheat cleanly");
+  if (!reasons.length) reasons.push(`keeps a complete meal with ${componentLabel(bundle, "main")}, vegetable, soup and rice`);
+  return reasons;
+}
+
+export function calculatePlanRequirements(plan, context) {
+  return (plan.days || []).flatMap((day) => [day.dinner, day.lunchNextDay]).flatMap((slot) => {
+    const bundle = context.mealBundles.find((item) => item.id === slot?.mealBundleId);
+    return bundle ? bundleRequirementRows(bundle, context.recipesById, context.saucesById, context.brothsById) : [];
+  });
+}
+
+export function calculatePlanCost(plan, context) {
+  return (plan.days || [])
+    .flatMap((day) => [day.dinner, day.lunchNextDay])
+    .reduce((sum, slot) => {
+      const bundle = context.mealBundles.find((item) => item.id === slot?.mealBundleId);
+      return sum + (bundle ? costAmount(bundle, context) : 0);
+    }, 0);
+}
+
+export function calculatePlanNutrition(plan, context) {
+  const bundlesById = byId(context.mealBundles);
+  return estimateWeeklyNutrition(plan.days || [], bundlesById, context.recipesById, context.saucesById, context.brothsById, context.ingredients);
+}
+
+function summarizePlan(plan, context) {
+  const requirements = calculatePlanRequirements(plan, context);
+  const pantryRows = applyPantryDeductionToShopping(requirements, context.pantry, context.ingredients, {});
+  const required = pantryRows.reduce((sum, row) => sum + (row.requiredQuantity || row.quantity || 0), 0);
+  const covered = pantryRows.reduce((sum, row) => sum + (row.deductedQuantity || 0), 0);
+  return {
+    estimatedCost: { amount: calculatePlanCost(plan, context), currency: "VND", isEstimate: true },
+    nutritionSummary: calculatePlanNutrition(plan, context),
+    pantryCoverage: { requiredQuantity: Math.round(required * 100) / 100, coveredQuantity: Math.round(covered * 100) / 100, coveragePct: required ? Math.round((covered / required) * 100) : 0 },
+  };
+}
+
+function addDays(dateStr, offset) {
+  const date = new Date(`${dateStr}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + offset);
+  return date.toISOString().slice(0, 10);
+}

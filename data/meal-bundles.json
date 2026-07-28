@@ -398,32 +398,33 @@
         "soup": {
           "kind": "simple",
           "label": "Canh rong biển đậu hũ",
+          "name": "Canh rong biển đậu hũ",
+          "description": "Canh rong biển đậu hũ cho mâm cơm 4 người.",
           "items": [
+            {
+              "ingredientId": "rong-bien-kho",
+              "name": "Rong biển khô",
+              "quantity": 12,
+              "unit": "g"
+            },
             {
               "ingredientId": "dau-hu-non",
               "name": "Đậu hũ non",
               "quantity": 250,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "hanh-la",
-              "name": "Hành lá",
-              "quantity": 30,
               "unit": "g"
             }
           ],
-          "description": "Canh rong biển đậu hũ hoàn chỉnh cho mâm cơm 4 người.",
           "ingredients": [
+            {
+              "ingredientId": "rong-bien-kho",
+              "name": "Rong biển khô",
+              "quantity": 12,
+              "unit": "g"
+            },
             {
               "ingredientId": "dau-hu-non",
               "name": "Đậu hũ non",
               "quantity": 250,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "hanh-la",
-              "name": "Hành lá",
-              "quantity": 30,
               "unit": "g"
             }
           ],
@@ -437,41 +438,41 @@
             {
               "ingredientId": "nuoc-mam",
               "name": "Nước mắm",
-              "quantity": 15,
+              "quantity": 12,
               "unit": "ml"
             }
           ],
           "waterAmount": {
-            "quantity": 700,
+            "quantity": 750,
             "unit": "ml"
           },
           "steps": [
-            "Rửa sạch và cắt nguyên liệu vừa ăn.",
+            "Rửa và cắt nguyên liệu.",
             "Đun sôi nước dùng hoặc nước lọc.",
-            "Cho nguyên liệu vào nấu đến khi vừa mềm.",
-            "Nêm nhẹ, thêm hành lá rồi tắt bếp."
+            "Nấu đến vừa mềm.",
+            "Nêm nhẹ và tắt bếp."
           ],
           "prepMinutes": 8,
-          "cookMinutes": 15,
+          "cookMinutes": 14,
           "storage": {
             "durationHours": 20,
-            "instructions": "Để nguội dưới 2 giờ, đựng trong hộp kín chống rò."
+            "instructions": "Để nguội, đựng hộp chống rò."
           },
           "reheating": {
-            "method": "Hâm trên bếp hoặc lò vi sóng đến sôi nhẹ.",
-            "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; ăn ngay sau khi hâm.",
+            "method": "Hâm đến sôi nhẹ.",
+            "temperatureGuidance": "Nóng đều, dùng ngay.",
             "maxReheats": 1,
-            "containerRecommendation": "Hộp kín chống rò, chịu nhiệt."
+            "containerRecommendation": "Hộp riêng, kín nắp."
           },
           "nutritionEstimate": {
             "isEstimate": true,
-            "caloriesKcal": 41,
+            "caloriesKcal": 39,
             "proteinG": 3.7,
-            "carbohydratesG": 2.3,
+            "carbohydratesG": 2.1,
             "fatG": 1.9,
             "saturatedFatG": 0.3,
             "fiberG": 0.6,
-            "sodiumMg": 300
+            "sodiumMg": 266
           },
           "costEstimate": {
             "amount": 9500,
@@ -481,8 +482,7 @@
           "healthTags": [
             "giau-chat-xo"
           ],
-          "mealPrepScore": 78,
-          "name": "Canh rong biển đậu hũ"
+          "mealPrepScore": 78
         },
         "carb": {
           "kind": "carb",
@@ -552,17 +552,17 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 632,
+        "caloriesKcal": 630,
         "proteinG": 44.2,
-        "carbohydratesG": 80.7,
+        "carbohydratesG": 80.5,
         "fatG": 16.7,
         "saturatedFatG": 2.9,
         "fiberG": 9.6,
-        "sodiumMg": 3151
+        "sodiumMg": 3118
       },
       "scores": {
         "heartHealthyScore": 60,
-        "fattyLiverFriendlyScore": 92,
+        "fattyLiverFriendlyScore": 93,
         "mealPrepScore": 92,
         "lunchFriendlyScore": 95,
         "familyFriendlyScore": 88
@@ -606,12 +606,11 @@
         "containerRecommendation": "Hộp riêng cho cơm, món chính, rau và canh; canh dùng hộp chống rò."
       },
       "timelineTasks": [
+        "wash-veg",
+        "start-rice",
         "start-kho",
-        "boil-lunch-veg",
-        "cook-lunch-soup",
-        "cool-lunch",
-        "pack-lunch",
-        "label-fridge"
+        "cook-soup",
+        "pack-lunch"
       ],
       "tags": [
         "family-4",
@@ -911,7 +910,7 @@
     },
     {
       "id": "day-2-lunch",
-      "name": "Heo kho tiêu kiểu nạc, cải thìa luộc, canh bí đao và cơm",
+      "name": "Heo kho tiêu kiểu nạc, cải ngọt luộc, canh bí đao và cơm",
       "servings": 4,
       "mealType": "tomorrowLunch",
       "dayIndex": 2,
@@ -923,21 +922,21 @@
         },
         "vegetable": {
           "kind": "simple",
-          "label": "Cải thìa luộc",
+          "label": "Cải ngọt luộc",
           "items": [
             {
               "ingredientId": "cai-thia",
-              "name": "Cải thìa",
-              "quantity": 550,
+              "name": "Cải ngọt/cải thìa",
+              "quantity": 500,
               "unit": "g"
             }
           ],
-          "description": "Cải thìa luộc hoàn chỉnh cho mâm cơm 4 người.",
+          "description": "Cải ngọt luộc hoàn chỉnh cho mâm cơm 4 người.",
           "ingredients": [
             {
               "ingredientId": "cai-thia",
-              "name": "Cải thìa",
-              "quantity": 550,
+              "name": "Cải ngọt/cải thìa",
+              "quantity": 500,
               "unit": "g"
             }
           ],
@@ -970,16 +969,16 @@
           },
           "nutritionEstimate": {
             "isEstimate": true,
-            "caloriesKcal": 19,
-            "proteinG": 2.3,
-            "carbohydratesG": 3.2,
+            "caloriesKcal": 18,
+            "proteinG": 2.1,
+            "carbohydratesG": 2.9,
             "fatG": 0.3,
             "saturatedFatG": 0,
-            "fiberG": 1.4,
-            "sodiumMg": 284
+            "fiberG": 1.3,
+            "sodiumMg": 276
           },
           "costEstimate": {
-            "amount": 14000,
+            "amount": 13000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -987,7 +986,7 @@
             "giau-chat-xo"
           ],
           "mealPrepScore": 72,
-          "name": "Cải thìa luộc"
+          "name": "Cải ngọt luộc"
         },
         "soup": {
           "kind": "simple",
@@ -1134,13 +1133,13 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 687,
-        "proteinG": 45.5,
-        "carbohydratesG": 81.8,
+        "caloriesKcal": 685,
+        "proteinG": 45.3,
+        "carbohydratesG": 81.5,
         "fatG": 19.5,
         "saturatedFatG": 6.5,
-        "fiberG": 11.2,
-        "sodiumMg": 2938
+        "fiberG": 11.1,
+        "sodiumMg": 2930
       },
       "scores": {
         "heartHealthyScore": 55,
@@ -1150,7 +1149,7 @@
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 138500,
+        "amount": 137000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -1188,10 +1187,10 @@
         "containerRecommendation": "Hộp riêng cho cơm, món chính, rau và canh; canh dùng hộp chống rò."
       },
       "timelineTasks": [
-        "start-braise",
-        "boil-lunch-veg",
-        "cook-lunch-soup",
-        "cool-lunch",
+        "wash-veg",
+        "start-rice",
+        "start-kho",
+        "cook-soup",
         "pack-lunch"
       ],
       "tags": [
@@ -1357,15 +1356,15 @@
     },
     {
       "id": "day-3-lunch",
-      "name": "Cá thu sốt cà chua, bông cải luộc, canh cải xanh và cơm",
+      "name": "Cá diêu hồng hấp gừng hành, bông cải luộc, canh rong biển và cơm",
       "servings": 4,
       "mealType": "tomorrowLunch",
       "dayIndex": 3,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "ca-thu-sot-ca-chua",
-          "label": "Cá thu sốt cà chua"
+          "recipeId": "ca-dieu-hong-hap-gung-hanh",
+          "label": "Cá diêu hồng hấp gừng hành"
         },
         "vegetable": {
           "kind": "simple",
@@ -1437,21 +1436,34 @@
         },
         "soup": {
           "kind": "simple",
-          "label": "Canh cải xanh",
+          "label": "Canh rong biển",
+          "name": "Canh rong biển",
+          "description": "Canh rong biển cho mâm cơm 4 người.",
           "items": [
             {
-              "ingredientId": "cai-bo-xoi",
-              "name": "Cải xanh/cải bó xôi",
-              "quantity": 450,
+              "ingredientId": "rong-bien-kho",
+              "name": "Rong biển khô",
+              "quantity": 14,
+              "unit": "g"
+            },
+            {
+              "ingredientId": "dau-hu-non",
+              "name": "Đậu hũ non",
+              "quantity": 250,
               "unit": "g"
             }
           ],
-          "description": "Canh cải xanh hoàn chỉnh cho mâm cơm 4 người.",
           "ingredients": [
             {
-              "ingredientId": "cai-bo-xoi",
-              "name": "Cải xanh/cải bó xôi",
-              "quantity": 450,
+              "ingredientId": "rong-bien-kho",
+              "name": "Rong biển khô",
+              "quantity": 14,
+              "unit": "g"
+            },
+            {
+              "ingredientId": "dau-hu-non",
+              "name": "Đậu hũ non",
+              "quantity": 250,
               "unit": "g"
             }
           ],
@@ -1465,52 +1477,51 @@
             {
               "ingredientId": "nuoc-mam",
               "name": "Nước mắm",
-              "quantity": 15,
+              "quantity": 12,
               "unit": "ml"
             }
           ],
           "waterAmount": {
-            "quantity": 700,
+            "quantity": 750,
             "unit": "ml"
           },
           "steps": [
-            "Rửa sạch và cắt nguyên liệu vừa ăn.",
+            "Rửa và cắt nguyên liệu.",
             "Đun sôi nước dùng hoặc nước lọc.",
-            "Cho nguyên liệu vào nấu đến khi vừa mềm.",
-            "Nêm nhẹ, thêm hành lá rồi tắt bếp."
+            "Nấu đến vừa mềm.",
+            "Nêm nhẹ và tắt bếp."
           ],
           "prepMinutes": 8,
-          "cookMinutes": 15,
+          "cookMinutes": 14,
           "storage": {
             "durationHours": 20,
-            "instructions": "Để nguội dưới 2 giờ, đựng trong hộp kín chống rò."
+            "instructions": "Để nguội, đựng hộp chống rò."
           },
           "reheating": {
-            "method": "Hâm trên bếp hoặc lò vi sóng đến sôi nhẹ.",
-            "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; ăn ngay sau khi hâm.",
+            "method": "Hâm đến sôi nhẹ.",
+            "temperatureGuidance": "Nóng đều, dùng ngay.",
             "maxReheats": 1,
-            "containerRecommendation": "Hộp kín chống rò, chịu nhiệt."
+            "containerRecommendation": "Hộp riêng, kín nắp."
           },
           "nutritionEstimate": {
             "isEstimate": true,
-            "caloriesKcal": 30,
+            "caloriesKcal": 39,
             "proteinG": 3.7,
-            "carbohydratesG": 4.6,
-            "fatG": 0.5,
-            "saturatedFatG": 0.1,
-            "fiberG": 2.6,
-            "sodiumMg": 382
+            "carbohydratesG": 2.1,
+            "fatG": 1.9,
+            "saturatedFatG": 0.3,
+            "fiberG": 0.6,
+            "sodiumMg": 270
           },
           "costEstimate": {
-            "amount": 21500,
+            "amount": 9500,
             "currency": "VND",
             "isEstimate": true
           },
           "healthTags": [
             "giau-chat-xo"
           ],
-          "mealPrepScore": 78,
-          "name": "Canh cải xanh"
+          "mealPrepScore": 78
         },
         "carb": {
           "kind": "carb",
@@ -1580,23 +1591,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 739,
-        "proteinG": 49.1,
-        "carbohydratesG": 94.4,
-        "fatG": 21.8,
-        "saturatedFatG": 4.2,
-        "fiberG": 15.3,
-        "sodiumMg": 1709
+        "caloriesKcal": 663,
+        "proteinG": 50,
+        "carbohydratesG": 88.9,
+        "fatG": 13.4,
+        "saturatedFatG": 2.8,
+        "fiberG": 12,
+        "sodiumMg": 1412
       },
       "scores": {
-        "heartHealthyScore": 83,
-        "fattyLiverFriendlyScore": 90,
+        "heartHealthyScore": 88,
+        "fattyLiverFriendlyScore": 95,
         "mealPrepScore": 84,
         "lunchFriendlyScore": 88,
         "familyFriendlyScore": 88
       },
       "estimatedCost": {
-        "amount": 155500,
+        "amount": 107500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -1634,10 +1645,10 @@
         "containerRecommendation": "Hộp riêng cho cơm, món chính, rau và canh; canh dùng hộp chống rò."
       },
       "timelineTasks": [
-        "cook-tomato-fish",
-        "boil-lunch-veg",
-        "cook-lunch-soup",
-        "cool-lunch",
+        "wash-veg",
+        "start-rice",
+        "steam-main",
+        "cook-soup",
         "pack-lunch"
       ],
       "tags": [
@@ -1647,7 +1658,7 @@
     },
     {
       "id": "day-4-dinner",
-      "name": "Gà áp chảo paprika, salad xà lách dưa leo cà chua, canh bí đỏ và cơm",
+      "name": "Gà áp chảo paprika, salad rau trộn, canh bí đỏ và cơm",
       "servings": 4,
       "mealType": "dinner",
       "dayIndex": 4,
@@ -1659,7 +1670,7 @@
         },
         "vegetable": {
           "kind": "simple",
-          "label": "Salad dưa leo cà chua",
+          "label": "Salad rau trộn",
           "items": [
             {
               "ingredientId": "xa-lach",
@@ -1747,7 +1758,7 @@
             "giau-chat-xo"
           ],
           "mealPrepScore": 55,
-          "name": "Salad dưa leo cà chua"
+          "name": "Salad rau trộn"
         },
         "soup": {
           "kind": "simple",
@@ -1948,12 +1959,11 @@
         "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
       },
       "timelineTasks": [
+        "wash-veg",
         "start-rice",
-        "season-chicken",
-        "cook-soup",
         "pan-sear-main",
-        "dress-salad",
-        "serve-dinner"
+        "cook-soup",
+        "pack-lunch"
       ],
       "tags": [
         "family-4",
@@ -1962,7 +1972,7 @@
     },
     {
       "id": "day-4-lunch",
-      "name": "Heo sốt gừng, cải ngọt luộc, canh rau ngót và cơm",
+      "name": "Heo sốt gừng, cải thìa luộc, canh rau ngót và cơm",
       "servings": 4,
       "mealType": "tomorrowLunch",
       "dayIndex": 4,
@@ -1974,21 +1984,22 @@
         },
         "vegetable": {
           "kind": "simple",
-          "label": "Cải ngọt luộc",
+          "label": "Cải thìa luộc",
+          "name": "Cải thìa luộc",
+          "description": "Cải thìa luộc cho mâm cơm 4 người.",
           "items": [
             {
               "ingredientId": "cai-thia",
-              "name": "Cải ngọt/cải thìa",
-              "quantity": 550,
+              "name": "Cải thìa",
+              "quantity": 500,
               "unit": "g"
             }
           ],
-          "description": "Cải ngọt luộc hoàn chỉnh cho mâm cơm 4 người.",
           "ingredients": [
             {
               "ingredientId": "cai-thia",
-              "name": "Cải ngọt/cải thìa",
-              "quantity": 550,
+              "name": "Cải thìa",
+              "quantity": 500,
               "unit": "g"
             }
           ],
@@ -1996,49 +2007,48 @@
             {
               "ingredientId": "nuoc-mam",
               "name": "Nước mắm",
-              "quantity": 10,
+              "quantity": 8,
               "unit": "ml"
             }
           ],
           "waterAmount": null,
           "steps": [
             "Rửa sạch nguyên liệu.",
-            "Luộc trong nước sôi đến khi vừa chín.",
-            "Vớt ra để ráo.",
-            "Để riêng khỏi món mặn và cơm."
+            "Luộc đến vừa chín.",
+            "Để ráo trước khi đóng hộp.",
+            "Để riêng khỏi cơm và món mặn."
           ],
           "prepMinutes": 8,
           "cookMinutes": 8,
           "storage": {
             "durationHours": 20,
-            "instructions": "Để nguội, đựng riêng để tránh bị hấp hơi."
+            "instructions": "Để nguội, đựng riêng để tránh hấp hơi."
           },
           "reheating": {
-            "method": "Hâm rất nhẹ hoặc dùng nguội để rau không mềm quá.",
-            "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; ăn ngay sau khi hâm.",
+            "method": "Hâm nhẹ hoặc dùng nguội.",
+            "temperatureGuidance": "Nóng đều, dùng ngay.",
             "maxReheats": 1,
-            "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+            "containerRecommendation": "Hộp riêng, kín nắp."
           },
           "nutritionEstimate": {
             "isEstimate": true,
-            "caloriesKcal": 19,
-            "proteinG": 2.3,
-            "carbohydratesG": 3.2,
+            "caloriesKcal": 17,
+            "proteinG": 2.1,
+            "carbohydratesG": 2.9,
             "fatG": 0.3,
             "saturatedFatG": 0,
-            "fiberG": 1.4,
-            "sodiumMg": 284
+            "fiberG": 1.3,
+            "sodiumMg": 237
           },
           "costEstimate": {
-            "amount": 14000,
+            "amount": 12500,
             "currency": "VND",
             "isEstimate": true
           },
           "healthTags": [
             "giau-chat-xo"
           ],
-          "mealPrepScore": 72,
-          "name": "Cải ngọt luộc"
+          "mealPrepScore": 72
         },
         "soup": {
           "kind": "simple",
@@ -2185,23 +2195,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 771,
-        "proteinG": 48,
-        "carbohydratesG": 79.2,
+        "caloriesKcal": 769,
+        "proteinG": 47.8,
+        "carbohydratesG": 78.9,
         "fatG": 29.6,
         "saturatedFatG": 7.2,
-        "fiberG": 9.7,
-        "sodiumMg": 1056
+        "fiberG": 9.6,
+        "sodiumMg": 1009
       },
       "scores": {
-        "heartHealthyScore": 77,
+        "heartHealthyScore": 78,
         "fattyLiverFriendlyScore": 76,
         "mealPrepScore": 84,
         "lunchFriendlyScore": 88,
         "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 134000,
+        "amount": 133000,
         "currency": "VND",
         "isEstimate": true
       },
@@ -2239,10 +2249,10 @@
         "containerRecommendation": "Hộp riêng cho cơm, món chính, rau và canh; canh dùng hộp chống rò."
       },
       "timelineTasks": [
-        "cook-pork-sauce",
-        "boil-lunch-veg",
-        "cook-lunch-soup",
-        "cool-lunch",
+        "wash-veg",
+        "start-rice",
+        "pan-sear-main",
+        "cook-soup",
         "pack-lunch"
       ],
       "tags": [
@@ -2252,7 +2262,7 @@
     },
     {
       "id": "day-5-dinner",
-      "name": "Tôm hấp sả, rau củ hấp, canh cải xanh và cơm",
+      "name": "Tôm hấp sả, rau muống xào tỏi, canh cải xanh và cơm",
       "servings": 4,
       "mealType": "dinner",
       "dayIndex": 5,
@@ -2263,84 +2273,9 @@
           "label": "Tôm hấp sả"
         },
         "vegetable": {
-          "kind": "simple",
-          "label": "Rau củ hấp",
-          "items": [
-            {
-              "ingredientId": "bong-cai-xanh",
-              "name": "Bông cải xanh",
-              "quantity": 350,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "ca-rot",
-              "name": "Cà rốt",
-              "quantity": 250,
-              "unit": "g"
-            }
-          ],
-          "description": "Rau củ hấp hoàn chỉnh cho mâm cơm 4 người.",
-          "ingredients": [
-            {
-              "ingredientId": "bong-cai-xanh",
-              "name": "Bông cải xanh",
-              "quantity": 350,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "ca-rot",
-              "name": "Cà rốt",
-              "quantity": 250,
-              "unit": "g"
-            }
-          ],
-          "seasonings": [
-            {
-              "ingredientId": "nuoc-mam",
-              "name": "Nước mắm",
-              "quantity": 10,
-              "unit": "ml"
-            }
-          ],
-          "waterAmount": null,
-          "steps": [
-            "Rửa sạch nguyên liệu.",
-            "Hấp đến khi vừa chín.",
-            "Vớt ra để ráo.",
-            "Để riêng khỏi món mặn và cơm."
-          ],
-          "prepMinutes": 8,
-          "cookMinutes": 8,
-          "storage": {
-            "durationHours": 20,
-            "instructions": "Để nguội, đựng riêng để tránh bị hấp hơi."
-          },
-          "reheating": {
-            "method": "Hâm rất nhẹ hoặc dùng nguội để rau không mềm quá.",
-            "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; ăn ngay sau khi hâm.",
-            "maxReheats": 1,
-            "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
-          },
-          "nutritionEstimate": {
-            "isEstimate": true,
-            "caloriesKcal": 57,
-            "proteinG": 3.3,
-            "carbohydratesG": 12.1,
-            "fatG": 0.5,
-            "saturatedFatG": 0,
-            "fiberG": 4,
-            "sodiumMg": 267
-          },
-          "costEstimate": {
-            "amount": 16500,
-            "currency": "VND",
-            "isEstimate": true
-          },
-          "healthTags": [
-            "giau-chat-xo"
-          ],
-          "mealPrepScore": 72,
-          "name": "Rau củ hấp"
+          "kind": "recipe",
+          "recipeId": "rau-muong-xao-toi",
+          "label": "Rau muống xào tỏi"
         },
         "soup": {
           "kind": "simple",
@@ -2487,23 +2422,23 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 742,
-        "proteinG": 53.7,
-        "carbohydratesG": 131.7,
-        "fatG": 4.7,
-        "saturatedFatG": 1,
-        "fiberG": 12.4,
-        "sodiumMg": 1205
+        "caloriesKcal": 795,
+        "proteinG": 55.6,
+        "carbohydratesG": 127.1,
+        "fatG": 12.1,
+        "saturatedFatG": 1.5,
+        "fiberG": 11.7,
+        "sodiumMg": 1694
       },
       "scores": {
-        "heartHealthyScore": 95,
-        "fattyLiverFriendlyScore": 95,
+        "heartHealthyScore": 87,
+        "fattyLiverFriendlyScore": 92,
         "mealPrepScore": 70,
         "lunchFriendlyScore": 64,
-        "familyFriendlyScore": 88
+        "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 261500,
+        "amount": 263500,
         "currency": "VND",
         "isEstimate": true
       },
@@ -2541,11 +2476,11 @@
         "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
       },
       "timelineTasks": [
+        "wash-veg",
         "start-rice",
-        "steam-shrimp",
-        "steam-veg",
+        "steam-main",
         "cook-soup",
-        "serve-dinner"
+        "pack-lunch"
       ],
       "tags": [
         "family-4",
@@ -3449,7 +3384,7 @@
     },
     {
       "id": "day-7-dinner",
-      "name": "Cá áp chảo chanh tiêu, rau trộn, canh bí đỏ và cơm",
+      "name": "Cá áp chảo chanh tiêu, salad rau trộn, canh bí đỏ và cơm",
       "servings": 4,
       "mealType": "dinner",
       "dayIndex": 7,
@@ -3461,7 +3396,7 @@
         },
         "vegetable": {
           "kind": "simple",
-          "label": "Rau trộn",
+          "label": "Salad rau trộn",
           "items": [
             {
               "ingredientId": "dua-leo",
@@ -3537,7 +3472,7 @@
             "giau-chat-xo"
           ],
           "mealPrepScore": 55,
-          "name": "Rau trộn"
+          "name": "Salad rau trộn"
         },
         "soup": {
           "kind": "simple",
@@ -3738,11 +3673,11 @@
         "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
       },
       "timelineTasks": [
+        "wash-veg",
         "start-rice",
-        "pan-sear-fish",
+        "pan-sear-main",
         "cook-soup",
-        "dress-salad",
-        "serve-dinner"
+        "pack-lunch"
       ],
       "tags": [
         "family-4",
@@ -3751,32 +3686,32 @@
     },
     {
       "id": "day-7-lunch",
-      "name": "Heo hầm củ quả, rau luộc theo mùa, canh cải và cơm",
+      "name": "Thịt bằm sốt cà với đậu hũ non, rau muống luộc, canh rau ngót và cơm",
       "servings": 4,
       "mealType": "tomorrowLunch",
       "dayIndex": 7,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "heo-ham-cu-qua",
-          "label": "Heo hầm củ quả"
+          "recipeId": "thit-bam-sot-ca-dau-hu-non",
+          "label": "Thịt bằm sốt cà với đậu hũ non"
         },
         "vegetable": {
           "kind": "simple",
-          "label": "Rau luộc theo mùa",
+          "label": "Rau muống luộc",
           "items": [
             {
               "ingredientId": "rau-muong",
-              "name": "Rau muống hoặc rau theo mùa",
+              "name": "Rau muống",
               "quantity": 600,
               "unit": "g"
             }
           ],
-          "description": "Rau luộc theo mùa hoàn chỉnh cho mâm cơm 4 người.",
+          "description": "Rau muống luộc hoàn chỉnh cho mâm cơm 4 người.",
           "ingredients": [
             {
               "ingredientId": "rau-muong",
-              "name": "Rau muống hoặc rau theo mùa",
+              "name": "Rau muống",
               "quantity": 600,
               "unit": "g"
             }
@@ -3827,24 +3762,24 @@
             "giau-chat-xo"
           ],
           "mealPrepScore": 72,
-          "name": "Rau luộc theo mùa"
+          "name": "Rau muống luộc"
         },
         "soup": {
           "kind": "simple",
-          "label": "Canh cải",
+          "label": "Canh rau ngót",
           "items": [
             {
-              "ingredientId": "cai-bo-xoi",
-              "name": "Cải xanh/cải bó xôi",
+              "ingredientId": "rau-ngot",
+              "name": "Rau ngót",
               "quantity": 450,
               "unit": "g"
             }
           ],
-          "description": "Canh cải hoàn chỉnh cho mâm cơm 4 người.",
+          "description": "Canh rau ngót hoàn chỉnh cho mâm cơm 4 người.",
           "ingredients": [
             {
-              "ingredientId": "cai-bo-xoi",
-              "name": "Cải xanh/cải bó xôi",
+              "ingredientId": "rau-ngot",
+              "name": "Rau ngót",
               "quantity": 450,
               "unit": "g"
             }
@@ -3887,16 +3822,16 @@
           },
           "nutritionEstimate": {
             "isEstimate": true,
-            "caloriesKcal": 30,
-            "proteinG": 3.7,
-            "carbohydratesG": 4.6,
-            "fatG": 0.5,
-            "saturatedFatG": 0.1,
-            "fiberG": 2.6,
-            "sodiumMg": 382
+            "caloriesKcal": 43,
+            "proteinG": 6.4,
+            "carbohydratesG": 6,
+            "fatG": 0.3,
+            "saturatedFatG": 0,
+            "fiberG": 2.9,
+            "sodiumMg": 321
           },
           "costEstimate": {
-            "amount": 21500,
+            "amount": 13000,
             "currency": "VND",
             "isEstimate": true
           },
@@ -3904,7 +3839,7 @@
             "giau-chat-xo"
           ],
           "mealPrepScore": 78,
-          "name": "Canh cải"
+          "name": "Canh rau ngót"
         },
         "carb": {
           "kind": "carb",
@@ -3974,30 +3909,30 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 788,
-        "proteinG": 57.2,
-        "carbohydratesG": 85.9,
-        "fatG": 24.3,
-        "saturatedFatG": 7.9,
-        "fiberG": 11.3,
-        "sodiumMg": 1416
+        "caloriesKcal": 889,
+        "proteinG": 60,
+        "carbohydratesG": 81.2,
+        "fatG": 36.2,
+        "saturatedFatG": 10.7,
+        "fiberG": 11.1,
+        "sodiumMg": 1270
       },
       "scores": {
-        "heartHealthyScore": 72,
-        "fattyLiverFriendlyScore": 83,
-        "mealPrepScore": 92,
-        "lunchFriendlyScore": 95,
-        "familyFriendlyScore": 88
+        "heartHealthyScore": 65,
+        "fattyLiverFriendlyScore": 69,
+        "mealPrepScore": 84,
+        "lunchFriendlyScore": 88,
+        "familyFriendlyScore": 87
       },
       "estimatedCost": {
-        "amount": 158500,
+        "amount": 151000,
         "currency": "VND",
         "isEstimate": true
       },
       "prepMinutes": 20,
       "cookMinutes": 50,
       "elapsedMinutes": 90,
-      "mealPrepScore": 92,
+      "mealPrepScore": 84,
       "sauceRequirements": [],
       "brothRequirements": [
         {
@@ -4021,12 +3956,11 @@
         "containerRecommendation": "Hộp riêng cho cơm, món chính, rau và canh; canh dùng hộp chống rò."
       },
       "timelineTasks": [
-        "start-stew",
-        "boil-lunch-veg",
-        "cook-lunch-soup",
-        "cool-lunch",
-        "pack-lunch",
-        "label-fridge"
+        "wash-veg",
+        "start-rice",
+        "pan-sear-main",
+        "cook-soup",
+        "pack-lunch"
       ],
       "tags": [
         "family-4",
@@ -11406,15 +11340,15 @@
     },
     {
       "id": "day-21-dinner",
-      "name": "Bò xào cải thìa, salad dưa leo xà lách, canh rong biển và cơm",
+      "name": "Thịt bằm sốt cà với đậu hũ non, salad dưa leo xà lách, canh rong biển và cơm",
       "dayIndex": 21,
       "slot": "dinner",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "bo-xao-cai-thia",
-          "label": "Bò xào cải thìa"
+          "recipeId": "thit-bam-sot-ca-dau-hu-non",
+          "label": "Thịt bằm sốt cà với đậu hũ non"
         },
         "vegetable": {
           "kind": "simple",
@@ -11668,39 +11602,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 693,
-        "proteinG": 45.5,
-        "carbohydratesG": 71.3,
-        "fatG": 23.8,
-        "saturatedFatG": 7.8,
-        "fiberG": 5.4,
-        "sodiumMg": 890
+        "caloriesKcal": 783,
+        "proteinG": 43.4,
+        "carbohydratesG": 74.7,
+        "fatG": 33.8,
+        "saturatedFatG": 10.3,
+        "fiberG": 6.3,
+        "sodiumMg": 992
       },
       "scores": {
-        "heartHealthyScore": 72,
-        "fattyLiverFriendlyScore": 80,
+        "heartHealthyScore": 64,
+        "fattyLiverFriendlyScore": 68,
         "mealPrepScore": 58,
         "lunchFriendlyScore": 44,
         "familyFriendlyScore": 87
       },
       "mealPrepScore": 58,
       "estimatedCost": {
-        "amount": 196500,
+        "amount": 121000,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-21-lunch",
-      "name": "Bắp bò hầm cà rốt, đậu que luộc, canh bí xanh và cơm",
+      "name": "Bò xào cải thìa, đậu que luộc, canh bí xanh và cơm",
       "dayIndex": 21,
       "slot": "lunch",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "bap-bo-ham-ca-rot",
-          "label": "Bắp bò hầm cà rốt"
+          "recipeId": "bo-xao-cai-thia",
+          "label": "Bò xào cải thìa"
         },
         "vegetable": {
           "kind": "simple",
@@ -11926,7 +11860,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "start-kho",
+        "pan-sear-main",
         "cook-soup",
         "pack-lunch"
       ],
@@ -11942,39 +11876,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 767,
-        "proteinG": 48.5,
-        "carbohydratesG": 82,
-        "fatG": 24.6,
-        "saturatedFatG": 10,
-        "fiberG": 11.9,
-        "sodiumMg": 1169
+        "caloriesKcal": 718,
+        "proteinG": 46.3,
+        "carbohydratesG": 77.2,
+        "fatG": 23.9,
+        "saturatedFatG": 7.8,
+        "fiberG": 10.8,
+        "sodiumMg": 966
       },
       "scores": {
-        "heartHealthyScore": 70,
-        "fattyLiverFriendlyScore": 83,
-        "mealPrepScore": 78,
-        "lunchFriendlyScore": 72,
-        "familyFriendlyScore": 88
+        "heartHealthyScore": 78,
+        "fattyLiverFriendlyScore": 84,
+        "mealPrepScore": 70,
+        "lunchFriendlyScore": 64,
+        "familyFriendlyScore": 87
       },
-      "mealPrepScore": 78,
+      "mealPrepScore": 70,
       "estimatedCost": {
-        "amount": 200000,
+        "amount": 202500,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-22-dinner",
-      "name": "Bò áp chảo tiêu xanh, cải bó xôi luộc, canh rau dền và cơm",
+      "name": "Bắp bò hầm cà rốt, cải bó xôi luộc, canh rau dền và cơm",
       "dayIndex": 22,
       "slot": "dinner",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "bo-ap-chao-tieu-xanh",
-          "label": "Bò áp chảo tiêu xanh"
+          "recipeId": "bap-bo-ham-ca-rot",
+          "label": "Bắp bò hầm cà rốt"
         },
         "vegetable": {
           "kind": "simple",
@@ -12200,7 +12134,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "pan-sear-main",
+        "start-kho",
         "cook-soup",
         "pack-lunch"
       ],
@@ -12216,39 +12150,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 709,
-        "proteinG": 48.2,
-        "carbohydratesG": 72.9,
-        "fatG": 24.2,
-        "saturatedFatG": 7.9,
-        "fiberG": 8.1,
-        "sodiumMg": 820
+        "caloriesKcal": 770,
+        "proteinG": 52.1,
+        "carbohydratesG": 79.7,
+        "fatG": 25.1,
+        "saturatedFatG": 10.1,
+        "fiberG": 10,
+        "sodiumMg": 1156
       },
       "scores": {
-        "heartHealthyScore": 76,
-        "fattyLiverFriendlyScore": 82,
-        "mealPrepScore": 70,
-        "lunchFriendlyScore": 64,
+        "heartHealthyScore": 67,
+        "fattyLiverFriendlyScore": 81,
+        "mealPrepScore": 78,
+        "lunchFriendlyScore": 72,
         "familyFriendlyScore": 88
       },
-      "mealPrepScore": 70,
+      "mealPrepScore": 78,
       "estimatedCost": {
-        "amount": 204000,
+        "amount": 212500,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-22-lunch",
-      "name": "Đậu hũ non hấp nấm hương, rau muống luộc, canh bí đỏ và cơm",
+      "name": "Bò áp chảo tiêu xanh, rau muống luộc, canh bí đỏ và cơm",
       "dayIndex": 22,
       "slot": "lunch",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "dau-hu-non-hap-nam-huong",
-          "label": "Đậu hũ non hấp nấm hương"
+          "recipeId": "bo-ap-chao-tieu-xanh",
+          "label": "Bò áp chảo tiêu xanh"
         },
         "vegetable": {
           "kind": "simple",
@@ -12474,7 +12408,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "steam-main",
+        "pan-sear-main",
         "cook-soup",
         "pack-lunch"
       ],
@@ -12490,39 +12424,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 554,
-        "proteinG": 26.2,
-        "carbohydratesG": 80.9,
-        "fatG": 15,
-        "saturatedFatG": 3,
-        "fiberG": 8.6,
-        "sodiumMg": 875
+        "caloriesKcal": 707,
+        "proteinG": 46.5,
+        "carbohydratesG": 74.7,
+        "fatG": 23.7,
+        "saturatedFatG": 7.8,
+        "fiberG": 6.5,
+        "sodiumMg": 852
       },
       "scores": {
-        "heartHealthyScore": 91,
-        "fattyLiverFriendlyScore": 90,
+        "heartHealthyScore": 74,
+        "fattyLiverFriendlyScore": 80,
         "mealPrepScore": 70,
         "lunchFriendlyScore": 64,
         "familyFriendlyScore": 88
       },
       "mealPrepScore": 70,
       "estimatedCost": {
-        "amount": 85500,
+        "amount": 190500,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-23-dinner",
-      "name": "Đậu hũ xào giá đỗ, đậu que luộc, canh bí xanh và cơm",
+      "name": "Đậu hũ non hấp nấm hương, đậu que luộc, canh bí xanh và cơm",
       "dayIndex": 23,
       "slot": "dinner",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "dau-hu-xao-gia-do",
-          "label": "Đậu hũ xào giá đỗ"
+          "recipeId": "dau-hu-non-hap-nam-huong",
+          "label": "Đậu hũ non hấp nấm hương"
         },
         "vegetable": {
           "kind": "simple",
@@ -12748,7 +12682,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "pan-sear-main",
+        "steam-main",
         "cook-soup",
         "pack-lunch"
       ],
@@ -12764,39 +12698,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 565,
-        "proteinG": 25.9,
-        "carbohydratesG": 81.5,
-        "fatG": 17,
+        "caloriesKcal": 552,
+        "proteinG": 24.3,
+        "carbohydratesG": 81.3,
+        "fatG": 15,
         "saturatedFatG": 3,
-        "fiberG": 12.6,
-        "sodiumMg": 800
+        "fiberG": 12.1,
+        "sodiumMg": 856
       },
       "scores": {
         "heartHealthyScore": 95,
-        "fattyLiverFriendlyScore": 92,
+        "fattyLiverFriendlyScore": 93,
         "mealPrepScore": 70,
         "lunchFriendlyScore": 64,
-        "familyFriendlyScore": 87
+        "familyFriendlyScore": 88
       },
       "mealPrepScore": 70,
       "estimatedCost": {
-        "amount": 72500,
+        "amount": 86500,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-23-lunch",
-      "name": "Đậu hũ kho cà chua, cải thìa hấp, canh rau ngót và cơm",
+      "name": "Đậu hũ xào giá đỗ, cải thìa hấp, canh rau ngót và cơm",
       "dayIndex": 23,
       "slot": "lunch",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "dau-hu-kho-ca-chua",
-          "label": "Đậu hũ kho cà chua"
+          "recipeId": "dau-hu-xao-gia-do",
+          "label": "Đậu hũ xào giá đỗ"
         },
         "vegetable": {
           "kind": "simple",
@@ -13022,7 +12956,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "start-kho",
+        "pan-sear-main",
         "cook-soup",
         "pack-lunch"
       ],
@@ -13038,39 +12972,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 526,
-        "proteinG": 29.4,
-        "carbohydratesG": 77.8,
-        "fatG": 12.7,
-        "saturatedFatG": 2.7,
-        "fiberG": 9.4,
-        "sodiumMg": 880
+        "caloriesKcal": 571,
+        "proteinG": 30.9,
+        "carbohydratesG": 78.7,
+        "fatG": 17.2,
+        "saturatedFatG": 3,
+        "fiberG": 9.8,
+        "sodiumMg": 781
       },
       "scores": {
-        "heartHealthyScore": 93,
-        "fattyLiverFriendlyScore": 93,
-        "mealPrepScore": 78,
-        "lunchFriendlyScore": 72,
-        "familyFriendlyScore": 88
+        "heartHealthyScore": 94,
+        "fattyLiverFriendlyScore": 90,
+        "mealPrepScore": 70,
+        "lunchFriendlyScore": 64,
+        "familyFriendlyScore": 87
       },
-      "mealPrepScore": 78,
+      "mealPrepScore": 70,
       "estimatedCost": {
-        "amount": 82500,
+        "amount": 78000,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-24-dinner",
-      "name": "Trứng hấp rau củ, rau muống luộc, canh bí đỏ và cơm",
+      "name": "Đậu hũ kho cà chua, rau muống luộc, canh bí đỏ và cơm",
       "dayIndex": 24,
       "slot": "dinner",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "trung-hap-rau-cu",
-          "label": "Trứng hấp rau củ"
+          "recipeId": "dau-hu-kho-ca-chua",
+          "label": "Đậu hũ kho cà chua"
         },
         "vegetable": {
           "kind": "simple",
@@ -13305,7 +13239,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "steam-main",
+        "start-kho",
         "cook-soup",
         "pack-lunch"
       ],
@@ -13321,39 +13255,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 595,
-        "proteinG": 32.4,
-        "carbohydratesG": 77.6,
-        "fatG": 17.9,
-        "saturatedFatG": 5.3,
-        "fiberG": 7.2,
-        "sodiumMg": 1008
+        "caloriesKcal": 578,
+        "proteinG": 32.3,
+        "carbohydratesG": 80.7,
+        "fatG": 15.5,
+        "saturatedFatG": 3.6,
+        "fiberG": 8.8,
+        "sodiumMg": 941
       },
       "scores": {
-        "heartHealthyScore": 80,
-        "fattyLiverFriendlyScore": 87,
-        "mealPrepScore": 70,
-        "lunchFriendlyScore": 64,
+        "heartHealthyScore": 88,
+        "fattyLiverFriendlyScore": 91,
+        "mealPrepScore": 78,
+        "lunchFriendlyScore": 72,
         "familyFriendlyScore": 88
       },
-      "mealPrepScore": 70,
+      "mealPrepScore": 78,
       "estimatedCost": {
-        "amount": 79000,
+        "amount": 90000,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-24-lunch",
-      "name": "Trứng kho nước tương ít natri, bông cải xanh hấp, canh cà chua và cơm",
+      "name": "Trứng hấp rau củ, bông cải xanh hấp, canh cà chua và cơm",
       "dayIndex": 24,
       "slot": "lunch",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "trung-kho-nuoc-tuong",
-          "label": "Trứng kho nước tương ít natri"
+          "recipeId": "trung-hap-rau-cu",
+          "label": "Trứng hấp rau củ"
         },
         "vegetable": {
           "kind": "simple",
@@ -13588,7 +13522,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "start-kho",
+        "steam-main",
         "cook-soup",
         "pack-lunch"
       ],
@@ -13604,39 +13538,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 633,
-        "proteinG": 35.8,
-        "carbohydratesG": 76.7,
-        "fatG": 20.9,
-        "saturatedFatG": 6.2,
-        "fiberG": 7.2,
-        "sodiumMg": 983
+        "caloriesKcal": 597,
+        "proteinG": 32,
+        "carbohydratesG": 77.6,
+        "fatG": 18.1,
+        "saturatedFatG": 5.3,
+        "fiberG": 7.8,
+        "sodiumMg": 907
       },
       "scores": {
-        "heartHealthyScore": 78,
-        "fattyLiverFriendlyScore": 85,
-        "mealPrepScore": 78,
-        "lunchFriendlyScore": 72,
+        "heartHealthyScore": 83,
+        "fattyLiverFriendlyScore": 88,
+        "mealPrepScore": 70,
+        "lunchFriendlyScore": 64,
         "familyFriendlyScore": 88
       },
-      "mealPrepScore": 78,
+      "mealPrepScore": 70,
       "estimatedCost": {
-        "amount": 90500,
+        "amount": 82000,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-25-dinner",
-      "name": "Cá thu hấp sả, cải thìa hấp, canh rau ngót và cơm",
+      "name": "Trứng kho nước tương ít natri, cải thìa hấp, canh rau ngót và cơm",
       "dayIndex": 25,
       "slot": "dinner",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "ca-thu-hap-sa",
-          "label": "Cá thu hấp sả"
+          "recipeId": "trung-kho-nuoc-tuong",
+          "label": "Trứng kho nước tương ít natri"
         },
         "vegetable": {
           "kind": "simple",
@@ -13862,7 +13796,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "steam-main",
+        "start-kho",
         "cook-soup",
         "pack-lunch"
       ],
@@ -13878,39 +13812,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 648,
-        "proteinG": 49.9,
-        "carbohydratesG": 75.3,
+        "caloriesKcal": 579,
+        "proteinG": 33.3,
+        "carbohydratesG": 73.8,
         "fatG": 17.8,
-        "saturatedFatG": 5,
-        "fiberG": 7,
-        "sodiumMg": 1009
+        "saturatedFatG": 5.3,
+        "fiberG": 7.2,
+        "sodiumMg": 1024
       },
       "scores": {
-        "heartHealthyScore": 81,
-        "fattyLiverFriendlyScore": 89,
-        "mealPrepScore": 70,
-        "lunchFriendlyScore": 64,
+        "heartHealthyScore": 80,
+        "fattyLiverFriendlyScore": 88,
+        "mealPrepScore": 78,
+        "lunchFriendlyScore": 72,
         "familyFriendlyScore": 88
       },
-      "mealPrepScore": 70,
+      "mealPrepScore": 78,
       "estimatedCost": {
-        "amount": 133000,
+        "amount": 80500,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-25-lunch",
-      "name": "Ức gà hấp lá chanh, salad dưa leo xà lách, canh rong biển và cơm",
+      "name": "Cá thu hấp sả, salad dưa leo xà lách, canh rong biển và cơm",
       "dayIndex": 25,
       "slot": "lunch",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "uc-ga-hap-la-chanh",
-          "label": "Ức gà hấp lá chanh"
+          "recipeId": "ca-thu-hap-sa",
+          "label": "Cá thu hấp sả"
         },
         "vegetable": {
           "kind": "simple",
@@ -14164,39 +14098,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 599,
-        "proteinG": 53.1,
-        "carbohydratesG": 69.9,
-        "fatG": 11.1,
-        "saturatedFatG": 3.1,
-        "fiberG": 4.9,
-        "sodiumMg": 916
+        "caloriesKcal": 617,
+        "proteinG": 44,
+        "carbohydratesG": 72.3,
+        "fatG": 17.4,
+        "saturatedFatG": 5,
+        "fiberG": 4.4,
+        "sodiumMg": 952
       },
       "scores": {
-        "heartHealthyScore": 85,
-        "fattyLiverFriendlyScore": 95,
+        "heartHealthyScore": 79,
+        "fattyLiverFriendlyScore": 87,
         "mealPrepScore": 58,
         "lunchFriendlyScore": 44,
         "familyFriendlyScore": 88
       },
       "mealPrepScore": 58,
       "estimatedCost": {
-        "amount": 92000,
+        "amount": 121000,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-26-dinner",
-      "name": "Heo áp chảo sả, bông cải xanh hấp, canh cà chua và cơm",
+      "name": "Ức gà hấp lá chanh, bông cải xanh hấp, canh cà chua và cơm",
       "dayIndex": 26,
       "slot": "dinner",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "heo-ap-chao-sa",
-          "label": "Heo áp chảo sả"
+          "recipeId": "uc-ga-hap-la-chanh",
+          "label": "Ức gà hấp lá chanh"
         },
         "vegetable": {
           "kind": "simple",
@@ -14347,6 +14281,280 @@
           },
           "costEstimate": {
             "amount": 17000,
+            "currency": "VND",
+            "isEstimate": true
+          },
+          "healthTags": [
+            "giau-chat-xo"
+          ],
+          "mealPrepScore": 78
+        },
+        "carb": {
+          "kind": "carb",
+          "type": "brown-rice",
+          "label": "Cơm gạo lứt",
+          "name": "Cơm gạo lứt",
+          "description": "Cơm gạo lứt nấu một lần cho bữa tối và hộp trưa.",
+          "items": [
+            {
+              "ingredientId": "gao-lut",
+              "name": "Gạo lứt",
+              "quantity": 320,
+              "unit": "g"
+            }
+          ],
+          "ingredients": [
+            {
+              "ingredientId": "gao-lut",
+              "name": "Gạo lứt",
+              "quantity": 320,
+              "unit": "g"
+            }
+          ],
+          "seasonings": [],
+          "steps": [
+            "Vo gạo nhẹ tay.",
+            "Nấu với lượng nước phù hợp.",
+            "Xới tơi và làm nguội nhanh.",
+            "Chia phần riêng khỏi món nước."
+          ],
+          "prepMinutes": 5,
+          "cookMinutes": 25,
+          "storage": {
+            "durationHours": 24,
+            "instructions": "Làm nguội nhanh, đựng hộp kín."
+          },
+          "reheating": {
+            "method": "Hâm với vài giọt nước.",
+            "temperatureGuidance": "Nóng đều, bốc hơi.",
+            "maxReheats": 1,
+            "containerRecommendation": "Hộp cơm chịu nhiệt."
+          },
+          "nutritionEstimate": {
+            "isEstimate": true,
+            "caloriesKcal": 296,
+            "proteinG": 6,
+            "carbohydratesG": 61.6,
+            "fatG": 2.2,
+            "saturatedFatG": 0.5,
+            "fiberG": 2.8,
+            "sodiumMg": 6
+          },
+          "costEstimate": {
+            "amount": 11000,
+            "currency": "VND",
+            "isEstimate": true
+          },
+          "healthTags": [
+            "kiem-soat-can-nang"
+          ],
+          "mealPrepScore": 82
+        }
+      },
+      "sauceRequirements": [],
+      "brothRequirements": [],
+      "timelineTasks": [
+        "wash-veg",
+        "start-rice",
+        "steam-main",
+        "cook-soup",
+        "pack-lunch"
+      ],
+      "storage": {
+        "separateComponents": true,
+        "instructions": "Đóng riêng món chính, rau, canh và cơm; làm nguội dưới 2 giờ trước khi cất ngăn mát."
+      },
+      "reheating": {
+        "method": "Hâm món chính, cơm và canh riêng; rau hâm nhẹ hoặc dùng nguội tùy món.",
+        "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; chỉ hâm một lần.",
+        "maxReheats": 1,
+        "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt, canh dùng hộp chống rò."
+      },
+      "nutritionSummary": {
+        "isEstimate": true,
+        "caloriesKcal": 628,
+        "proteinG": 55.4,
+        "carbohydratesG": 75.3,
+        "fatG": 11.5,
+        "saturatedFatG": 3.1,
+        "fiberG": 7.3,
+        "sodiumMg": 909
+      },
+      "scores": {
+        "heartHealthyScore": 88,
+        "fattyLiverFriendlyScore": 95,
+        "mealPrepScore": 70,
+        "lunchFriendlyScore": 64,
+        "familyFriendlyScore": 88
+      },
+      "mealPrepScore": 70,
+      "estimatedCost": {
+        "amount": 100000,
+        "currency": "VND",
+        "isEstimate": true
+      }
+    },
+    {
+      "id": "day-26-lunch",
+      "name": "Heo áp chảo sả, cải bó xôi luộc, canh rau dền và cơm",
+      "dayIndex": 26,
+      "slot": "lunch",
+      "servings": 4,
+      "components": {
+        "main": {
+          "kind": "recipe",
+          "recipeId": "heo-ap-chao-sa",
+          "label": "Heo áp chảo sả"
+        },
+        "vegetable": {
+          "kind": "simple",
+          "label": "Cải bó xôi luộc",
+          "name": "Cải bó xôi luộc",
+          "description": "Cải bó xôi luộc cho mâm cơm 4 người.",
+          "items": [
+            {
+              "ingredientId": "cai-bo-xoi",
+              "name": "Cải bó xôi",
+              "quantity": 450,
+              "unit": "g"
+            }
+          ],
+          "ingredients": [
+            {
+              "ingredientId": "cai-bo-xoi",
+              "name": "Cải bó xôi",
+              "quantity": 450,
+              "unit": "g"
+            }
+          ],
+          "seasonings": [
+            {
+              "ingredientId": "nuoc-mam",
+              "name": "Nước mắm",
+              "quantity": 8,
+              "unit": "ml"
+            }
+          ],
+          "waterAmount": null,
+          "steps": [
+            "Rửa sạch nguyên liệu.",
+            "Luộc đến vừa chín.",
+            "Để ráo trước khi đóng hộp.",
+            "Để riêng khỏi cơm và món mặn."
+          ],
+          "prepMinutes": 8,
+          "cookMinutes": 8,
+          "storage": {
+            "durationHours": 20,
+            "instructions": "Để nguội, đựng riêng để tránh hấp hơi."
+          },
+          "reheating": {
+            "method": "Hâm nhẹ hoặc dùng nguội.",
+            "temperatureGuidance": "Nóng đều, dùng ngay.",
+            "maxReheats": 1,
+            "containerRecommendation": "Hộp riêng, kín nắp."
+          },
+          "nutritionEstimate": {
+            "isEstimate": true,
+            "caloriesKcal": 27,
+            "proteinG": 3.5,
+            "carbohydratesG": 4.1,
+            "fatG": 0.5,
+            "saturatedFatG": 0.1,
+            "fiberG": 2.5,
+            "sodiumMg": 245
+          },
+          "costEstimate": {
+            "amount": 20500,
+            "currency": "VND",
+            "isEstimate": true
+          },
+          "healthTags": [
+            "giau-chat-xo"
+          ],
+          "mealPrepScore": 72
+        },
+        "soup": {
+          "kind": "simple",
+          "label": "Canh rau dền",
+          "name": "Canh rau dền",
+          "description": "Canh rau dền cho mâm cơm 4 người.",
+          "items": [
+            {
+              "ingredientId": "thit-heo-xay",
+              "name": "Thịt heo xay",
+              "quantity": 90,
+              "unit": "g"
+            },
+            {
+              "ingredientId": "rau-den",
+              "name": "Rau dền",
+              "quantity": 420,
+              "unit": "g"
+            }
+          ],
+          "ingredients": [
+            {
+              "ingredientId": "thit-heo-xay",
+              "name": "Thịt heo xay",
+              "quantity": 90,
+              "unit": "g"
+            },
+            {
+              "ingredientId": "rau-den",
+              "name": "Rau dền",
+              "quantity": 420,
+              "unit": "g"
+            }
+          ],
+          "seasonings": [
+            {
+              "ingredientId": "hanh-la",
+              "name": "Hành lá",
+              "quantity": 20,
+              "unit": "g"
+            },
+            {
+              "ingredientId": "nuoc-mam",
+              "name": "Nước mắm",
+              "quantity": 12,
+              "unit": "ml"
+            }
+          ],
+          "waterAmount": {
+            "quantity": 750,
+            "unit": "ml"
+          },
+          "steps": [
+            "Rửa và cắt nguyên liệu.",
+            "Đun sôi nước dùng hoặc nước lọc.",
+            "Nấu đến vừa mềm.",
+            "Nêm nhẹ và tắt bếp."
+          ],
+          "prepMinutes": 8,
+          "cookMinutes": 14,
+          "storage": {
+            "durationHours": 20,
+            "instructions": "Để nguội, đựng hộp chống rò."
+          },
+          "reheating": {
+            "method": "Hâm đến sôi nhẹ.",
+            "temperatureGuidance": "Nóng đều, dùng ngay.",
+            "maxReheats": 1,
+            "containerRecommendation": "Hộp riêng, kín nắp."
+          },
+          "nutritionEstimate": {
+            "isEstimate": true,
+            "caloriesKcal": 82,
+            "proteinG": 7.1,
+            "carbohydratesG": 4.7,
+            "fatG": 4.4,
+            "saturatedFatG": 1.4,
+            "fiberG": 2.3,
+            "sodiumMg": 271
+          },
+          "costEstimate": {
+            "amount": 21500,
             "currency": "VND",
             "isEstimate": true
           },
@@ -14439,312 +14647,38 @@
       "nutritionSummary": {
         "isEstimate": true,
         "caloriesKcal": 765,
-        "proteinG": 48.2,
-        "carbohydratesG": 78,
-        "fatG": 28.5,
-        "saturatedFatG": 8.4,
-        "fiberG": 6.8,
-        "sodiumMg": 1057
+        "proteinG": 50.3,
+        "carbohydratesG": 76.2,
+        "fatG": 28.6,
+        "saturatedFatG": 8.5,
+        "fiberG": 7.7,
+        "sodiumMg": 1126
       },
       "scores": {
         "heartHealthyScore": 70,
-        "fattyLiverFriendlyScore": 74,
+        "fattyLiverFriendlyScore": 76,
         "mealPrepScore": 70,
         "lunchFriendlyScore": 64,
         "familyFriendlyScore": 88
       },
       "mealPrepScore": 70,
       "estimatedCost": {
-        "amount": 137000,
-        "currency": "VND",
-        "isEstimate": true
-      }
-    },
-    {
-      "id": "day-26-lunch",
-      "name": "Bò kho gừng cải bó xôi, cải bó xôi luộc, canh rau dền và cơm",
-      "dayIndex": 26,
-      "slot": "lunch",
-      "servings": 4,
-      "components": {
-        "main": {
-          "kind": "recipe",
-          "recipeId": "bo-kho-gung-cai-bo-xoi",
-          "label": "Bò kho gừng cải bó xôi"
-        },
-        "vegetable": {
-          "kind": "simple",
-          "label": "Cải bó xôi luộc",
-          "name": "Cải bó xôi luộc",
-          "description": "Cải bó xôi luộc cho mâm cơm 4 người.",
-          "items": [
-            {
-              "ingredientId": "cai-bo-xoi",
-              "name": "Cải bó xôi",
-              "quantity": 450,
-              "unit": "g"
-            }
-          ],
-          "ingredients": [
-            {
-              "ingredientId": "cai-bo-xoi",
-              "name": "Cải bó xôi",
-              "quantity": 450,
-              "unit": "g"
-            }
-          ],
-          "seasonings": [
-            {
-              "ingredientId": "nuoc-mam",
-              "name": "Nước mắm",
-              "quantity": 8,
-              "unit": "ml"
-            }
-          ],
-          "waterAmount": null,
-          "steps": [
-            "Rửa sạch nguyên liệu.",
-            "Luộc đến vừa chín.",
-            "Để ráo trước khi đóng hộp.",
-            "Để riêng khỏi cơm và món mặn."
-          ],
-          "prepMinutes": 8,
-          "cookMinutes": 8,
-          "storage": {
-            "durationHours": 20,
-            "instructions": "Để nguội, đựng riêng để tránh hấp hơi."
-          },
-          "reheating": {
-            "method": "Hâm nhẹ hoặc dùng nguội.",
-            "temperatureGuidance": "Nóng đều, dùng ngay.",
-            "maxReheats": 1,
-            "containerRecommendation": "Hộp riêng, kín nắp."
-          },
-          "nutritionEstimate": {
-            "isEstimate": true,
-            "caloriesKcal": 27,
-            "proteinG": 3.5,
-            "carbohydratesG": 4.1,
-            "fatG": 0.5,
-            "saturatedFatG": 0.1,
-            "fiberG": 2.5,
-            "sodiumMg": 245
-          },
-          "costEstimate": {
-            "amount": 20500,
-            "currency": "VND",
-            "isEstimate": true
-          },
-          "healthTags": [
-            "giau-chat-xo"
-          ],
-          "mealPrepScore": 72
-        },
-        "soup": {
-          "kind": "simple",
-          "label": "Canh rau dền",
-          "name": "Canh rau dền",
-          "description": "Canh rau dền cho mâm cơm 4 người.",
-          "items": [
-            {
-              "ingredientId": "thit-heo-xay",
-              "name": "Thịt heo xay",
-              "quantity": 90,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "rau-den",
-              "name": "Rau dền",
-              "quantity": 420,
-              "unit": "g"
-            }
-          ],
-          "ingredients": [
-            {
-              "ingredientId": "thit-heo-xay",
-              "name": "Thịt heo xay",
-              "quantity": 90,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "rau-den",
-              "name": "Rau dền",
-              "quantity": 420,
-              "unit": "g"
-            }
-          ],
-          "seasonings": [
-            {
-              "ingredientId": "hanh-la",
-              "name": "Hành lá",
-              "quantity": 20,
-              "unit": "g"
-            },
-            {
-              "ingredientId": "nuoc-mam",
-              "name": "Nước mắm",
-              "quantity": 12,
-              "unit": "ml"
-            }
-          ],
-          "waterAmount": {
-            "quantity": 750,
-            "unit": "ml"
-          },
-          "steps": [
-            "Rửa và cắt nguyên liệu.",
-            "Đun sôi nước dùng hoặc nước lọc.",
-            "Nấu đến vừa mềm.",
-            "Nêm nhẹ và tắt bếp."
-          ],
-          "prepMinutes": 8,
-          "cookMinutes": 14,
-          "storage": {
-            "durationHours": 20,
-            "instructions": "Để nguội, đựng hộp chống rò."
-          },
-          "reheating": {
-            "method": "Hâm đến sôi nhẹ.",
-            "temperatureGuidance": "Nóng đều, dùng ngay.",
-            "maxReheats": 1,
-            "containerRecommendation": "Hộp riêng, kín nắp."
-          },
-          "nutritionEstimate": {
-            "isEstimate": true,
-            "caloriesKcal": 82,
-            "proteinG": 7.1,
-            "carbohydratesG": 4.7,
-            "fatG": 4.4,
-            "saturatedFatG": 1.4,
-            "fiberG": 2.3,
-            "sodiumMg": 271
-          },
-          "costEstimate": {
-            "amount": 21500,
-            "currency": "VND",
-            "isEstimate": true
-          },
-          "healthTags": [
-            "giau-chat-xo"
-          ],
-          "mealPrepScore": 78
-        },
-        "carb": {
-          "kind": "carb",
-          "type": "brown-rice",
-          "label": "Cơm gạo lứt",
-          "name": "Cơm gạo lứt",
-          "description": "Cơm gạo lứt nấu một lần cho bữa tối và hộp trưa.",
-          "items": [
-            {
-              "ingredientId": "gao-lut",
-              "name": "Gạo lứt",
-              "quantity": 320,
-              "unit": "g"
-            }
-          ],
-          "ingredients": [
-            {
-              "ingredientId": "gao-lut",
-              "name": "Gạo lứt",
-              "quantity": 320,
-              "unit": "g"
-            }
-          ],
-          "seasonings": [],
-          "steps": [
-            "Vo gạo nhẹ tay.",
-            "Nấu với lượng nước phù hợp.",
-            "Xới tơi và làm nguội nhanh.",
-            "Chia phần riêng khỏi món nước."
-          ],
-          "prepMinutes": 5,
-          "cookMinutes": 25,
-          "storage": {
-            "durationHours": 24,
-            "instructions": "Làm nguội nhanh, đựng hộp kín."
-          },
-          "reheating": {
-            "method": "Hâm với vài giọt nước.",
-            "temperatureGuidance": "Nóng đều, bốc hơi.",
-            "maxReheats": 1,
-            "containerRecommendation": "Hộp cơm chịu nhiệt."
-          },
-          "nutritionEstimate": {
-            "isEstimate": true,
-            "caloriesKcal": 296,
-            "proteinG": 6,
-            "carbohydratesG": 61.6,
-            "fatG": 2.2,
-            "saturatedFatG": 0.5,
-            "fiberG": 2.8,
-            "sodiumMg": 6
-          },
-          "costEstimate": {
-            "amount": 11000,
-            "currency": "VND",
-            "isEstimate": true
-          },
-          "healthTags": [
-            "kiem-soat-can-nang"
-          ],
-          "mealPrepScore": 82
-        }
-      },
-      "sauceRequirements": [],
-      "brothRequirements": [],
-      "timelineTasks": [
-        "wash-veg",
-        "start-rice",
-        "start-kho",
-        "cook-soup",
-        "pack-lunch"
-      ],
-      "storage": {
-        "separateComponents": true,
-        "instructions": "Đóng riêng món chính, rau, canh và cơm; làm nguội dưới 2 giờ trước khi cất ngăn mát."
-      },
-      "reheating": {
-        "method": "Hâm món chính, cơm và canh riêng; rau hâm nhẹ hoặc dùng nguội tùy món.",
-        "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; chỉ hâm một lần.",
-        "maxReheats": 1,
-        "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt, canh dùng hộp chống rò."
-      },
-      "nutritionSummary": {
-        "isEstimate": true,
-        "caloriesKcal": 745,
-        "proteinG": 52.2,
-        "carbohydratesG": 75.6,
-        "fatG": 24.4,
-        "saturatedFatG": 9.8,
-        "fiberG": 9.7,
-        "sodiumMg": 956
-      },
-      "scores": {
-        "heartHealthyScore": 71,
-        "fattyLiverFriendlyScore": 82,
-        "mealPrepScore": 78,
-        "lunchFriendlyScore": 72,
-        "familyFriendlyScore": 88
-      },
-      "mealPrepScore": 78,
-      "estimatedCost": {
-        "amount": 215000,
+        "amount": 147500,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-27-dinner",
-      "name": "Đậu hũ áp chảo sả, salad dưa leo xà lách, canh rong biển và cơm",
+      "name": "Bò kho gừng cải bó xôi, salad dưa leo xà lách, canh rong biển và cơm",
       "dayIndex": 27,
       "slot": "dinner",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "dau-hu-ap-chao-sa",
-          "label": "Đậu hũ áp chảo sả"
+          "recipeId": "bo-kho-gung-cai-bo-xoi",
+          "label": "Bò kho gừng cải bó xôi"
         },
         "vegetable": {
           "kind": "simple",
@@ -14982,7 +14916,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "pan-sear-main",
+        "start-kho",
         "cook-soup",
         "pack-lunch"
       ],
@@ -14998,39 +14932,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 528,
-        "proteinG": 22.7,
-        "carbohydratesG": 73.9,
-        "fatG": 16.8,
-        "saturatedFatG": 3,
-        "fiberG": 5.5,
-        "sodiumMg": 719
+        "caloriesKcal": 716,
+        "proteinG": 47.7,
+        "carbohydratesG": 72,
+        "fatG": 23.9,
+        "saturatedFatG": 9.7,
+        "fiberG": 6.3,
+        "sodiumMg": 893
       },
       "scores": {
-        "heartHealthyScore": 89,
-        "fattyLiverFriendlyScore": 85,
-        "mealPrepScore": 58,
-        "lunchFriendlyScore": 44,
+        "heartHealthyScore": 68,
+        "fattyLiverFriendlyScore": 80,
+        "mealPrepScore": 66,
+        "lunchFriendlyScore": 52,
         "familyFriendlyScore": 88
       },
-      "mealPrepScore": 58,
+      "mealPrepScore": 66,
       "estimatedCost": {
-        "amount": 71000,
+        "amount": 196500,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-27-lunch",
-      "name": "Trứng rau ngót áp chảo ít dầu, đậu que luộc, canh bí xanh và cơm",
+      "name": "Đậu hũ áp chảo sả, đậu que luộc, canh bí xanh và cơm",
       "dayIndex": 27,
       "slot": "lunch",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "trung-chien-rau-ngot-it-dau",
-          "label": "Trứng rau ngót áp chảo ít dầu"
+          "recipeId": "dau-hu-ap-chao-sa",
+          "label": "Đậu hũ áp chảo sả"
         },
         "vegetable": {
           "kind": "simple",
@@ -15272,16 +15206,16 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 565,
-        "proteinG": 26.5,
-        "carbohydratesG": 76.4,
-        "fatG": 17.9,
-        "saturatedFatG": 4.6,
+        "caloriesKcal": 553,
+        "proteinG": 23.5,
+        "carbohydratesG": 79.8,
+        "fatG": 16.9,
+        "saturatedFatG": 3,
         "fiberG": 10.8,
-        "sodiumMg": 898
+        "sodiumMg": 794
       },
       "scores": {
-        "heartHealthyScore": 88,
+        "heartHealthyScore": 95,
         "fattyLiverFriendlyScore": 90,
         "mealPrepScore": 70,
         "lunchFriendlyScore": 64,
@@ -15289,22 +15223,22 @@
       },
       "mealPrepScore": 70,
       "estimatedCost": {
-        "amount": 68500,
+        "amount": 77000,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-28-dinner",
-      "name": "Tôm hấp gừng hành, cải bó xôi luộc, canh rau dền và cơm",
+      "name": "Trứng rau ngót áp chảo ít dầu, cải bó xôi luộc, canh rau dền và cơm",
       "dayIndex": 28,
       "slot": "dinner",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "tom-hap-gung-hanh",
-          "label": "Tôm hấp gừng hành"
+          "recipeId": "trung-chien-rau-ngot-it-dau",
+          "label": "Trứng rau ngót áp chảo ít dầu"
         },
         "vegetable": {
           "kind": "simple",
@@ -15539,7 +15473,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "steam-main",
+        "pan-sear-main",
         "cook-soup",
         "pack-lunch"
       ],
@@ -15555,39 +15489,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 635,
-        "proteinG": 62.4,
-        "carbohydratesG": 73.9,
-        "fatG": 10.6,
-        "saturatedFatG": 3,
-        "fiberG": 8.2,
-        "sodiumMg": 1079
+        "caloriesKcal": 625,
+        "proteinG": 36.1,
+        "carbohydratesG": 74.7,
+        "fatG": 21.4,
+        "saturatedFatG": 5.6,
+        "fiberG": 9,
+        "sodiumMg": 908
       },
       "scores": {
-        "heartHealthyScore": 87,
-        "fattyLiverFriendlyScore": 95,
+        "heartHealthyScore": 83,
+        "fattyLiverFriendlyScore": 87,
         "mealPrepScore": 70,
         "lunchFriendlyScore": 64,
         "familyFriendlyScore": 88
       },
       "mealPrepScore": 70,
       "estimatedCost": {
-        "amount": 168500,
+        "amount": 95000,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-28-lunch",
-      "name": "Cá basa kho nghệ, rau muống luộc, canh bí đỏ và cơm",
+      "name": "Tôm hấp gừng hành, rau muống luộc, canh bí đỏ và cơm",
       "dayIndex": 28,
       "slot": "lunch",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "ca-basa-kho-nghe",
-          "label": "Cá basa kho nghệ"
+          "recipeId": "tom-hap-gung-hanh",
+          "label": "Tôm hấp gừng hành"
         },
         "vegetable": {
           "kind": "simple",
@@ -15822,7 +15756,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "start-kho",
+        "steam-main",
         "cook-soup",
         "pack-lunch"
       ],
@@ -15838,39 +15772,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 623,
-        "proteinG": 49.7,
-        "carbohydratesG": 76.2,
-        "fatG": 14.5,
-        "saturatedFatG": 4.4,
-        "fiberG": 7,
-        "sodiumMg": 1254
+        "caloriesKcal": 633,
+        "proteinG": 60.7,
+        "carbohydratesG": 75.7,
+        "fatG": 10.2,
+        "saturatedFatG": 2.9,
+        "fiberG": 6.6,
+        "sodiumMg": 1111
       },
       "scores": {
-        "heartHealthyScore": 79,
-        "fattyLiverFriendlyScore": 93,
-        "mealPrepScore": 78,
-        "lunchFriendlyScore": 72,
+        "heartHealthyScore": 85,
+        "fattyLiverFriendlyScore": 95,
+        "mealPrepScore": 70,
+        "lunchFriendlyScore": 64,
         "familyFriendlyScore": 88
       },
-      "mealPrepScore": 78,
+      "mealPrepScore": 70,
       "estimatedCost": {
-        "amount": 101000,
+        "amount": 155500,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-29-dinner",
-      "name": "Cá diêu hồng hấp hành gừng, đậu que luộc, canh bí xanh và cơm",
+      "name": "Cá basa kho nghệ, đậu que luộc, canh bí xanh và cơm",
       "dayIndex": 29,
       "slot": "dinner",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "ca-dieu-hong-hap-hanh-gung",
-          "label": "Cá diêu hồng hấp hành gừng"
+          "recipeId": "ca-basa-kho-nghe",
+          "label": "Cá basa kho nghệ"
         },
         "vegetable": {
           "kind": "simple",
@@ -16096,7 +16030,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "steam-main",
+        "start-kho",
         "cook-soup",
         "pack-lunch"
       ],
@@ -16112,39 +16046,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 584,
-        "proteinG": 47.1,
-        "carbohydratesG": 75.8,
-        "fatG": 10.1,
-        "saturatedFatG": 3.6,
-        "fiberG": 10.2,
-        "sodiumMg": 893
+        "caloriesKcal": 565,
+        "proteinG": 41.7,
+        "carbohydratesG": 76.2,
+        "fatG": 11.5,
+        "saturatedFatG": 3.5,
+        "fiberG": 10.4,
+        "sodiumMg": 1212
       },
       "scores": {
-        "heartHealthyScore": 91,
+        "heartHealthyScore": 87,
         "fattyLiverFriendlyScore": 95,
-        "mealPrepScore": 70,
-        "lunchFriendlyScore": 64,
+        "mealPrepScore": 78,
+        "lunchFriendlyScore": 72,
         "familyFriendlyScore": 88
       },
-      "mealPrepScore": 70,
+      "mealPrepScore": 78,
       "estimatedCost": {
-        "amount": 88500,
+        "amount": 88000,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-29-lunch",
-      "name": "Tôm xào đậu que, cải thìa hấp, canh rau ngót và cơm",
+      "name": "Cá diêu hồng hấp hành gừng, cải thìa hấp, canh rau ngót và cơm",
       "dayIndex": 29,
       "slot": "lunch",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "tom-xao-dau-que",
-          "label": "Tôm xào đậu que"
+          "recipeId": "ca-dieu-hong-hap-hanh-gung",
+          "label": "Cá diêu hồng hấp hành gừng"
         },
         "vegetable": {
           "kind": "simple",
@@ -16370,7 +16304,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "pan-sear-main",
+        "steam-main",
         "cook-soup",
         "pack-lunch"
       ],
@@ -16386,39 +16320,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 630,
-        "proteinG": 56.3,
-        "carbohydratesG": 77.7,
-        "fatG": 11.8,
-        "saturatedFatG": 2.3,
-        "fiberG": 9.6,
-        "sodiumMg": 1078
+        "caloriesKcal": 591,
+        "proteinG": 52.2,
+        "carbohydratesG": 73,
+        "fatG": 10.4,
+        "saturatedFatG": 3.6,
+        "fiberG": 7.4,
+        "sodiumMg": 874
       },
       "scores": {
-        "heartHealthyScore": 91,
+        "heartHealthyScore": 88,
         "fattyLiverFriendlyScore": 95,
         "mealPrepScore": 70,
         "lunchFriendlyScore": 64,
-        "familyFriendlyScore": 87
+        "familyFriendlyScore": 88
       },
       "mealPrepScore": 70,
       "estimatedCost": {
-        "amount": 148500,
+        "amount": 94000,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-30-dinner",
-      "name": "Cá hồi áp chảo gừng chanh, rau muống luộc, canh bí đỏ và cơm",
+      "name": "Tôm xào đậu que, rau muống luộc, canh bí đỏ và cơm",
       "dayIndex": 30,
       "slot": "dinner",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "ca-hoi-ap-chao-gung-chanh",
-          "label": "Cá hồi áp chảo gừng chanh"
+          "recipeId": "tom-xao-dau-que",
+          "label": "Tôm xào đậu que"
         },
         "vegetable": {
           "kind": "simple",
@@ -16660,39 +16594,39 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 759,
-        "proteinG": 45.5,
-        "carbohydratesG": 74.8,
-        "fatG": 29.9,
-        "saturatedFatG": 6.6,
-        "fiberG": 6.6,
-        "sodiumMg": 843
+        "caloriesKcal": 627,
+        "proteinG": 53.1,
+        "carbohydratesG": 80.1,
+        "fatG": 11.6,
+        "saturatedFatG": 2.3,
+        "fiberG": 8.9,
+        "sodiumMg": 1116
       },
       "scores": {
-        "heartHealthyScore": 78,
-        "fattyLiverFriendlyScore": 73,
+        "heartHealthyScore": 90,
+        "fattyLiverFriendlyScore": 95,
         "mealPrepScore": 70,
         "lunchFriendlyScore": 64,
-        "familyFriendlyScore": 88
+        "familyFriendlyScore": 87
       },
       "mealPrepScore": 70,
       "estimatedCost": {
-        "amount": 214500,
+        "amount": 142000,
         "currency": "VND",
         "isEstimate": true
       }
     },
     {
       "id": "day-30-lunch",
-      "name": "Cá nục kho cà chua, bông cải xanh hấp, canh cà chua và cơm",
+      "name": "Cá hồi áp chảo gừng chanh, bông cải xanh hấp, canh cà chua và cơm",
       "dayIndex": 30,
       "slot": "lunch",
       "servings": 4,
       "components": {
         "main": {
           "kind": "recipe",
-          "recipeId": "ca-nuc-kho-ca-chua",
-          "label": "Cá nục kho cà chua"
+          "recipeId": "ca-hoi-ap-chao-gung-chanh",
+          "label": "Cá hồi áp chảo gừng chanh"
         },
         "vegetable": {
           "kind": "simple",
@@ -16918,7 +16852,7 @@
       "timelineTasks": [
         "wash-veg",
         "start-rice",
-        "start-kho",
+        "pan-sear-main",
         "cook-soup",
         "pack-lunch"
       ],
@@ -16934,24 +16868,24 @@
       },
       "nutritionSummary": {
         "isEstimate": true,
-        "caloriesKcal": 622,
-        "proteinG": 51.1,
-        "carbohydratesG": 77.1,
-        "fatG": 14,
-        "saturatedFatG": 3.6,
-        "fiberG": 7.9,
-        "sodiumMg": 1262
+        "caloriesKcal": 761,
+        "proteinG": 45.1,
+        "carbohydratesG": 74.8,
+        "fatG": 30.1,
+        "saturatedFatG": 6.6,
+        "fiberG": 7.2,
+        "sodiumMg": 742
       },
       "scores": {
-        "heartHealthyScore": 83,
-        "fattyLiverFriendlyScore": 95,
-        "mealPrepScore": 78,
-        "lunchFriendlyScore": 72,
+        "heartHealthyScore": 80,
+        "fattyLiverFriendlyScore": 73,
+        "mealPrepScore": 70,
+        "lunchFriendlyScore": 64,
         "familyFriendlyScore": 88
       },
-      "mealPrepScore": 78,
+      "mealPrepScore": 70,
       "estimatedCost": {
-        "amount": 90500,
+        "amount": 217000,
         "currency": "VND",
         "isEstimate": true
       }

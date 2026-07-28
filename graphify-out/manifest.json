@@ -5,7 +5,7 @@
     "semantic_hash": ""
   },
   "data/ingredients.json": {
-    "mtime": 1785219112.118585,
+    "mtime": 1785221667.679976,
     "ast_hash": "129c6552078108b12ef617ad9edcc32b",
     "semantic_hash": ""
   },
@@ -15,8 +15,8 @@
     "semantic_hash": ""
   },
   "data/meal-plans.json": {
-    "mtime": 1785219112.1255865,
-    "ast_hash": "f88cda97db5e6c03399f861109405916",
+    "mtime": 1785221667.687975,
+    "ast_hash": "5dc08fcfa45070af6206e1c9380ade5b",
     "semantic_hash": ""
   },
   "data/pantry.json": {
@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "data/recipes.json": {
-    "mtime": 1785219112.1195862,
-    "ast_hash": "0b091f75ff7acd68127faa5ff431427f",
+    "mtime": 1785221667.6819773,
+    "ast_hash": "137a9f16ca9ce8d37e4cf8b3a1f3a732",
     "semantic_hash": ""
   },
   "eslint.config.js": {
@@ -50,13 +50,13 @@
     "semantic_hash": ""
   },
   "js/dashboard.js": {
-    "mtime": 1785218685.68737,
-    "ast_hash": "0c20bada97cd79f86d71e9b9e955f016",
+    "mtime": 1785220831.4431977,
+    "ast_hash": "6eaf19917d954ece7c5d8f5190fa9e9e",
     "semantic_hash": ""
   },
   "js/data-service.js": {
-    "mtime": 1785219136.5747306,
-    "ast_hash": "a0473823a333da92f97be9055749d9c7",
+    "mtime": 1785221103.061854,
+    "ast_hash": "8aae79f3a02d495d80601f84ed6ba5c6",
     "semantic_hash": ""
   },
   "js/favorites.js": {
@@ -65,13 +65,13 @@
     "semantic_hash": ""
   },
   "js/pages.js": {
-    "mtime": 1785219119.8633556,
-    "ast_hash": "fffd1e4c777a072d5f6a6e49b306227d",
+    "mtime": 1785221367.7119734,
+    "ast_hash": "c7b3b473f352b5f355347b35115e9322",
     "semantic_hash": ""
   },
   "js/planner-store.js": {
-    "mtime": 1785209586.5977924,
-    "ast_hash": "77407833ee7a609beb79d23ddafa8dae",
+    "mtime": 1785220314.4630694,
+    "ast_hash": "683f87527cee0464ec720f4480e94b98",
     "semantic_hash": ""
   },
   "js/recipes.js": {
@@ -85,23 +85,23 @@
     "semantic_hash": ""
   },
   "js/storage.js": {
-    "mtime": 1785218517.7556474,
-    "ast_hash": "74514ae8970cd61cecbc30f9c44be5e4",
+    "mtime": 1785221616.4180093,
+    "ast_hash": "0dc82b6340488f6038effdbc8fe97787",
     "semantic_hash": ""
   },
   "js/ui.js": {
-    "mtime": 1785218703.260455,
-    "ast_hash": "fce3bf682e86b0363b791a488b5a32db",
+    "mtime": 1785220458.2366486,
+    "ast_hash": "21f2a59cada9ca5a9abcd64759c071c0",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1785209586.6007884,
-    "ast_hash": "67be894d18d6b516ba793a725700e036",
+    "mtime": 1785221103.0598528,
+    "ast_hash": "adf6f9273993793d0c144d3645a4c236",
     "semantic_hash": ""
   },
   "sw.js": {
-    "mtime": 1785209586.6057878,
-    "ast_hash": "e29de329dd724adeeba52e20ad67b6cc",
+    "mtime": 1785221103.0628538,
+    "ast_hash": "96a80dc88e08ec3b123461844ebf45ed",
     "semantic_hash": ""
   },
   "tests/unit/data-service.test.mjs": {
@@ -110,8 +110,8 @@
     "semantic_hash": ""
   },
   "tests/validate-json.mjs": {
-    "mtime": 1785219015.2067063,
-    "ast_hash": "d69dcaa497674cf7345c3c16a6c57852",
+    "mtime": 1785220114.070722,
+    "ast_hash": "44ac4dd2f946dc1494f85436ef649424",
     "semantic_hash": ""
   },
   "tests/validate-links.mjs": {
@@ -120,8 +120,8 @@
     "semantic_hash": ""
   },
   "playwright.config.js": {
-    "mtime": 1785209586.6017902,
-    "ast_hash": "bfa4623d2dd17192d2afba5ec605e586",
+    "mtime": 1785221536.912197,
+    "ast_hash": "084655db8f22b296c030da9d6cdde1bc",
     "semantic_hash": ""
   },
   "tests/e2e/accessibility.spec.js": {
@@ -260,8 +260,8 @@
     "semantic_hash": ""
   },
   "tests/e2e/offline.spec.js": {
-    "mtime": 1785209586.6057878,
-    "ast_hash": "48f27d61782deb49b6c2bc3a5eac59fb",
+    "mtime": 1785221206.577479,
+    "ast_hash": "f9c940945f54ef33efbda9be447dcb2a",
     "semantic_hash": ""
   },
   "tests/e2e/security.spec.js": {
@@ -270,8 +270,8 @@
     "semantic_hash": ""
   },
   "tests/unit/storage.test.mjs": {
-    "mtime": 1785209586.6077895,
-    "ast_hash": "290cbe1a5e1f24fcdcd05a281f9cff4d",
+    "mtime": 1785220814.6082778,
+    "ast_hash": "d2f1625cdf50e0cb2156cd213cec9dfd",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
@@ -295,8 +295,8 @@
     "semantic_hash": ""
   },
   "docs/ARCHITECTURE.md": {
-    "mtime": 1785219164.42205,
-    "ast_hash": "8b880be20c7a8cc0540bdf9591e15da0",
+    "mtime": 1785220802.2061002,
+    "ast_hash": "c8a89ea2e0dfce741c2ccb73e9a8bdc1",
     "semantic_hash": ""
   },
   "docs/CONTENT_GUIDE.md": {
@@ -340,8 +340,8 @@
     "semantic_hash": ""
   },
   "data/meal-bundles.json": {
-    "mtime": 1785219112.1245837,
-    "ast_hash": "0ee0b531986d564273e4116bd64aed4c",
+    "mtime": 1785221667.6869733,
+    "ast_hash": "e1a4dc8c30f604668413408da6406489",
     "semantic_hash": ""
   },
   "data/sauces.json": {
@@ -410,8 +410,8 @@
     "semantic_hash": ""
   },
   "scripts/expand-daily-use-content.mjs": {
-    "mtime": 1785219108.5705354,
-    "ast_hash": "7ae5be31625ab9585523065b35262a78",
+    "mtime": 1785220061.5543256,
+    "ast_hash": "a6b3d561e9c0e8be395e393af41d3be4",
     "semantic_hash": ""
   },
   "tests/unit/pantry-engine.test.mjs": {
@@ -422,6 +422,41 @@
   "docs/PANTRY_ENGINE.md": {
     "mtime": 1785219152.7686536,
     "ast_hash": "8dbf9cc10d498dde65cbd917532fdd3c",
+    "semantic_hash": ""
+  },
+  "data/canonical-owner-menu.json": {
+    "mtime": 1785220224.18382,
+    "ast_hash": "86a53341ae2cf06e17154bcbfd65842b",
+    "semantic_hash": ""
+  },
+  "js/domain/planner-engine.js": {
+    "mtime": 1785220417.698953,
+    "ast_hash": "0f87d392a1b263a58a5f5c5a11944c2b",
+    "semantic_hash": ""
+  },
+  "scripts/sync-canonical-owner-menu.mjs": {
+    "mtime": 1785220542.8638737,
+    "ast_hash": "8a13129e46fd6538244cc3e9683f112b",
+    "semantic_hash": ""
+  },
+  "tests/unit/content-scripts.test.mjs": {
+    "mtime": 1785220510.4226573,
+    "ast_hash": "ecb8dd4003b4d1692925853e615c1835",
+    "semantic_hash": ""
+  },
+  "tests/unit/planner-engine.test.mjs": {
+    "mtime": 1785220485.1267922,
+    "ast_hash": "0198ef8ff86ab0ef4b75a55bb4c4c37b",
+    "semantic_hash": ""
+  },
+  "tests/validate-canonical-menu.mjs": {
+    "mtime": 1785220095.9435146,
+    "ast_hash": "49fe15ec1110ea0b3feac594a664a4e3",
+    "semantic_hash": ""
+  },
+  "docs/PLANNER_ENGINE.md": {
+    "mtime": 1785220796.1019762,
+    "ast_hash": "98c3b43c98ec49db6d354b3276c76684",
     "semantic_hash": ""
   }
 }

@@ -83,3 +83,43 @@ test("validated import accepts escaped user-facing text without executing it", (
   assert.equal(imported, 1);
   assert.match(store.get("hvmps.pantry"), /<img src=x onerror=alert\(1\)>/);
 });
+
+test("import schema preserves generated plans and editable goal profile", () => {
+  const result = validateImportPayload({
+    dataVersion: 5,
+    goalProfile: {
+      profileVersion: 1,
+      servings: 4,
+      adults: 2,
+      children: 2,
+      targetWeightRangeKg: { min: 68, max: 70, enabled: true },
+      lowerSaturatedFat: true,
+      lowerSodium: true,
+      higherFiber: true,
+      fishRotation: true,
+      plantProteinRotation: true,
+      fattyLiverFriendlyIndicator: true,
+      ldlConsciousIndicator: true,
+    },
+    generatedPlans: [
+      {
+        id: "generated-fixture",
+        name: "Generated fixture",
+        planType: "generated",
+        isProtected: false,
+        startDate: "2026-07-27",
+        durationDays: 1,
+        days: [
+          {
+            date: "2026-07-27",
+            dinner: { type: "mealBundle", mealBundleId: "day-1-dinner", servings: 4 },
+            lunchNextDay: { type: "mealBundle", mealBundleId: "day-1-lunch", servings: 4 },
+          },
+        ],
+      },
+    ],
+  });
+  assert.equal(result.data.goalProfile.servings, 4);
+  assert.equal(result.data.generatedPlans[0].planType, "generated");
+  assert.equal(result.data.generatedPlans[0].isProtected, false);
+});

@@ -1,0 +1,417 @@
+{
+  "dataVersion": 1,
+  "planId": "mau-7-ngay",
+  "name": "Menu gốc của Liem - 7 ngày",
+  "planType": "canonical-owner",
+  "isProtected": true,
+  "defaultServings": 4,
+  "workflow": "Nấu tối nay và chuẩn bị luôn bữa trưa hôm sau",
+  "specializations": [
+    {
+      "canonicalLabel": "Cá kho tiêu",
+      "concreteRecipeId": "ca-basa-kho-tieu",
+      "reason": "Basa là cá cụ thể được chọn cho phiên bản dễ mua, chi phí hợp lý; nhãn owner-facing vẫn hiểu là cá kho tiêu."
+    },
+    {
+      "canonicalLabel": "Gà nướng Paprika",
+      "concreteRecipeId": "ga-ap-chao-paprika",
+      "reason": "Dữ liệu hiện có dùng kỹ thuật áp chảo để mô phỏng vị paprika khi không cần lò nướng."
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "dinner": {
+        "bundleId": "day-1-dinner",
+        "main": {
+          "label": "Gà áp chảo sả",
+          "recipeIds": [
+            "ga-ap-chao-sa"
+          ]
+        },
+        "vegetable": {
+          "label": "Cải ngọt luộc",
+          "ingredientIds": [
+            "cai-thia"
+          ]
+        },
+        "soup": {
+          "label": "Canh bí đao thịt bằm",
+          "ingredientIds": [
+            "bi-xanh",
+            "thit-heo-xay"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      },
+      "lunchNextDay": {
+        "bundleId": "day-1-lunch",
+        "main": {
+          "label": "Cá kho tiêu",
+          "recipeIds": [
+            "ca-basa-kho-tieu"
+          ],
+          "acceptableLabels": [
+            "Cá basa kho tiêu"
+          ]
+        },
+        "vegetable": {
+          "label": "Rau muống luộc",
+          "ingredientIds": [
+            "rau-muong"
+          ]
+        },
+        "soup": {
+          "label": "Canh rong biển đậu hũ",
+          "ingredientIds": [
+            "rong-bien-kho",
+            "dau-hu-non"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      }
+    },
+    {
+      "day": 2,
+      "dinner": {
+        "bundleId": "day-2-dinner",
+        "main": {
+          "label": "Gà hấp gừng hành",
+          "recipeIds": [
+            "ga-hap-gung-hanh"
+          ]
+        },
+        "vegetable": {
+          "label": "Bông cải hấp",
+          "ingredientIds": [
+            "bong-cai-xanh"
+          ]
+        },
+        "soup": {
+          "label": "Canh cải ngọt",
+          "ingredientIds": [
+            "cai-thia"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      },
+      "lunchNextDay": {
+        "bundleId": "day-2-lunch",
+        "main": {
+          "label": "Heo kho tiêu",
+          "recipeIds": [
+            "heo-kho-tieu-kieu-nac"
+          ],
+          "acceptableLabels": [
+            "Heo kho tiêu kiểu nạc"
+          ]
+        },
+        "vegetable": {
+          "label": "Cải ngọt luộc",
+          "ingredientIds": [
+            "cai-thia"
+          ]
+        },
+        "soup": {
+          "label": "Canh bí đao",
+          "ingredientIds": [
+            "bi-xanh"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      }
+    },
+    {
+      "day": 3,
+      "dinner": {
+        "bundleId": "day-3-dinner",
+        "main": {
+          "label": "Đậu hũ sốt gừng hành",
+          "recipeIds": [
+            "dau-hu-sot-gung-hanh"
+          ]
+        },
+        "vegetable": {
+          "label": "Rau muống xào tỏi",
+          "recipeIds": [
+            "rau-muong-xao-toi"
+          ],
+          "ingredientIds": [
+            "rau-muong",
+            "toi"
+          ]
+        },
+        "soup": {
+          "label": "Canh cà chua trứng",
+          "recipeIds": [
+            "canh-ca-chua-trung-nhe"
+          ],
+          "acceptableLabels": [
+            "Canh cà chua trứng nhẹ"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      },
+      "lunchNextDay": {
+        "bundleId": "day-3-lunch",
+        "main": {
+          "label": "Cá hấp gừng",
+          "recipeIds": [
+            "ca-dieu-hong-hap-gung-hanh",
+            "ca-dieu-hong-hap-hanh-gung"
+          ],
+          "acceptableLabels": [
+            "Cá diêu hồng hấp gừng hành",
+            "Cá diêu hồng hấp hành gừng"
+          ]
+        },
+        "vegetable": {
+          "label": "Bông cải luộc",
+          "ingredientIds": [
+            "bong-cai-xanh"
+          ]
+        },
+        "soup": {
+          "label": "Canh rong biển",
+          "ingredientIds": [
+            "rong-bien-kho"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      }
+    },
+    {
+      "day": 4,
+      "dinner": {
+        "bundleId": "day-4-dinner",
+        "main": {
+          "label": "Gà nướng Paprika",
+          "recipeIds": [
+            "ga-ap-chao-paprika"
+          ],
+          "acceptableLabels": [
+            "Gà áp chảo paprika"
+          ]
+        },
+        "vegetable": {
+          "label": "Salad rau trộn",
+          "ingredientIds": [
+            "xa-lach",
+            "dua-leo"
+          ]
+        },
+        "soup": {
+          "label": "Canh bí đỏ",
+          "ingredientIds": [
+            "bi-do"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      },
+      "lunchNextDay": {
+        "bundleId": "day-4-lunch",
+        "main": {
+          "label": "Heo sốt gừng",
+          "recipeIds": [
+            "heo-sot-gung"
+          ]
+        },
+        "vegetable": {
+          "label": "Cải thìa luộc",
+          "ingredientIds": [
+            "cai-thia"
+          ]
+        },
+        "soup": {
+          "label": "Canh rau ngót",
+          "ingredientIds": [
+            "rau-ngot"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      }
+    },
+    {
+      "day": 5,
+      "dinner": {
+        "bundleId": "day-5-dinner",
+        "main": {
+          "label": "Tôm hấp sả",
+          "recipeIds": [
+            "tom-hap-sa"
+          ]
+        },
+        "vegetable": {
+          "label": "Rau muống xào tỏi",
+          "recipeIds": [
+            "rau-muong-xao-toi"
+          ],
+          "ingredientIds": [
+            "rau-muong",
+            "toi"
+          ]
+        },
+        "soup": {
+          "label": "Canh cải xanh",
+          "ingredientIds": [
+            "cai-bo-xoi"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      },
+      "lunchNextDay": {
+        "bundleId": "day-5-lunch",
+        "main": {
+          "label": "Đậu hũ kho nấm",
+          "recipeIds": [
+            "dau-hu-kho-nam"
+          ]
+        },
+        "vegetable": {
+          "label": "Bông cải hấp",
+          "ingredientIds": [
+            "bong-cai-xanh"
+          ]
+        },
+        "soup": {
+          "label": "Canh bí đao",
+          "ingredientIds": [
+            "bi-xanh"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      }
+    },
+    {
+      "day": 6,
+      "dinner": {
+        "bundleId": "day-6-dinner",
+        "main": {
+          "label": "Bò xào bông cải",
+          "recipeIds": [
+            "bo-xao-bong-cai-xanh"
+          ],
+          "acceptableLabels": [
+            "Bò xào bông cải xanh"
+          ]
+        },
+        "vegetable": {
+          "label": "Salad dưa leo",
+          "ingredientIds": [
+            "dua-leo"
+          ]
+        },
+        "soup": {
+          "label": "Canh rong biển",
+          "ingredientIds": [
+            "rong-bien-kho"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      },
+      "lunchNextDay": {
+        "bundleId": "day-6-lunch",
+        "main": {
+          "label": "Gà kho gừng",
+          "recipeIds": [
+            "ga-kho-gung"
+          ]
+        },
+        "vegetable": {
+          "label": "Cải ngọt luộc",
+          "ingredientIds": [
+            "cai-thia"
+          ]
+        },
+        "soup": {
+          "label": "Canh rau dền",
+          "ingredientIds": [
+            "rau-den"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      }
+    },
+    {
+      "day": 7,
+      "dinner": {
+        "bundleId": "day-7-dinner",
+        "main": {
+          "label": "Cá áp chảo chanh tiêu",
+          "recipeIds": [
+            "ca-ap-chao-chanh-tieu"
+          ]
+        },
+        "vegetable": {
+          "label": "Salad rau trộn",
+          "ingredientIds": [
+            "dua-leo",
+            "ca-rot"
+          ]
+        },
+        "soup": {
+          "label": "Canh bí đỏ",
+          "ingredientIds": [
+            "bi-do"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      },
+      "lunchNextDay": {
+        "bundleId": "day-7-lunch",
+        "main": {
+          "label": "Thịt bằm sốt cà với đậu hũ non",
+          "recipeIds": [
+            "thit-bam-sot-ca-dau-hu-non"
+          ],
+          "ingredientIds": [
+            "thit-heo-xay",
+            "dau-hu-non",
+            "ca-chua"
+          ]
+        },
+        "vegetable": {
+          "label": "Rau muống luộc",
+          "ingredientIds": [
+            "rau-muong"
+          ]
+        },
+        "soup": {
+          "label": "Canh rau ngót",
+          "ingredientIds": [
+            "rau-ngot"
+          ]
+        },
+        "carb": {
+          "label": "Cơm"
+        }
+      }
+    }
+  ]
+}

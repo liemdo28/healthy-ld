@@ -3,7 +3,7 @@
   "plans": [
     {
       "id": "mau-7-ngay",
-      "name": "Kitchen OS mẫu 7 ngày cho 4 người",
+      "name": "Menu gốc của Liem - 7 ngày",
       "startDate": "2026-07-27",
       "durationDays": 7,
       "defaultServings": 4,
@@ -99,7 +99,12 @@
             "servings": 4
           }
         }
-      ]
+      ],
+      "planType": "canonical-owner",
+      "isProtected": true,
+      "sourcePlanId": null,
+      "generatedAt": null,
+      "generatorVersion": null
     },
     {
       "id": "mau-14-ngay",
@@ -290,12 +295,22 @@
             "servings": 4
           }
         }
-      ]
+      ],
+      "planType": "curated",
+      "isProtected": false,
+      "sourcePlanId": null,
+      "generatedAt": null,
+      "generatorVersion": null
     },
     {
       "id": "mau-30-ngay",
       "name": "Mẫu 30 ngày hoàn chỉnh",
       "description": "Kế hoạch 30 ngày không chỉ lặp lại 7 ngày; có luân phiên cá, gà, heo, bò, đậu hũ và trứng.",
+      "planType": "curated",
+      "isProtected": false,
+      "sourcePlanId": null,
+      "generatedAt": null,
+      "generatorVersion": null,
       "startDate": "2026-07-27",
       "durationDays": 30,
       "days": [

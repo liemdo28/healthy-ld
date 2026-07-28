@@ -7,6 +7,7 @@ const jsonFiles = [
   "data/pantry.json",
   "data/meal-plans.json",
   "data/meal-bundles.json",
+  "data/canonical-owner-menu.json",
   "data/sauces.json",
   "data/broths.json",
   "data/health-tags.json",
@@ -150,6 +151,12 @@ for (const item of data["data/pantry.json"].items || []) {
 }
 
 for (const plan of data["data/meal-plans.json"].plans) {
+  assert.ok(["canonical-owner", "curated", "generated", "customized"].includes(plan.planType), `${plan.id} needs supported planType`);
+  assert.equal(typeof plan.isProtected, "boolean", `${plan.id} needs isProtected boolean`);
+  if (plan.id === "mau-7-ngay") {
+    assert.equal(plan.planType, "canonical-owner", "mau-7-ngay must be owner canonical");
+    assert.equal(plan.isProtected, true, "mau-7-ngay must be protected");
+  }
   assert.equal(plan.days.length, plan.durationDays, `${plan.id} day count must match duration`);
   assert.equal(plan.days[0].date, plan.startDate, `${plan.id} first day must equal startDate`);
   const seenDates = new Set();

@@ -1,8 +1,8 @@
 // localStorage wrapper: namespaced keys, safe JSON parsing, schema-checked import/export.
 const PREFIX = "hvmps.";
-export const CURRENT_DATA_VERSION = 4;
+export const CURRENT_DATA_VERSION = 6;
 export const DATA_VERSION = CURRENT_DATA_VERSION;
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 6;
 export const APP_VERSION = "1.0.0";
 
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
@@ -10,7 +10,7 @@ const ID_PATTERN = /^[a-z0-9-]{1,80}$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 export const VALID_SLOT_KEYS = ["breakfast", "lunch", "dinner", "snack", "lunchNextDay"];
 
-const KNOWN_KEYS = ["settings", "favorites", "planner", "shopping", "pantry", "inventoryTransactions", "sauceBatches", "brothBatches", "progress"];
+const KNOWN_KEYS = ["settings", "favorites", "planner", "generatedPlans", "goalProfile", "shopping", "pantry", "inventoryTransactions", "sauceBatches", "brothBatches", "progress"];
 const ROOT_KEYS = new Set(["dataVersion", "schemaVersion", "appVersion", "exportedAt", ...KNOWN_KEYS]);
 
 function fullKey(key) {
@@ -58,6 +58,18 @@ function assertDate(value, label) {
     throw new Error(`${label} không phải ngày hợp lệ.`);
   }
   return value;
+}
+
+function validateCostEstimate(value, label, optional = true) {
+  if (value == null && optional) return undefined;
+  if (!isPlainObject(value)) throw new Error(`${label} phải là object chi phí hợp lệ.`);
+  hasOnlyKeys(value, ["amount", "currency", "isEstimate", "confidence"], label);
+  return {
+    amount: assertNumber(value.amount, `${label}.amount`, { min: 0, max: 100000000 }),
+    currency: assertString(value.currency ?? "VND", `${label}.currency`, { max: 8 }),
+    isEstimate: assertBoolean(value.isEstimate ?? true, `${label}.isEstimate`),
+    confidence: assertString(value.confidence, `${label}.confidence`, { optional: true, max: 40 }),
+  };
 }
 
 function addDaysISO(dateStr, n) {
@@ -140,15 +152,57 @@ function validateSlot(value, label) {
 export function validatePlanner(value) {
   if (value == null) return null;
   if (!isPlainObject(value)) throw new Error("Planner phải là object.");
-  hasOnlyKeys(value, ["startDate", "durationDays", "days"], "Planner");
+  hasOnlyKeys(
+    value,
+    [
+      "id",
+      "name",
+      "planType",
+      "isProtected",
+      "sourcePlanId",
+      "createdAt",
+      "updatedAt",
+      "generatedAt",
+      "generatorVersion",
+      "planningPreset",
+      "constraints",
+      "preferenceWeights",
+      "explanations",
+      "estimatedCost",
+      "nutritionSummary",
+      "pantryCoverage",
+      "startDate",
+      "durationDays",
+      "days",
+    ],
+    "Planner"
+  );
   const durationDays = assertNumber(value.durationDays, "Planner.durationDays", { min: 1, max: 60, integer: true });
+  const planType = value.planType || "customized";
+  if (!["canonical-owner", "curated", "generated", "customized"].includes(planType)) throw new Error("Planner.planType không được hỗ trợ.");
   const days = value.days;
   if (!Array.isArray(days) || days.length !== durationDays) {
     throw new Error("Planner.days phải là mảng khớp số ngày.");
   }
   const startDate = assertDate(value.startDate, "Planner.startDate");
   const seenDates = new Set();
-  return {
+  const clean = {
+    id: value.id ? assertString(value.id, "Planner.id", { pattern: ID_PATTERN }) : undefined,
+    name: assertString(value.name, "Planner.name", { optional: true, max: 160 }),
+    planType,
+    isProtected: assertBoolean(value.isProtected ?? false, "Planner.isProtected"),
+    sourcePlanId: assertString(value.sourcePlanId, "Planner.sourcePlanId", { optional: true, pattern: ID_PATTERN }),
+    createdAt: assertString(value.createdAt, "Planner.createdAt", { optional: true, max: 40 }),
+    updatedAt: assertString(value.updatedAt, "Planner.updatedAt", { optional: true, max: 40 }),
+    generatedAt: assertString(value.generatedAt, "Planner.generatedAt", { optional: true, max: 40 }),
+    generatorVersion: assertString(value.generatorVersion, "Planner.generatorVersion", { optional: true, max: 40 }),
+    planningPreset: assertString(value.planningPreset, "Planner.planningPreset", { optional: true, max: 80 }),
+    constraints: isPlainObject(value.constraints) ? value.constraints : undefined,
+    preferenceWeights: isPlainObject(value.preferenceWeights) ? value.preferenceWeights : undefined,
+    explanations: Array.isArray(value.explanations) ? value.explanations.slice(0, 120) : undefined,
+    estimatedCost: isPlainObject(value.estimatedCost) ? value.estimatedCost : undefined,
+    nutritionSummary: isPlainObject(value.nutritionSummary) ? value.nutritionSummary : undefined,
+    pantryCoverage: isPlainObject(value.pantryCoverage) ? value.pantryCoverage : undefined,
     startDate,
     durationDays,
     days: days.map((day, index) => {
@@ -165,6 +219,7 @@ export function validatePlanner(value) {
       return clean;
     }),
   };
+  return Object.fromEntries(Object.entries(clean).filter(([, item]) => item !== undefined));
 }
 
 function validateSettings(value) {
@@ -222,6 +277,7 @@ function validateShopping(value) {
           "deductedQuantity",
           "finalPurchaseQuantity",
           "normalizedUnit",
+          "unitPriceEstimate",
           "estimatedCost",
           "actualCost",
           "actualQuantity",
@@ -262,7 +318,8 @@ function validateShopping(value) {
           max: 100000,
         }),
         normalizedUnit: assertString(item.normalizedUnit, `Shopping.items[${index}].normalizedUnit`, { optional: true, max: 40 }),
-        estimatedCost: assertNumber(item.estimatedCost, `Shopping.items[${index}].estimatedCost`, { optional: true, min: 0, max: 100000000 }),
+        unitPriceEstimate: assertNumber(item.unitPriceEstimate, `Shopping.items[${index}].unitPriceEstimate`, { optional: true, min: 0, max: 100000000 }),
+        estimatedCost: validateCostEstimate(item.estimatedCost, `Shopping.items[${index}].estimatedCost`),
         actualCost: assertNumber(item.actualCost, `Shopping.items[${index}].actualCost`, { optional: true, min: 0, max: 100000000 }),
         actualQuantity: assertNumber(item.actualQuantity, `Shopping.items[${index}].actualQuantity`, { optional: true, min: 0, max: 100000 }),
         actualUnit: assertString(item.actualUnit, `Shopping.items[${index}].actualUnit`, { optional: true, max: 40 }),
@@ -414,6 +471,61 @@ function validateProgress(value) {
   return value;
 }
 
+function validateGeneratedPlans(value) {
+  if (value == null) return [];
+  if (!Array.isArray(value) || value.length > 100) throw new Error("GeneratedPlans phải là mảng hợp lệ.");
+  return value.map((plan, index) => validatePlanner({ ...plan, planType: plan.planType || "generated" }, `GeneratedPlans[${index}]`));
+}
+
+function validateGoalProfile(value) {
+  if (value == null) return null;
+  if (!isPlainObject(value)) throw new Error("GoalProfile phải là object.");
+  hasOnlyKeys(
+    value,
+    [
+      "profileVersion",
+      "servings",
+      "adults",
+      "children",
+      "targetWeightRangeKg",
+      "lowerSaturatedFat",
+      "lowerSodium",
+      "higherFiber",
+      "higherProtein",
+      "fishRotation",
+      "plantProteinRotation",
+      "fattyLiverFriendlyIndicator",
+      "ldlConsciousIndicator",
+      "disabledGoals",
+      "updatedAt",
+    ],
+    "GoalProfile"
+  );
+  return {
+    profileVersion: assertNumber(value.profileVersion ?? 1, "GoalProfile.profileVersion", { min: 1, max: 20, integer: true }),
+    servings: assertNumber(value.servings ?? 4, "GoalProfile.servings", { min: 1, max: 12, integer: true }),
+    adults: assertNumber(value.adults ?? 2, "GoalProfile.adults", { min: 0, max: 12, integer: true }),
+    children: assertNumber(value.children ?? 2, "GoalProfile.children", { min: 0, max: 12, integer: true }),
+    targetWeightRangeKg: isPlainObject(value.targetWeightRangeKg)
+      ? {
+          min: assertNumber(value.targetWeightRangeKg.min ?? 68, "GoalProfile.targetWeightRangeKg.min", { min: 20, max: 250 }),
+          max: assertNumber(value.targetWeightRangeKg.max ?? 70, "GoalProfile.targetWeightRangeKg.max", { min: 20, max: 250 }),
+          enabled: assertBoolean(value.targetWeightRangeKg.enabled ?? true, "GoalProfile.targetWeightRangeKg.enabled"),
+        }
+      : { min: 68, max: 70, enabled: true },
+    lowerSaturatedFat: assertBoolean(value.lowerSaturatedFat ?? true, "GoalProfile.lowerSaturatedFat"),
+    lowerSodium: assertBoolean(value.lowerSodium ?? true, "GoalProfile.lowerSodium"),
+    higherFiber: assertBoolean(value.higherFiber ?? true, "GoalProfile.higherFiber"),
+    higherProtein: assertBoolean(value.higherProtein ?? false, "GoalProfile.higherProtein"),
+    fishRotation: assertBoolean(value.fishRotation ?? true, "GoalProfile.fishRotation"),
+    plantProteinRotation: assertBoolean(value.plantProteinRotation ?? true, "GoalProfile.plantProteinRotation"),
+    fattyLiverFriendlyIndicator: assertBoolean(value.fattyLiverFriendlyIndicator ?? true, "GoalProfile.fattyLiverFriendlyIndicator"),
+    ldlConsciousIndicator: assertBoolean(value.ldlConsciousIndicator ?? true, "GoalProfile.ldlConsciousIndicator"),
+    disabledGoals: Array.isArray(value.disabledGoals) ? value.disabledGoals.slice(0, 50).map((id) => assertString(id, "GoalProfile.disabledGoals", { max: 80 })) : [],
+    updatedAt: assertString(value.updatedAt, "GoalProfile.updatedAt", { optional: true, max: 40 }) || new Date().toISOString(),
+  };
+}
+
 function migratePayload(payload) {
   const version = payload.dataVersion ?? 1;
   if (!Number.isInteger(version) || version < 1) throw new Error("dataVersion không hợp lệ.");
@@ -433,6 +545,8 @@ export function validateImportPayload(payload) {
   if ("settings" in migrated) clean.settings = validateSettings(migrated.settings);
   if ("favorites" in migrated) clean.favorites = validateFavorites(migrated.favorites);
   if ("planner" in migrated) clean.planner = validatePlanner(migrated.planner);
+  if ("generatedPlans" in migrated) clean.generatedPlans = validateGeneratedPlans(migrated.generatedPlans);
+  if ("goalProfile" in migrated) clean.goalProfile = validateGoalProfile(migrated.goalProfile);
   if ("shopping" in migrated) clean.shopping = validateShopping(migrated.shopping);
   if ("pantry" in migrated) clean.pantry = validatePantry(migrated.pantry);
   if ("inventoryTransactions" in migrated) clean.inventoryTransactions = validateTransactions(migrated.inventoryTransactions);
@@ -511,6 +625,27 @@ export function getPantrySafe(fallback = null) {
 
 export function getInventorySafe(fallback = null) {
   return getPantrySafe(fallback);
+}
+
+export function getGeneratedPlansSafe(fallback = []) {
+  try {
+    return validateGeneratedPlans(get("generatedPlans", fallback) ?? fallback);
+  } catch (err) {
+    console.warn("[storage] Invalid generated plans shape, using fallback.", err);
+    remove("generatedPlans");
+    return fallback;
+  }
+}
+
+export function getGoalProfileSafe(fallback = null) {
+  try {
+    const raw = get("goalProfile", fallback);
+    return raw == null ? fallback : validateGoalProfile(raw);
+  } catch (err) {
+    console.warn("[storage] Invalid goal profile shape, using fallback.", err);
+    remove("goalProfile");
+    return fallback;
+  }
 }
 
 export function getInventoryTransactionsSafe(fallback = []) {

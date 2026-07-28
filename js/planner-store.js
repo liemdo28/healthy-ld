@@ -17,11 +17,21 @@ export function createPlanner(startDate, durationDays) {
   for (let i = 0; i < durationDays; i++) {
     days.push({ date: addDaysISO(startDate, i), breakfast: null, lunch: null, dinner: null, snack: null, lunchNextDay: null });
   }
-  return savePlanner({ startDate, durationDays, days });
+  return savePlanner({ id: `custom-${Date.now()}`, name: "Kế hoạch tự tạo", planType: "customized", isProtected: false, startDate, durationDays, days });
 }
 
 export function loadSamplePlan(sample) {
+  const isProtected = Boolean(sample.isProtected || sample.planType === "canonical-owner");
   const planner = {
+    id: isProtected ? `copy-${sample.id}-${Date.now()}` : sample.id,
+    name: sample.name,
+    planType: isProtected ? "customized" : sample.planType || "curated",
+    isProtected: false,
+    sourcePlanId: sample.id,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    generatedAt: sample.generatedAt || null,
+    generatorVersion: sample.generatorVersion || null,
     startDate: sample.startDate,
     durationDays: sample.durationDays,
     days: sample.days.map((d) => ({

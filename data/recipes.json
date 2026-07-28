@@ -6354,5 +6354,112 @@
     "mealPrepScore": 66,
     "image": "assets/illustrations/fish-cartoon.webp",
     "status": "published"
+  },
+  {
+    "id": "thit-bam-sot-ca-dau-hu-non",
+    "slug": "thit-bam-sot-ca-dau-hu-non",
+    "name": "Thịt bằm sốt cà với đậu hũ non",
+    "description": "Thịt bằm sốt cà với đậu hũ non theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "pork",
+    "cookingMethods": [
+      "xao"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 86500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 407,
+      "proteinG": 31.2,
+      "carbohydratesG": 7.9,
+      "fatG": 27.4,
+      "saturatedFatG": 8.4,
+      "fiberG": 2.1,
+      "sodiumMg": 533
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "thit-heo-xay",
+        "name": "Thịt heo xay",
+        "quantity": 520,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "dau-hu-non",
+        "name": "Đậu hũ non",
+        "quantity": 2,
+        "unit": "hộp"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "ca-chua",
+        "name": "Cà chua",
+        "quantity": 4,
+        "unit": "quả"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 22,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Xào hành tím với thịt bằm đến săn.",
+      "Cho cà chua vào nấu thành sốt mềm.",
+      "Thêm đậu hũ non nhẹ tay để không vỡ nát.",
+      "Nêm vừa, để sốt sệt rồi chia hộp."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 78,
+    "image": "assets/illustrations/pork-cartoon.webp",
+    "status": "published"
   }
 ]
