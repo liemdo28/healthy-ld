@@ -5,7 +5,7 @@
     "semantic_hash": ""
   },
   "data/ingredients.json": {
-    "mtime": 1785229392.5975237,
+    "mtime": 1785242506.8106303,
     "ast_hash": "129c6552078108b12ef617ad9edcc32b",
     "semantic_hash": ""
   },
@@ -15,7 +15,7 @@
     "semantic_hash": ""
   },
   "data/meal-plans.json": {
-    "mtime": 1785229392.612524,
+    "mtime": 1785242506.823816,
     "ast_hash": "5dc08fcfa45070af6206e1c9380ade5b",
     "semantic_hash": ""
   },
@@ -30,7 +30,7 @@
     "semantic_hash": ""
   },
   "data/recipes.json": {
-    "mtime": 1785229392.6005242,
+    "mtime": 1785242506.813784,
     "ast_hash": "137a9f16ca9ce8d37e4cf8b3a1f3a732",
     "semantic_hash": ""
   },
@@ -95,8 +95,8 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1785222641.8028495,
-    "ast_hash": "3409680dfad5165f36e723c9d6e4b1c2",
+    "mtime": 1785242486.3279846,
+    "ast_hash": "f9ab10b0b49d2790764a9ced7766cbea",
     "semantic_hash": ""
   },
   "sw.js": {
@@ -340,7 +340,7 @@
     "semantic_hash": ""
   },
   "data/meal-bundles.json": {
-    "mtime": 1785229392.6095252,
+    "mtime": 1785242506.8208063,
     "ast_hash": "d8298c3bcd94975d42bd5c4f54cf85a0",
     "semantic_hash": ""
   },
