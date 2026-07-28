@@ -3654,5 +3654,2705 @@
     "mealPrepScore": 88,
     "image": "assets/illustrations/pork-cartoon.webp",
     "status": "published"
+  },
+  {
+    "id": "ca-basa-kho-nghe",
+    "slug": "ca-basa-kho-nghe",
+    "name": "Cá basa kho nghệ",
+    "description": "Cá basa kho nghệ theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "fish",
+    "cookingMethods": [
+      "kho"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 47500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 164,
+      "proteinG": 28.8,
+      "carbohydratesG": 3.4,
+      "fatG": 5,
+      "saturatedFatG": 1.6,
+      "fiberG": 0.8,
+      "sodiumMg": 677
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "ca-basa",
+        "name": "Cá basa phi lê",
+        "quantity": 650,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nghe",
+        "name": "Nghệ tươi",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Ướp cá với nghệ, hành tím, nước mắm và tiêu.",
+      "Áp nhẹ cá cho săn mặt.",
+      "Thêm ít nước, kho nhỏ lửa đến khi cá thấm.",
+      "Tắt bếp khi nước kho còn sánh nhẹ."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 82,
+    "image": "assets/illustrations/fish-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ca-dieu-hong-hap-hanh-gung",
+    "slug": "ca-dieu-hong-hap-hanh-gung",
+    "name": "Cá diêu hồng hấp hành gừng",
+    "description": "Cá diêu hồng hấp hành gừng theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "fish",
+    "cookingMethods": [
+      "hap"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 24,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 48000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 184,
+      "proteinG": 34.2,
+      "carbohydratesG": 3.1,
+      "fatG": 3.6,
+      "saturatedFatG": 1.8,
+      "fiberG": 0.6,
+      "sodiumMg": 358
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "ca-dieu-hong",
+        "name": "Cá diêu hồng",
+        "quantity": 700,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "gung",
+        "name": "Gừng",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-la",
+        "name": "Hành lá",
+        "quantity": 50,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Lót gừng dưới đĩa hấp.",
+      "Đặt cá lên trên và hấp đến chín tới.",
+      "Rưới nước tương ít natri.",
+      "Rắc hành lá, đậy nắp thêm 1 phút."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 70,
+    "image": "assets/illustrations/fish-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "tom-xao-dau-que",
+    "slug": "tom-xao-dau-que",
+    "name": "Tôm xào đậu que",
+    "description": "Tôm xào đậu que theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "fish",
+    "cookingMethods": [
+      "xao"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 102000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 224,
+      "proteinG": 38.3,
+      "carbohydratesG": 7.8,
+      "fatG": 5.1,
+      "saturatedFatG": 0.5,
+      "fiberG": 2.8,
+      "sodiumMg": 562
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "tom-the",
+        "name": "Tôm thẻ",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "dau-que",
+        "name": "Đậu que",
+        "quantity": 320,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "toi",
+        "name": "Tỏi",
+        "quantity": 20,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 18,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 20,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Chần nhanh đậu que.",
+      "Xào tỏi với tôm đến săn.",
+      "Cho đậu que vào đảo nhanh.",
+      "Nêm nhẹ và tắt bếp khi tôm vừa chín."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 74,
+    "image": "assets/illustrations/fish-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ca-hoi-ap-chao-gung-chanh",
+    "slug": "ca-hoi-ap-chao-gung-chanh",
+    "name": "Cá hồi áp chảo gừng chanh",
+    "description": "Cá hồi áp chảo gừng chanh theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "fish",
+    "cookingMethods": [
+      "ap-chao"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 174500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 356,
+      "proteinG": 30.7,
+      "carbohydratesG": 2.5,
+      "fatG": 23.3,
+      "saturatedFatG": 4.8,
+      "fiberG": 0.5,
+      "sodiumMg": 289
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "ca-hoi",
+        "name": "Cá hồi phi lê",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "gung",
+        "name": "Gừng",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "chanh",
+        "name": "Chanh",
+        "quantity": 1,
+        "unit": "quả"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 20,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Ướp cá với gừng và nước tương.",
+      "Áp chảo mặt da trước nếu có.",
+      "Lật mặt, hạ lửa đến chín vừa.",
+      "Vắt chanh khi tắt bếp."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 68,
+    "image": "assets/illustrations/fish-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ca-nuc-kho-ca-chua",
+    "slug": "ca-nuc-kho-ca-chua",
+    "name": "Cá nục kho cà chua",
+    "description": "Cá nục kho cà chua theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "fish",
+    "cookingMethods": [
+      "kho"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 48000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 217,
+      "proteinG": 36.7,
+      "carbohydratesG": 4.8,
+      "fatG": 7.2,
+      "saturatedFatG": 1.8,
+      "fiberG": 1.2,
+      "sodiumMg": 809
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "ca-nuc",
+        "name": "Cá nục",
+        "quantity": 700,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "ca-chua",
+        "name": "Cà chua",
+        "quantity": 3,
+        "unit": "quả"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 35,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Áp cá cho săn.",
+      "Xào cà chua và hành tím.",
+      "Cho cá vào kho cùng sốt cà chua.",
+      "Kho nhỏ lửa đến khi cá thấm."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 84,
+    "image": "assets/illustrations/fish-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ga-kho-gung-it-dau",
+    "slug": "ga-kho-gung-it-dau",
+    "name": "Gà kho gừng ít dầu",
+    "description": "Gà kho gừng ít dầu theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "poultry",
+    "cookingMethods": [
+      "kho"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 53500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 318,
+      "proteinG": 34.7,
+      "carbohydratesG": 3.7,
+      "fatG": 15.8,
+      "saturatedFatG": 4.4,
+      "fiberG": 0.4,
+      "sodiumMg": 890
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "dui-ga",
+        "name": "Đùi gà lóc xương",
+        "quantity": 700,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "gung",
+        "name": "Gừng",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 18,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Ướp gà với gừng, hành và gia vị.",
+      "Áp chảo cho săn không thêm nhiều dầu.",
+      "Thêm nước nóng và kho nhỏ lửa.",
+      "Kho đến khi sốt bám nhẹ quanh thịt."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 86,
+    "image": "assets/illustrations/chicken-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "uc-ga-xao-bong-cai",
+    "slug": "uc-ga-xao-bong-cai",
+    "name": "Ức gà xào bông cải",
+    "description": "Ức gà xào bông cải theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "poultry",
+    "cookingMethods": [
+      "xao"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 68500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 290,
+      "proteinG": 43.5,
+      "carbohydratesG": 7.7,
+      "fatG": 9.4,
+      "saturatedFatG": 1.5,
+      "fiberG": 2.4,
+      "sodiumMg": 385
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "uc-ga",
+        "name": "Ức gà",
+        "quantity": 700,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "bong-cai-xanh",
+        "name": "Bông cải xanh",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "toi",
+        "name": "Tỏi",
+        "quantity": 20,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 18,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 25,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Chần bông cải đến xanh giòn.",
+      "Xào ức gà thái lát đến săn.",
+      "Cho bông cải vào đảo nhanh.",
+      "Nêm nhẹ và tắt bếp khi gà chín."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 78,
+    "image": "assets/illustrations/chicken-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ga-ta-ham-bi-do",
+    "slug": "ga-ta-ham-bi-do",
+    "name": "Gà ta hầm bí đỏ",
+    "description": "Gà ta hầm bí đỏ theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "poultry",
+    "cookingMethods": [
+      "ham"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 42,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 85500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 346,
+      "proteinG": 36.6,
+      "carbohydratesG": 7.2,
+      "fatG": 17.6,
+      "saturatedFatG": 5.3,
+      "fiberG": 0.7,
+      "sodiumMg": 562
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "ga-ta",
+        "name": "Gà ta",
+        "quantity": 700,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "bi-do",
+        "name": "Bí đỏ",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "gung",
+        "name": "Gừng",
+        "quantity": 20,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 22,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Chần sơ gà nếu cần.",
+      "Hầm gà với gừng đến mềm.",
+      "Cho bí đỏ vào hầm vừa chín.",
+      "Nêm nhẹ và chia phần canh riêng."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 82,
+    "image": "assets/illustrations/chicken-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ga-sa-ot-ap-chao-nhe",
+    "slug": "ga-sa-ot-ap-chao-nhe",
+    "name": "Gà sả ớt áp chảo nhẹ",
+    "description": "Gà sả ớt áp chảo nhẹ theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "poultry",
+    "cookingMethods": [
+      "ap-chao"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 65000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 269,
+      "proteinG": 41.2,
+      "carbohydratesG": 4.2,
+      "fatG": 9.1,
+      "saturatedFatG": 1.6,
+      "fiberG": 0,
+      "sodiumMg": 594
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "uc-ga",
+        "name": "Ức gà",
+        "quantity": 700,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "sa",
+        "name": "Sả",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "ot",
+        "name": "Ớt",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 18,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 25,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Ướp gà với sả, ớt và nước mắm.",
+      "Áp chảo lửa vừa cho vàng.",
+      "Đậy nắp ngắn để giữ ẩm.",
+      "Cắt lát và để riêng phần hộp trưa."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 80,
+    "image": "assets/illustrations/chicken-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "heo-nac-vai-kho-nam-rom",
+    "slug": "heo-nac-vai-kho-nam-rom",
+    "name": "Heo nạc vai kho nấm rơm",
+    "description": "Heo nạc vai kho nấm rơm theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "pork",
+    "cookingMethods": [
+      "kho"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 100000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 320,
+      "proteinG": 35.5,
+      "carbohydratesG": 4.2,
+      "fatG": 17.3,
+      "saturatedFatG": 6.2,
+      "fiberG": 1.1,
+      "sodiumMg": 685
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "thit-heo-nac-vai",
+        "name": "Thịt heo nạc vai",
+        "quantity": 620,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nam-rom",
+        "name": "Nấm rơm",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Ướp thịt với hành tím và gia vị.",
+      "Kho thịt đến vừa mềm.",
+      "Cho nấm rơm vào sau để không nát.",
+      "Kho sánh nhẹ rồi tắt bếp."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 88,
+    "image": "assets/illustrations/pork-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "suon-non-ham-bi-xanh",
+    "slug": "suon-non-ham-bi-xanh",
+    "name": "Sườn non hầm bí xanh",
+    "description": "Sườn non hầm bí xanh theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "pork",
+    "cookingMethods": [
+      "ham"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 45,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 106000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 492,
+      "proteinG": 30.5,
+      "carbohydratesG": 4.2,
+      "fatG": 39.2,
+      "saturatedFatG": 14.6,
+      "fiberG": 3.2,
+      "sodiumMg": 714
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "suon-non",
+        "name": "Sườn non",
+        "quantity": 650,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "bi-xanh",
+        "name": "Bí xanh",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-la",
+        "name": "Hành lá",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Chần sườn, rửa sạch bọt.",
+      "Hầm sườn đến mềm.",
+      "Cho bí xanh vào nấu vừa chín.",
+      "Nêm nhẹ, thêm hành lá."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 80,
+    "image": "assets/illustrations/pork-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "thit-heo-xay-sot-ca-chua",
+    "slug": "thit-heo-xay-sot-ca-chua",
+    "name": "Thịt heo xay sốt cà chua",
+    "description": "Thịt heo xay sốt cà chua theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "pork",
+    "cookingMethods": [
+      "xao"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 82500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 387,
+      "proteinG": 28.7,
+      "carbohydratesG": 5.4,
+      "fatG": 27.2,
+      "saturatedFatG": 9,
+      "fiberG": 1.4,
+      "sodiumMg": 595
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "thit-heo-xay",
+        "name": "Thịt heo xay",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "ca-chua",
+        "name": "Cà chua",
+        "quantity": 4,
+        "unit": "quả"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Xào hành tím với thịt heo xay.",
+      "Cho cà chua vào nấu thành sốt.",
+      "Nêm nhẹ, nấu đến thịt chín đều.",
+      "Để sốt sệt để dễ đóng hộp."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 76,
+    "image": "assets/illustrations/pork-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "bo-xao-cai-thia",
+    "slug": "bo-xao-cai-thia",
+    "name": "Bò xào cải thìa",
+    "description": "Bò xào cải thìa theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "beef",
+    "cookingMethods": [
+      "xao"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 162000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 318,
+      "proteinG": 33.4,
+      "carbohydratesG": 4.5,
+      "fatG": 17.4,
+      "saturatedFatG": 5.9,
+      "fiberG": 1.2,
+      "sodiumMg": 431
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "thit-bo-than",
+        "name": "Thịt bò thăn",
+        "quantity": 560,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "cai-thia",
+        "name": "Cải thìa",
+        "quantity": 450,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "toi",
+        "name": "Tỏi",
+        "quantity": 20,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 18,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 28,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Ướp bò với nước tương.",
+      "Xào cải thìa nhanh với tỏi.",
+      "Xào bò lửa lớn đến vừa chín.",
+      "Trộn lại và tắt bếp ngay."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 72,
+    "image": "assets/illustrations/beef-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "bap-bo-ham-ca-rot",
+    "slug": "bap-bo-ham-ca-rot",
+    "name": "Bắp bò hầm cà rốt",
+    "description": "Bắp bò hầm cà rốt theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "beef",
+    "cookingMethods": [
+      "ham"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 55,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 159000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 366,
+      "proteinG": 35.6,
+      "carbohydratesG": 9.3,
+      "fatG": 18.1,
+      "saturatedFatG": 8.1,
+      "fiberG": 2.3,
+      "sodiumMg": 634
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "bap-bo",
+        "name": "Bắp bò",
+        "quantity": 650,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "ca-rot",
+        "name": "Cà rốt",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "gung",
+        "name": "Gừng",
+        "quantity": 25,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Chần bắp bò.",
+      "Hầm cùng gừng đến mềm.",
+      "Cho cà rốt vào nấu vừa chín.",
+      "Thái bò và chia phần nước hầm riêng."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 84,
+    "image": "assets/illustrations/beef-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "bo-ap-chao-tieu-xanh",
+    "slug": "bo-ap-chao-tieu-xanh",
+    "name": "Bò áp chảo tiêu xanh",
+    "description": "Bò áp chảo tiêu xanh theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "beef",
+    "cookingMethods": [
+      "ap-chao"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 151000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 304,
+      "proteinG": 31.6,
+      "carbohydratesG": 2.5,
+      "fatG": 17.2,
+      "saturatedFatG": 5.9,
+      "fiberG": 0.5,
+      "sodiumMg": 298
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "thit-bo-than",
+        "name": "Thịt bò thăn",
+        "quantity": 560,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "toi",
+        "name": "Tỏi",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 18,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 22,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Ướp bò với tiêu và nước tương.",
+      "Áp chảo từng mẻ để không ra nước.",
+      "Nghỉ thịt 3 phút.",
+      "Cắt lát và để riêng rau ăn kèm."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 66,
+    "image": "assets/illustrations/beef-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "dau-hu-non-hap-nam-huong",
+    "slug": "dau-hu-non-hap-nam-huong",
+    "name": "Đậu hũ non hấp nấm hương",
+    "description": "Đậu hũ non hấp nấm hương theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "tofu",
+    "cookingMethods": [
+      "hap"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 46000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 151,
+      "proteinG": 11.4,
+      "carbohydratesG": 8.6,
+      "fatG": 8.4,
+      "saturatedFatG": 1.2,
+      "fiberG": 2.6,
+      "sodiumMg": 322
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-hu-non",
+        "name": "Đậu hũ non",
+        "quantity": 3,
+        "unit": "hộp"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nam-huong-tuoi",
+        "name": "Nấm hương tươi",
+        "quantity": 220,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-la",
+        "name": "Hành lá",
+        "quantity": 40,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Cắt đậu hũ non thành miếng lớn.",
+      "Xếp nấm lên trên và hấp nóng.",
+      "Rưới nước tương nóng.",
+      "Rắc hành lá rồi dùng ngay."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 64,
+    "image": "assets/illustrations/tofu-egg-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "dau-hu-xao-gia-do",
+    "slug": "dau-hu-xao-gia-do",
+    "name": "Đậu hũ xào giá đỗ",
+    "description": "Đậu hũ xào giá đỗ theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "tofu",
+    "cookingMethods": [
+      "xao"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 32000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 164,
+      "proteinG": 12.9,
+      "carbohydratesG": 8.8,
+      "fatG": 10.5,
+      "saturatedFatG": 1.2,
+      "fiberG": 3.1,
+      "sodiumMg": 265
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-hu",
+        "name": "Đậu hũ",
+        "quantity": 4,
+        "unit": "miếng"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "gia-do",
+        "name": "Giá đỗ",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-la",
+        "name": "Hành lá",
+        "quantity": 45,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 18,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 25,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Áp chảo đậu hũ cho săn.",
+      "Xào giá đỗ thật nhanh.",
+      "Cho đậu hũ vào đảo với nước tương.",
+      "Rắc hành lá và tắt bếp."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 72,
+    "image": "assets/illustrations/tofu-egg-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "dau-hu-kho-ca-chua",
+    "slug": "dau-hu-kho-ca-chua",
+    "name": "Đậu hũ kho cà chua",
+    "description": "Đậu hũ kho cà chua theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "tofu",
+    "cookingMethods": [
+      "kho"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 36000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 119,
+      "proteinG": 11.3,
+      "carbohydratesG": 7.9,
+      "fatG": 6,
+      "saturatedFatG": 0.8,
+      "fiberG": 2.6,
+      "sodiumMg": 364
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-hu",
+        "name": "Đậu hũ",
+        "quantity": 4,
+        "unit": "miếng"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "ca-chua",
+        "name": "Cà chua",
+        "quantity": 4,
+        "unit": "quả"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 35,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Áp chảo đậu hũ.",
+      "Nấu cà chua thành sốt.",
+      "Cho đậu vào kho nhỏ lửa.",
+      "Tắt bếp khi sốt bám đều."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 84,
+    "image": "assets/illustrations/tofu-egg-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "trung-hap-rau-cu",
+    "slug": "trung-hap-rau-cu",
+    "name": "Trứng hấp rau củ",
+    "description": "Trứng hấp rau củ theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "egg",
+    "cookingMethods": [
+      "hap"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 25500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 136,
+      "proteinG": 11.5,
+      "carbohydratesG": 4.8,
+      "fatG": 8.3,
+      "saturatedFatG": 2.6,
+      "fiberG": 1.1,
+      "sodiumMg": 432
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "trung-ga",
+        "name": "Trứng gà",
+        "quantity": 6,
+        "unit": "quả"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "ca-rot",
+        "name": "Cà rốt",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-la",
+        "name": "Hành lá",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Đánh trứng với nước ấm và gia vị.",
+      "Thêm cà rốt băm và hành lá.",
+      "Hấp lửa nhỏ đến mặt trứng vừa đông.",
+      "Nghỉ 3 phút rồi cắt phần."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 58,
+    "image": "assets/illustrations/tofu-egg-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "trung-kho-nuoc-tuong",
+    "slug": "trung-kho-nuoc-tuong",
+    "name": "Trứng kho nước tương ít natri",
+    "description": "Trứng kho nước tương ít natri theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "egg",
+    "cookingMethods": [
+      "kho"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 34500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 172,
+      "proteinG": 15.3,
+      "carbohydratesG": 3.9,
+      "fatG": 11.1,
+      "saturatedFatG": 3.4,
+      "fiberG": 0.4,
+      "sodiumMg": 508
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "trung-ga",
+        "name": "Trứng gà",
+        "quantity": 8,
+        "unit": "quả"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-tim",
+        "name": "Hành tím",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "gung",
+        "name": "Gừng",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 35,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Luộc trứng và bóc vỏ.",
+      "Phi hành gừng thật nhẹ.",
+      "Kho trứng với nước tương pha loãng.",
+      "Tắt bếp khi trứng thấm màu nhạt."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 78,
+    "image": "assets/illustrations/tofu-egg-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "ca-thu-hap-sa",
+    "slug": "ca-thu-hap-sa",
+    "name": "Cá thu hấp sả",
+    "description": "Cá thu hấp sả theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "fish",
+    "cookingMethods": [
+      "hap"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 86500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 241,
+      "proteinG": 31.9,
+      "carbohydratesG": 5.4,
+      "fatG": 11,
+      "saturatedFatG": 3.1,
+      "fiberG": 0.3,
+      "sodiumMg": 493
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "ca-thu",
+        "name": "Cá thu",
+        "quantity": 620,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "sa",
+        "name": "Sả",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "gung",
+        "name": "Gừng",
+        "quantity": 25,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Lót sả và gừng dưới xửng.",
+      "Đặt cá lên hấp chín tới.",
+      "Rưới nước mắm pha loãng.",
+      "Đậy nắp 1 phút rồi dùng nóng."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 70,
+    "image": "assets/illustrations/fish-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "uc-ga-hap-la-chanh",
+    "slug": "uc-ga-hap-la-chanh",
+    "name": "Ức gà hấp lá chanh",
+    "description": "Ức gà hấp lá chanh theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "poultry",
+    "cookingMethods": [
+      "hap"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 57500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 223,
+      "proteinG": 41,
+      "carbohydratesG": 3.1,
+      "fatG": 4.7,
+      "saturatedFatG": 1.2,
+      "fiberG": 0.7,
+      "sodiumMg": 457
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "uc-ga",
+        "name": "Ức gà",
+        "quantity": 700,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "chanh",
+        "name": "Chanh",
+        "quantity": 1,
+        "unit": "quả"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "gung",
+        "name": "Gừng",
+        "quantity": 25,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 18,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Ướp ức gà với gừng và tiêu.",
+      "Hấp đến khi chín vừa.",
+      "Vắt chanh sau khi tắt bếp.",
+      "Xé hoặc cắt lát để chia hộp."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 72,
+    "image": "assets/illustrations/chicken-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "heo-ap-chao-sa",
+    "slug": "heo-ap-chao-sa",
+    "name": "Heo áp chảo sả",
+    "description": "Heo áp chảo sả theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "pork",
+    "cookingMethods": [
+      "ap-chao"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 94500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 360,
+      "proteinG": 33.8,
+      "carbohydratesG": 5.7,
+      "fatG": 21.7,
+      "saturatedFatG": 6.5,
+      "fiberG": 0.1,
+      "sodiumMg": 605
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "thit-heo-nac-vai",
+        "name": "Thịt heo nạc vai",
+        "quantity": 620,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "sa",
+        "name": "Sả",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "toi",
+        "name": "Tỏi",
+        "quantity": 20,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 18,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 26,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Ướp thịt với sả tỏi.",
+      "Áp chảo từng lát đến vàng.",
+      "Hạ lửa cho thịt chín đều.",
+      "Để nguội nhẹ trước khi đóng hộp."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 74,
+    "image": "assets/illustrations/pork-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "bo-kho-gung-cai-bo-xoi",
+    "slug": "bo-kho-gung-cai-bo-xoi",
+    "name": "Bò kho gừng cải bó xôi",
+    "description": "Bò kho gừng cải bó xôi theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "beef",
+    "cookingMethods": [
+      "kho"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 48,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 162000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 340,
+      "proteinG": 35.6,
+      "carbohydratesG": 5.1,
+      "fatG": 17.5,
+      "saturatedFatG": 7.9,
+      "fiberG": 2.1,
+      "sodiumMg": 434
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "bap-bo",
+        "name": "Bắp bò",
+        "quantity": 620,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "cai-bo-xoi",
+        "name": "Cải bó xôi",
+        "quantity": 320,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "gung",
+        "name": "Gừng",
+        "quantity": 35,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 28,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Kho bắp bò cùng gừng đến mềm.",
+      "Tách phần bò ra nghỉ.",
+      "Trụng cải bó xôi riêng.",
+      "Ăn kèm để giảm cảm giác ngấy."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 78,
+    "image": "assets/illustrations/beef-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "dau-hu-ap-chao-sa",
+    "slug": "dau-hu-ap-chao-sa",
+    "name": "Đậu hũ áp chảo sả",
+    "description": "Đậu hũ áp chảo sả theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "tofu",
+    "cookingMethods": [
+      "ap-chao"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 36500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 152,
+      "proteinG": 10.6,
+      "carbohydratesG": 7.1,
+      "fatG": 10.3,
+      "saturatedFatG": 1.2,
+      "fiberG": 1.3,
+      "sodiumMg": 260
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-hu",
+        "name": "Đậu hũ",
+        "quantity": 4,
+        "unit": "miếng"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "sa",
+        "name": "Sả",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "toi",
+        "name": "Tỏi",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 18,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-tuong-it-natri",
+        "name": "Nước tương ít natri",
+        "quantity": 25,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Thấm khô đậu hũ.",
+      "Áp chảo đến vàng.",
+      "Phi sả tỏi với ít dầu.",
+      "Áo sả lên đậu và tắt bếp."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 80,
+    "image": "assets/illustrations/tofu-egg-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "trung-chien-rau-ngot-it-dau",
+    "slug": "trung-chien-rau-ngot-it-dau",
+    "name": "Trứng rau ngót áp chảo ít dầu",
+    "description": "Trứng rau ngót áp chảo ít dầu theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "egg",
+    "cookingMethods": [
+      "ap-chao"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 28000,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 164,
+      "proteinG": 13.5,
+      "carbohydratesG": 3.7,
+      "fatG": 11.4,
+      "saturatedFatG": 2.8,
+      "fiberG": 1.3,
+      "sodiumMg": 363
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "trung-ga",
+        "name": "Trứng gà",
+        "quantity": 6,
+        "unit": "quả"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "rau-ngot",
+        "name": "Rau ngót",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-la",
+        "name": "Hành lá",
+        "quantity": 25,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "dau-canola",
+        "name": "Dầu canola",
+        "quantity": 12,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 12,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Băm rau ngót thật nhỏ.",
+      "Đánh trứng với rau và gia vị.",
+      "Áp chảo lớp mỏng ít dầu.",
+      "Cắt miếng và để riêng canh."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 60,
+    "image": "assets/illustrations/tofu-egg-cartoon.webp",
+    "status": "published"
+  },
+  {
+    "id": "tom-hap-gung-hanh",
+    "slug": "tom-hap-gung-hanh",
+    "name": "Tôm hấp gừng hành",
+    "description": "Tôm hấp gừng hành theo phong cách bữa cơm gia đình, nêm vừa và có thể chia hộp trưa.",
+    "category": "fish",
+    "cookingMethods": [
+      "hap"
+    ],
+    "baseServings": 4,
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "difficulty": "easy",
+    "estimatedCost": {
+      "amount": 101500,
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "nutritionEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 174,
+      "proteinG": 39.8,
+      "carbohydratesG": 2.9,
+      "fatG": 0.6,
+      "saturatedFatG": 0.2,
+      "fiberG": 0.5,
+      "sodiumMg": 534
+    },
+    "ingredients": [
+      {
+        "scalable": true,
+        "ingredientId": "tom-the",
+        "name": "Tôm thẻ",
+        "quantity": 650,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "gung",
+        "name": "Gừng",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "hanh-la",
+        "name": "Hành lá",
+        "quantity": 45,
+        "unit": "g"
+      }
+    ],
+    "seasonings": [
+      {
+        "scalable": true,
+        "ingredientId": "nuoc-mam",
+        "name": "Nước mắm",
+        "quantity": 18,
+        "unit": "ml"
+      },
+      {
+        "scalable": true,
+        "ingredientId": "tieu",
+        "name": "Tiêu",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Xếp gừng dưới đĩa.",
+      "Hấp tôm đến vừa chuyển màu.",
+      "Rắc hành lá và đậy nắp 1 phút.",
+      "Để nguội nhanh nếu làm hộp trưa."
+    ],
+    "storage": {
+      "method": "Để nguội dưới 2 giờ, chia hộp kín và cất ngăn mát.",
+      "durationDays": 2
+    },
+    "reheating": {
+      "method": "Hâm bằng chảo hoặc lò vi sóng đến nóng đều.",
+      "temperatureGuidance": "Nóng đều, bốc hơi nhẹ; dùng ngay sau khi hâm.",
+      "maxReheats": 1,
+      "containerRecommendation": "Hộp thủy tinh hoặc hộp chịu nhiệt."
+    },
+    "freezing": {
+      "freezable": false,
+      "instructions": "Không ưu tiên cấp đông món này.",
+      "thawing": ""
+    },
+    "substitutions": [],
+    "healthTags": [
+      "giau-protein",
+      "it-beo-bao-hoa"
+    ],
+    "mealPrepTags": [
+      "hop-com"
+    ],
+    "mealPrepScore": 66,
+    "image": "assets/illustrations/fish-cartoon.webp",
+    "status": "published"
   }
 ]

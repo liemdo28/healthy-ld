@@ -1,8 +1,10 @@
+import { applyPantryDeductionToShopping } from "./domain/pantry-engine.js";
+
 // Data loading, search, filter, sort and scaling logic — pure functions
 // wherever possible so they can be unit tested without a DOM/fetch.
 
 const cache = new Map();
-const DATA_VERSION = "v5";
+const DATA_VERSION = "v6";
 export const VALID_PLANNER_SLOT_KEYS = ["breakfast", "lunch", "dinner", "snack", "lunchNextDay"];
 
 async function loadJSON(path) {
@@ -461,6 +463,30 @@ export function buildShoppingItemsFromPlanner(planner, recipes, mealBundles = []
   return aggregateShoppingItems(raw);
 }
 
+export function buildPantryAwareShoppingItems(planner, recipes, ingredients, mealBundles = [], sauces = [], broths = [], pantry = [], options = {}) {
+  const generated = buildShoppingItemsFromPlanner(planner, recipes, mealBundles, sauces, broths);
+  const pantryMode = options.pantryMode || "auto";
+  const base = generated.map((item) => {
+    const ingredient = getIngredientById(ingredients, item.ingredientId);
+    return { ...item, category: item.category || shoppingCategoryForIngredient(ingredient) };
+  });
+  if (pantryMode === "ignore") {
+    return base.map((item) => ({
+      ...item,
+      requiredQuantity: item.quantity,
+      availablePantryQuantity: 0,
+      deductedQuantity: 0,
+      finalPurchaseQuantity: item.quantity,
+      normalizedUnit: item.unit,
+      pantryDeductionNote: "Đang bỏ qua pantry cho lần mua này.",
+    }));
+  }
+  return applyPantryDeductionToShopping(base, pantry, ingredients, { now: options.now || todayISO() }).map((item) => ({
+    ...item,
+    finalPurchaseQuantity: item.manuallyOwned || item.excluded ? 0 : item.finalPurchaseQuantity,
+  }));
+}
+
 // ---------------------------------------------------------------------------
 // Lookups
 // ---------------------------------------------------------------------------
@@ -504,7 +530,7 @@ export function formatDateVi(dateStr) {
 
 export function pantryStatus(item) {
   if (item.quantity <= 0) return "het";
-  if (item.quantity <= item.minStock) return "sap-het";
+  if (item.quantity <= (item.minStock ?? item.minimumStock ?? 0)) return "sap-het";
   return "du";
 }
 

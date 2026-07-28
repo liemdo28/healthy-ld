@@ -50,9 +50,9 @@ function assertNoDuplicateIngredients(items, label) {
   }
 }
 
-assert.ok(ingredients.length >= 45, "Expected at least 45 ingredients");
+assert.ok(ingredients.length >= 55, "Expected at least 55 ingredients");
 assertUniqueIds(ingredients, "Ingredient");
-assert.ok(recipes.length >= 24, "Expected at least 24 recipes");
+assert.ok(recipes.length >= 60, "Expected at least 60 recipes");
 assertUniqueIds(recipes, "Recipe");
 assert.equal(recipeSlugs.size, recipes.length, "Recipe slugs must be unique");
 assertUniqueIds(sauces, "Sauce");
@@ -114,7 +114,7 @@ function validateComponent(bundle, key) {
   }
 }
 
-assert.ok(mealBundles.length >= 14, "Expected at least 14 meal bundles for the 7-day dinner/lunch workflow");
+assert.ok(mealBundles.length >= 50, "Expected at least 50 meal bundles for daily-use workflows");
 assert.equal(mealBundleIds.size, mealBundles.length, "Meal bundle ids must be unique");
 for (const bundle of mealBundles) {
   assert.ok(bundle.id && bundle.name, "Meal bundle needs id/name");
@@ -145,6 +145,10 @@ for (const broth of broths) {
   for (const item of broth.batchRecipe || []) assert.ok(ingredientIds.has(item.ingredientId), `${broth.id} references missing ingredient ${item.ingredientId}`);
 }
 
+for (const item of data["data/pantry.json"].items || []) {
+  assert.ok(ingredientIds.has(item.ingredientId || item.id), `Pantry references missing ingredient ${item.ingredientId || item.id}`);
+}
+
 for (const plan of data["data/meal-plans.json"].plans) {
   assert.equal(plan.days.length, plan.durationDays, `${plan.id} day count must match duration`);
   assert.equal(plan.days[0].date, plan.startDate, `${plan.id} first day must equal startDate`);
@@ -161,6 +165,12 @@ for (const plan of data["data/meal-plans.json"].plans) {
     }
   }
 }
+
+const plan30 = data["data/meal-plans.json"].plans.find((plan) => plan.id === "mau-30-ngay");
+assert.ok(plan30, "Expected a 30-day sample menu");
+assert.equal(plan30.days.length, 30, "30-day plan must contain 30 days");
+const plan30Bundles = new Set(plan30.days.flatMap((day) => [day.dinner?.mealBundleId, day.lunchNextDay?.mealBundleId].filter(Boolean)));
+assert.ok(plan30Bundles.size >= 50, "30-day plan should use at least 50 distinct meal bundles");
 
 console.log(
   `Validated ${jsonFiles.length} JSON files, ${ingredients.length} ingredients, ${recipes.length} recipes and ${mealBundles.length} meal bundles.`

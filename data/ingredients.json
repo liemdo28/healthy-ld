@@ -2428,5 +2428,354 @@
         "grams": 1000
       }
     }
+  },
+  {
+    "id": "dau-me",
+    "name": "Dầu mè",
+    "group": "pantry-sauce",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 90000,
+      "unit": "chai-250ml",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Đậy kín, để nơi khô mát.",
+    "shelfLifeDays": 180,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [
+      "kiem-soat-can-nang"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Đóng kín sau khi dùng.",
+      "Kiểm tra mùi và màu trước khi dùng lâu ngày."
+    ],
+    "substitutions": [],
+    "allergens": [],
+    "unitConversions": {
+      "bottle": {
+        "ml": 250,
+        "grams": 250,
+        "aliases": [
+          "chai"
+        ]
+      },
+      "tablespoon": {
+        "ml": 15,
+        "grams": 15
+      }
+    },
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 884,
+      "proteinG": 0,
+      "carbohydratesG": 0,
+      "fatG": 100,
+      "saturatedFatG": 14,
+      "fiberG": 0,
+      "sodiumMg": 5
+    }
+  },
+  {
+    "id": "giam-tao",
+    "name": "Giấm táo",
+    "group": "pantry-sauce",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 65000,
+      "unit": "chai-500ml",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Đậy kín, để nơi khô mát.",
+    "shelfLifeDays": 180,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [
+      "kiem-soat-can-nang"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Đóng kín sau khi dùng.",
+      "Kiểm tra mùi và màu trước khi dùng lâu ngày."
+    ],
+    "substitutions": [],
+    "allergens": [],
+    "unitConversions": {
+      "bottle": {
+        "ml": 500,
+        "grams": 500,
+        "aliases": [
+          "chai"
+        ]
+      },
+      "tablespoon": {
+        "ml": 15,
+        "grams": 15
+      }
+    },
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 25,
+      "proteinG": 0,
+      "carbohydratesG": 0,
+      "fatG": 0,
+      "saturatedFatG": 0,
+      "fiberG": 0,
+      "sodiumMg": 5
+    }
+  },
+  {
+    "id": "muoi",
+    "name": "Muối",
+    "group": "pantry-sauce",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 12000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Đậy kín, để nơi khô mát.",
+    "shelfLifeDays": 180,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [
+      "kiem-soat-can-nang"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Đóng kín sau khi dùng.",
+      "Kiểm tra mùi và màu trước khi dùng lâu ngày."
+    ],
+    "substitutions": [],
+    "allergens": [],
+    "unitConversions": {
+      "g": {
+        "grams": 1
+      },
+      "kg": {
+        "grams": 1000
+      },
+      "teaspoon": {
+        "grams": 5
+      }
+    },
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 25,
+      "proteinG": 0,
+      "carbohydratesG": 0,
+      "fatG": 0,
+      "saturatedFatG": 0,
+      "fiberG": 0,
+      "sodiumMg": 38758
+    }
+  },
+  {
+    "id": "paprika",
+    "name": "Paprika",
+    "group": "herb-spice",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 70000,
+      "unit": "goi-100g",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Đậy kín, để nơi khô mát.",
+    "shelfLifeDays": 180,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [
+      "kiem-soat-can-nang"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Đóng kín sau khi dùng.",
+      "Kiểm tra mùi và màu trước khi dùng lâu ngày."
+    ],
+    "substitutions": [],
+    "allergens": [],
+    "unitConversions": {
+      "g": {
+        "grams": 1
+      },
+      "package": {
+        "grams": 100,
+        "aliases": [
+          "gói",
+          "goi"
+        ]
+      },
+      "teaspoon": {
+        "grams": 3
+      }
+    },
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 25,
+      "proteinG": 0,
+      "carbohydratesG": 0,
+      "fatG": 0,
+      "saturatedFatG": 0,
+      "fiberG": 0,
+      "sodiumMg": 5
+    }
+  },
+  {
+    "id": "me-rang",
+    "name": "Mè rang",
+    "group": "herb-spice",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 45000,
+      "unit": "goi-100g",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Đậy kín, để nơi khô mát.",
+    "shelfLifeDays": 180,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [
+      "kiem-soat-can-nang"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Đóng kín sau khi dùng.",
+      "Kiểm tra mùi và màu trước khi dùng lâu ngày."
+    ],
+    "substitutions": [],
+    "allergens": [],
+    "unitConversions": {
+      "g": {
+        "grams": 1
+      },
+      "package": {
+        "grams": 100,
+        "aliases": [
+          "gói",
+          "goi"
+        ]
+      },
+      "teaspoon": {
+        "grams": 3
+      }
+    },
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 573,
+      "proteinG": 17,
+      "carbohydratesG": 0,
+      "fatG": 50,
+      "saturatedFatG": 0,
+      "fiberG": 12,
+      "sodiumMg": 5
+    }
+  },
+  {
+    "id": "nam-huong-kho",
+    "name": "Nấm hương khô",
+    "group": "vegetable",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 180000,
+      "unit": "kg",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Đậy kín, để nơi khô mát.",
+    "shelfLifeDays": 180,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [
+      "kiem-soat-can-nang"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Đóng kín sau khi dùng.",
+      "Kiểm tra mùi và màu trước khi dùng lâu ngày."
+    ],
+    "substitutions": [],
+    "allergens": [],
+    "unitConversions": {
+      "g": {
+        "grams": 1
+      },
+      "kg": {
+        "grams": 1000
+      }
+    },
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 25,
+      "proteinG": 3,
+      "carbohydratesG": 7,
+      "fatG": 0,
+      "saturatedFatG": 0,
+      "fiberG": 3,
+      "sodiumMg": 5
+    }
+  },
+  {
+    "id": "chat-tao-ngot-monk-fruit",
+    "name": "Chất tạo ngọt monk fruit",
+    "group": "pantry-sauce",
+    "season": "quanh-nam",
+    "priceRef": {
+      "amount": 150000,
+      "unit": "goi-200g",
+      "currency": "VND",
+      "isEstimate": true
+    },
+    "availability": "sieu-thi",
+    "storage": "Đậy kín, để nơi khô mát.",
+    "shelfLifeDays": 180,
+    "freezable": false,
+    "substitutes": [],
+    "healthTags": [
+      "kiem-soat-can-nang"
+    ],
+    "aliases": [],
+    "storageTips": [
+      "Đóng kín sau khi dùng.",
+      "Kiểm tra mùi và màu trước khi dùng lâu ngày."
+    ],
+    "substitutions": [],
+    "allergens": [],
+    "unitConversions": {
+      "g": {
+        "grams": 1
+      },
+      "package": {
+        "grams": 200,
+        "aliases": [
+          "gói",
+          "goi"
+        ]
+      },
+      "teaspoon": {
+        "grams": 4
+      }
+    },
+    "nutritionPer100gEstimate": {
+      "isEstimate": true,
+      "caloriesKcal": 25,
+      "proteinG": 0,
+      "carbohydratesG": 100,
+      "fatG": 0,
+      "saturatedFatG": 0,
+      "fiberG": 0,
+      "sodiumMg": 5
+    }
   }
 ]

@@ -24,6 +24,8 @@ const ICONS = {
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
   cart: '<circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6L23 6H6"/>',
   box: '<path d="m21 8-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',
+  pot: '<path d="M6 10h12v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-8Z"/><path d="M4 10h16M9 6c0-2 6-2 6 0M8 3v2M16 3v2"/>',
+  chart: '<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/>',
   leaf: '<path d="M11 20A7 7 0 0 1 4 13c0-5 6-11 15-13-2 9-8 15-13 15h-.5"/>',
   activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/>',

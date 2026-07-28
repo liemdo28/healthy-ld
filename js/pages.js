@@ -17,7 +17,7 @@ import {
   totalMinutes,
   formatDateVi,
   todayISO,
-  buildShoppingItemsFromPlanner,
+  buildPantryAwareShoppingItems,
   mealSlotStatus,
   resolveMealSlot,
   recipeIdsForBundle,
@@ -30,6 +30,8 @@ import {
   pantryStatus,
 } from "./data-service.js";
 import { get, set, exportAll, importAll, clearAll } from "./storage.js";
+import { createTransaction, findExpiringItems, findLowStockItems, mergeInventory, normalizeInventoryItem, prepareBatch } from "./domain/pantry-engine.js";
+import { estimateWeeklyNutrition } from "./domain/nutrition-engine.js";
 import { createPlanner, getPlanner, loadSamplePlan, setSlot, clearSlot } from "./planner-store.js";
 import { isFavorite, toggleFavorite } from "./favorites.js";
 import { icon, formatVnd, toast, confirmDialog, getSettings, saveSettings, escapeHtml } from "./ui.js";
@@ -359,25 +361,103 @@ async function renderPlanner() {
 }
 
 async function renderShopping() {
-  const [recipes, ingredients, mealBundleData, sauceData, brothData] = await Promise.all([
+  const [recipes, ingredients, pantrySeed, mealBundleData, sauceData, brothData] = await Promise.all([
     loadRecipes(),
     loadIngredients(),
+    loadPantrySeed(),
     loadMealBundles(),
     loadSauces(),
     loadBroths(),
   ]);
   const planner = getPlanner();
   const saved = get("shopping", null);
-  const items = planner ? buildShoppingItemsFromPlanner(planner, recipes, mealBundleData.bundles || [], sauceData.sauces || [], brothData.broths || []) : [];
-  const checked = new Set((saved?.items || []).filter((item) => item.checked).map((item) => `${item.ingredientId || item.name}__${item.unit}`));
-  const enriched = items.map((item) => {
-    const ingredient = getIngredientById(ingredients, item.ingredientId);
-    const key = `${item.ingredientId || item.name}__${item.unit}`;
-    return { ...item, key, checked: checked.has(key), category: item.category || shoppingCategoryForIngredient(ingredient) };
-  });
+  let pantry = get("pantry", null) || pantrySeed.items;
+  let pantryMode = saved?.pantryMode || "auto";
+  let enriched = [];
+
+  function rebuildItems() {
+    const items = planner
+      ? buildPantryAwareShoppingItems(
+          planner,
+          recipes,
+          ingredients,
+          mealBundleData.bundles || [],
+          sauceData.sauces || [],
+          brothData.broths || [],
+          pantry,
+          { pantryMode }
+        )
+      : [];
+    const savedByKey = new Map((saved?.items || []).map((item) => [`${item.ingredientId || item.name}__${item.unit}`, item]));
+    enriched = items.map((item) => {
+      const previous = savedByKey.get(`${item.ingredientId || item.name}__${item.unit}`) || {};
+      const ingredient = getIngredientById(ingredients, item.ingredientId);
+      const key = `${item.ingredientId || item.name}__${item.unit}`;
+      const manuallyOwned = Boolean(previous.manuallyOwned);
+      const excluded = Boolean(previous.excluded);
+      const finalPurchaseQuantity = manuallyOwned || excluded ? 0 : item.finalPurchaseQuantity;
+      return {
+        ...item,
+        key,
+        checked: Boolean(previous.checked),
+        manuallyOwned,
+        excluded,
+        finalPurchaseQuantity,
+        actualQuantity: previous.actualQuantity,
+        actualUnit: previous.actualUnit,
+        actualCost: previous.actualCost,
+        category: item.category || shoppingCategoryForIngredient(ingredient),
+      };
+    });
+  }
+
+  function itemForStorage({ key: _key, ...item }) {
+    return item;
+  }
+
+  function purchaseAdditions() {
+    return enriched
+      .filter((item) => item.checked && !item.excluded && (item.actualQuantity ?? item.finalPurchaseQuantity ?? item.quantity) > 0)
+      .map((item) => {
+        const ingredient = getIngredientById(ingredients, item.ingredientId);
+        const quantity = item.actualQuantity ?? item.finalPurchaseQuantity ?? item.quantity;
+        const unit = item.actualUnit || item.normalizedUnit || item.unit;
+        return {
+          id: `${item.ingredientId}-${todayISO()}-${unit}`,
+          ingredientId: item.ingredientId,
+          displayName: item.name,
+          name: item.name,
+          quantity,
+          unit,
+          storageLocation: ingredient?.group === "vegetable" || ingredient?.group === "fish" || ingredient?.group === "poultry" || ingredient?.group === "pork" || ingredient?.group === "beef" ? "refrigerator" : "pantry",
+          purchaseDate: todayISO(),
+          minimumStock: 0,
+          preferredStock: quantity,
+          notes: "Nhập từ danh sách mua sắm",
+        };
+      });
+  }
+
+  function purchaseTransactions(additions) {
+    return additions.map((item) =>
+      createTransaction({
+        type: "purchase",
+        ingredientId: item.ingredientId,
+        pantryItemId: item.id,
+        quantity: item.quantity,
+        unit: item.unit,
+        normalizedQuantity: item.quantity,
+        sourceType: "shopping",
+        sourceId: "current-planner",
+        notes: "Hoàn tất mua và nhập pantry",
+      })
+    );
+  }
+
+  rebuildItems();
 
   function save() {
-    set("shopping", { updatedAt: new Date().toISOString(), items: enriched.map(({ key: _key, ...item }) => item) });
+    set("shopping", { updatedAt: new Date().toISOString(), pantryMode, items: enriched.map(itemForStorage) });
   }
 
   function render() {
@@ -385,10 +465,12 @@ async function renderShopping() {
       .map((category) => [category, enriched.filter((item) => item.category === category)])
       .filter(([, group]) => group.length);
     el("shopping-region").innerHTML = `
-      <div class="page-header"><div><h1 class="page-header__title">Danh sách mua sắm</h1><p class="page-header__subtitle">${enriched.length} món từ kế hoạch hiện tại.</p></div></div>
+      <div class="page-header"><div><h1 class="page-header__title">Danh sách mua sắm</h1><p class="page-header__subtitle">${enriched.length} món từ kế hoạch hiện tại, đã đối chiếu pantry.</p></div></div>
       <div class="card shopping-toolbar">
+        <label class="field field--inline"><span>Pantry</span><select class="select" data-pantry-mode aria-label="Chế độ pantry"><option value="auto">Tự trừ tồn kho</option><option value="review">Xem lại trước khi mua</option><option value="ignore">Bỏ qua pantry</option></select></label>
         <button class="btn btn--outline" type="button" data-copy>${icon("copy")}Copy</button>
         <button class="btn btn--outline" type="button" data-print>${icon("print")}In</button>
+        <button class="btn btn--primary" type="button" data-stock-in>${icon("box")}Nhập hàng vào pantry</button>
         <a class="btn btn--primary" href="planner.html">${icon("calendar")}Sửa kế hoạch</a>
       </div>
       ${
@@ -401,15 +483,20 @@ async function renderShopping() {
                     .map(
                       (item) => `<label class="shopping-item ${item.checked ? "is-checked" : ""}">
                         <input type="checkbox" ${item.checked ? "checked" : ""} data-check="${item.key}">
-                        <span class="shopping-item__name">${escapeHtml(item.name)}</span>
-                        <span class="shopping-item__qty">${formatQuantity(item.quantity)} ${escapeHtml(item.unit)}</span>
+                        <span class="shopping-item__name">${escapeHtml(item.name)}<small>${escapeHtml(item.pantryDeductionNote || "")}</small></span>
+                        <span class="shopping-item__qty">
+                          cần ${formatQuantity(item.requiredQuantity ?? item.quantity)} ${escapeHtml(item.normalizedUnit || item.unit)}
+                          · mua ${formatQuantity(item.finalPurchaseQuantity ?? item.quantity)} ${escapeHtml(item.normalizedUnit || item.unit)}
+                          ${item.estimatedCost?.amount ? `· ${formatVnd(item.estimatedCost.amount)}` : ""}
+                        </span>
+                        <button class="btn btn--outline btn--sm" type="button" data-owned="${item.key}">${item.manuallyOwned ? "Đã có sẵn" : "Tôi có rồi"}</button>
                       </label>`
                     )
                     .join("")}
                 </section>`
               )
               .join("")}
-              <div class="shopping-summary"><span>Còn cần mua</span><span>${enriched.filter((item) => !item.checked).length}</span></div>
+              <div class="shopping-summary"><span>Còn cần mua</span><span>${enriched.filter((item) => !item.checked && !item.excluded && (item.finalPurchaseQuantity ?? item.quantity) > 0).length} · ${formatVnd(enriched.reduce((sum, item) => sum + (item.checked || item.excluded ? 0 : item.estimatedCost?.amount || 0), 0))}</span></div>
             </div>`
           : `<div class="state-block"><span class="state-block__icon">${icon("cart")}</span><p class="state-block__title">Chưa có danh sách</p><p>Tạo kế hoạch bữa ăn trước để sinh danh sách mua sắm.</p></div>`
       }`;
@@ -421,10 +508,48 @@ async function renderShopping() {
         render();
       });
     });
+    const mode = el("shopping-region").querySelector("[data-pantry-mode]");
+    if (mode) {
+      mode.value = pantryMode;
+      mode.addEventListener("change", () => {
+        pantryMode = mode.value;
+        rebuildItems();
+        save();
+        render();
+      });
+    }
+    el("shopping-region").querySelectorAll("[data-owned]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = enriched.find((candidate) => candidate.key === button.dataset.owned);
+        item.manuallyOwned = !item.manuallyOwned;
+        item.finalPurchaseQuantity = item.manuallyOwned ? 0 : item.quantity;
+        save();
+        render();
+      });
+    });
     el("shopping-region").querySelector("[data-copy]")?.addEventListener("click", async () => {
-      const text = enriched.map((item) => `- ${item.name}: ${formatQuantity(item.quantity)} ${item.unit}`).join("\n");
+      const text = enriched
+        .filter((item) => !item.excluded && (item.finalPurchaseQuantity ?? item.quantity) > 0)
+        .map((item) => `- ${item.name}: ${formatQuantity(item.finalPurchaseQuantity ?? item.quantity)} ${item.normalizedUnit || item.unit}`)
+        .join("\n");
       await navigator.clipboard.writeText(text);
       toast("Đã copy danh sách mua sắm", "success");
+    });
+    el("shopping-region").querySelector("[data-stock-in]")?.addEventListener("click", async () => {
+      const additions = purchaseAdditions();
+      if (!additions.length) {
+        toast("Chưa có món đã tick để nhập pantry.", "warning");
+        return;
+      }
+      if (await confirmDialog({ title: "Nhập hàng vào pantry?", message: `Sẽ cộng ${additions.length} món đã tick vào tồn kho gia đình.` })) {
+        pantry = mergeInventory(pantry, additions, ingredients);
+        set("pantry", pantry);
+        set("inventoryTransactions", [...(get("inventoryTransactions", []) || []), ...purchaseTransactions(additions)]);
+        toast("Đã cập nhật pantry từ danh sách mua sắm", "success");
+        rebuildItems();
+        save();
+        render();
+      }
     });
     el("shopping-region").querySelector("[data-print]")?.addEventListener("click", () => window.print());
   }
@@ -434,38 +559,71 @@ async function renderShopping() {
 }
 
 async function renderPantry() {
-  const seed = await loadPantrySeed();
+  const [seed, ingredients, sauceData, brothData] = await Promise.all([loadPantrySeed(), loadIngredients(), loadSauces(), loadBroths()]);
   let pantry = get("pantry", null) || seed.items;
+  let sauceBatches = get("sauceBatches", []);
+  let brothBatches = get("brothBatches", []);
 
   function saveAndRender() {
     set("pantry", pantry);
+    set("sauceBatches", sauceBatches);
+    set("brothBatches", brothBatches);
     render();
   }
 
   function render() {
+    const normalized = pantry.map((item) => normalizeInventoryItem(item, ingredients, todayISO()));
+    const expiring = findExpiringItems(pantry, ingredients, todayISO(), 5).slice(0, 6);
+    const lowStock = findLowStockItems(pantry, ingredients).slice(0, 6);
     el("pantry-region").innerHTML = `
-      <div class="page-header"><div><h1 class="page-header__title">Pantry</h1><p class="page-header__subtitle">Theo dõi tồn kho gia vị và nguyên liệu nền.</p></div></div>
+      <div class="page-header"><div><h1 class="page-header__title">Pantry</h1><p class="page-header__subtitle">Theo dõi tồn kho gia đình, lô sốt, nước dùng và hạn dùng.</p></div></div>
       <div class="card shopping-toolbar">
         <button class="btn btn--outline" type="button" data-reset>${icon("x")}Khôi phục mặc định</button>
       </div>
+      <div class="kitchen-command-grid u-mb-4">
+        <article class="card kitchen-command-card"><div class="kitchen-command-card__icon">${icon("box")}</div><div><p class="text-xs text-muted">Tồn kho</p><strong class="kitchen-command-card__value">${normalized.length}</strong><p class="text-sm text-muted">món đang theo dõi</p></div></article>
+        <article class="card kitchen-command-card"><div class="kitchen-command-card__icon">${icon("alert")}</div><div><p class="text-xs text-muted">Sắp hết</p><strong class="kitchen-command-card__value">${lowStock.length}</strong><p class="text-sm text-muted">cần bổ sung</p></div></article>
+        <article class="card kitchen-command-card"><div class="kitchen-command-card__icon">${icon("clock")}</div><div><p class="text-xs text-muted">Sắp hết hạn</p><strong class="kitchen-command-card__value">${expiring.length}</strong><p class="text-sm text-muted">trong 5 ngày</p></div></article>
+        <article class="card kitchen-command-card"><div class="kitchen-command-card__icon">${icon("pot")}</div><div><p class="text-xs text-muted">Batch</p><strong class="kitchen-command-card__value">${sauceBatches.length + brothBatches.length}</strong><p class="text-sm text-muted">sốt / nước dùng</p></div></article>
+      </div>
       <div class="card pantry-table-wrap">
         <table class="pantry-table">
-          <thead><tr><th>Tên</th><th>Số lượng</th><th>Tối thiểu</th><th>Trạng thái</th><th>Bảo quản</th></tr></thead>
+          <thead><tr><th>Tên</th><th>Số lượng</th><th>Tối thiểu</th><th>Hạn dùng</th><th>Trạng thái</th><th>Bảo quản</th></tr></thead>
           <tbody>
-            ${pantry
+            ${normalized
               .map((item) => {
                 const status = pantryStatus(item);
                 return `<tr>
-                  <td><strong>${escapeHtml(item.name)}</strong></td>
+                  <td><strong>${escapeHtml(item.displayName || item.name)}</strong><small>${escapeHtml(item.normalizedQuantity)} ${escapeHtml(item.normalizedUnit)}</small></td>
                   <td><input class="input input--quantity" type="number" min="0" value="${item.quantity}" data-qty="${item.id}" aria-label="Số lượng ${escapeHtml(item.name)}"> ${escapeHtml(item.unit)}</td>
-                  <td>${item.minStock} ${escapeHtml(item.unit)}</td>
+                  <td>${item.minimumStock} ${escapeHtml(item.normalizedUnit)}</td>
+                  <td>${item.expiryDate ? escapeHtml(item.expiryDate) : "Chưa có"}</td>
                   <td><span class="pantry-status-dot badge badge--${status === "du" ? "success" : status === "sap-het" ? "warning" : "danger"}">${escapeHtml(PANTRY_STATUS_LABELS[status])}</span></td>
-                  <td>${escapeHtml(item.storage)}</td>
+                  <td>${escapeHtml(item.storageLocation || item.storage)}</td>
                 </tr>`;
               })
               .join("")}
           </tbody>
         </table>
+      </div>
+      <div class="grid grid--cards u-mt-4">
+        <section class="card">
+          <h2>Sắp hết hạn</h2>
+          ${expiring.length ? `<ul>${expiring.map((item) => `<li>${escapeHtml(item.displayName)} · ${escapeHtml(item.expiryDate)}</li>`).join("")}</ul>` : `<p class="text-sm text-muted">Không có món nào cần xử lý gấp.</p>`}
+        </section>
+        <section class="card">
+          <h2>Lô sốt / nước dùng</h2>
+          <div class="shopping-toolbar">
+            <button class="btn btn--outline btn--sm" type="button" data-make-sauce>${icon("plus")}Batch sốt</button>
+            <button class="btn btn--outline btn--sm" type="button" data-make-broth>${icon("plus")}Batch nước dùng</button>
+          </div>
+          <ul class="u-mt-3">
+            ${[...sauceBatches.map((batch) => ({ ...batch, label: sauceData.sauces.find((s) => s.id === batch.sauceId)?.name || batch.sauceId })), ...brothBatches.map((batch) => ({ ...batch, label: brothData.broths.find((b) => b.id === batch.brothId)?.name || batch.brothId }))]
+              .slice(0, 8)
+              .map((batch) => `<li>${escapeHtml(batch.label)} · còn ${escapeHtml(String(batch.remainingQuantity))} ${escapeHtml(batch.unit)} · hết hạn ${escapeHtml(batch.expiryDate)}</li>`)
+              .join("") || `<li class="text-sm text-muted">Chưa có batch nào.</li>`}
+          </ul>
+        </section>
       </div>`;
     el("pantry-region").querySelectorAll("[data-qty]").forEach((input) => {
       input.addEventListener("change", () => {
@@ -480,6 +638,20 @@ async function renderPantry() {
         pantry = seed.items;
         saveAndRender();
       }
+    });
+    el("pantry-region").querySelector("[data-make-sauce]")?.addEventListener("click", () => {
+      const sauce = sauceData.sauces[0];
+      if (!sauce) return;
+      sauceBatches = [prepareBatch("sauce", sauce, { preparedAt: todayISO() }), ...sauceBatches];
+      saveAndRender();
+      toast("Đã tạo batch sốt mẫu", "success");
+    });
+    el("pantry-region").querySelector("[data-make-broth]")?.addEventListener("click", () => {
+      const broth = brothData.broths[0];
+      if (!broth) return;
+      brothBatches = [prepareBatch("broth", broth, { preparedAt: todayISO(), storageLocation: "freezer" }), ...brothBatches];
+      saveAndRender();
+      toast("Đã tạo batch nước dùng mẫu", "success");
     });
   }
 
@@ -510,10 +682,25 @@ async function renderIngredients() {
 }
 
 async function renderHealth() {
-  const [health, recipes] = await Promise.all([loadHealthTags(), loadRecipes()]);
+  const [health, recipes, mealBundleData] = await Promise.all([loadHealthTags(), loadRecipes(), loadMealBundles()]);
+  const planner = getPlanner();
+  const recipeMap = Object.fromEntries(recipes.map((recipe) => [recipe.id, recipe]));
+  const bundleMap = Object.fromEntries((mealBundleData.bundles || []).map((bundle) => [bundle.id, bundle]));
+  const nutrition = estimateWeeklyNutrition(
+    (planner?.days || []).map((day) => ({
+      ...day,
+      meals: ["dinner", "lunchNextDay"].map((slotKey) => bundleMap[day[slotKey]?.mealBundleId]).filter(Boolean),
+    })),
+    recipeMap
+  );
   el("health-region").innerHTML = `
     <div class="page-header"><div><h1 class="page-header__title">Mục tiêu sức khỏe</h1><p class="page-header__subtitle">Tra cứu công thức theo tag dinh dưỡng và meal prep.</p></div></div>
     <div class="disclaimer-box u-mb-4">${escapeHtml(health.disclaimer)}</div>
+    <div class="kitchen-command-grid u-mb-4">
+      <article class="card kitchen-command-card"><div class="kitchen-command-card__icon">${icon("activity")}</div><div><p class="text-xs text-muted">Đạm kế hoạch</p><strong class="kitchen-command-card__value">${Math.round(nutrition.proteinGrams || 0)}g</strong><p class="text-sm text-muted">ước tính theo planner hiện tại</p></div></article>
+      <article class="card kitchen-command-card"><div class="kitchen-command-card__icon">${icon("leaf")}</div><div><p class="text-xs text-muted">Chất xơ</p><strong class="kitchen-command-card__value">${Math.round(nutrition.fiberGrams || 0)}g</strong><p class="text-sm text-muted">từ rau, nấm, đậu và tinh bột</p></div></article>
+      <article class="card kitchen-command-card"><div class="kitchen-command-card__icon">${icon("heart")}</div><div><p class="text-xs text-muted">Natri</p><strong class="kitchen-command-card__value">${Math.round(nutrition.sodiumMg || 0)}mg</strong><p class="text-sm text-muted">ước tính gia vị và nước chấm</p></div></article>
+    </div>
     <div class="health-goal-grid">
       ${health.tags
         .map((tag) => `<a class="health-goal-card" href="recipes.html?healthTag=${tag.id}">

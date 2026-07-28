@@ -130,6 +130,25 @@ for (const day of plan14.days) {
   }
 }
 
+const plan30 = plans.find((plan) => plan.id === "mau-30-ngay");
+assert.ok(plan30, "30-day plan must exist");
+assert.equal(plan30.days.length, 30, "30-day plan must contain 30 days");
+const plan30BundleIds = plan30.days.flatMap((day) => [day.dinner?.mealBundleId, day.lunchNextDay?.mealBundleId].filter(Boolean));
+assert.ok(new Set(plan30BundleIds).size >= 50, "30-day plan needs at least 50 distinct meal bundles");
+let previousMainRecipe = null;
+const categoryCounts = {};
+const methodCounts = {};
+for (const [index, bundleId] of plan30BundleIds.entries()) {
+  const bundle = bundles.find((item) => item.id === bundleId);
+  const main = recipesById[bundle.components.main.recipeId];
+  assert.notEqual(main.id, previousMainRecipe, `30-day plan repeats main recipe in adjacent slot ${index}`);
+  previousMainRecipe = main.id;
+  categoryCounts[main.category] = (categoryCounts[main.category] || 0) + 1;
+  for (const method of main.cookingMethods) methodCounts[method] = (methodCounts[method] || 0) + 1;
+}
+assert.ok(Object.keys(categoryCounts).length >= 6, "30-day plan should cover fish, poultry, pork, beef, tofu and egg");
+assert.ok(Object.keys(methodCounts).length >= 4, "30-day plan should cover at least four cooking methods");
+
 const shoppingItems = buildShoppingItemsFromPlanner(plan14, recipes, bundles, sauces, broths);
 assert.ok(shoppingItems.some((item) => item.ingredientId === "nuoc-mam"), "shopping list must include sauce ingredients");
 assert.ok(shoppingItems.some((item) => item.ingredientId === "ca-rot" && item.category === "broth"), "shopping list must include broth ingredients");

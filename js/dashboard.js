@@ -13,12 +13,14 @@ import {
   formatDateVi,
   getRecipeById,
   getIngredientById,
-  buildShoppingItemsFromPlanner,
+  buildPantryAwareShoppingItems,
   resolveMealSlot,
   mealSlotStatus,
   shoppingCategoryForIngredient,
   SHOPPING_CATEGORY_LABELS,
 } from "./data-service.js";
+import { estimateWeeklyNutrition } from "./domain/nutrition-engine.js";
+import { estimateBundleCost } from "./domain/cost-engine.js";
 import { get } from "./storage.js";
 import { icon, formatVnd, escapeHtml } from "./ui.js";
 
@@ -34,8 +36,8 @@ function plannedSlots(planner) {
   );
 }
 
-function activeShoppingItems(planner, shopping, recipes, ingredients, mealBundles, sauces, broths) {
-  const generated = planner ? buildShoppingItemsFromPlanner(planner, recipes, mealBundles, sauces, broths) : [];
+function activeShoppingItems(planner, shopping, recipes, ingredients, mealBundles, sauces, broths, pantry) {
+  const generated = planner ? buildPantryAwareShoppingItems(planner, recipes, ingredients, mealBundles, sauces, broths, pantry, { pantryMode: shopping?.pantryMode || "auto" }) : [];
   const savedItems = shopping?.items || [];
   const checked = new Set(savedItems.filter((item) => item.checked).map((item) => `${item.ingredientId || item.name}__${item.unit}`));
   return generated.map((item) => {
@@ -50,7 +52,7 @@ function renderCommand({ pantry, planner, shoppingItems, mealBundles }) {
   const totalSlots = planner ? planner.durationDays * 2 : 0;
   const completeSlots = filledSlots.filter((entry) => mealSlotStatus(entry.slot, mealBundles).complete).length;
   const planPct = totalSlots ? Math.round((completeSlots / totalSlots) * 100) : 0;
-  const unbought = shoppingItems.filter((item) => !item.checked).length;
+  const unbought = shoppingItems.filter((item) => !item.checked && (item.finalPurchaseQuantity ?? item.quantity) > 0).length;
   const lowStock = pantry.filter((p) => pantryStatus(p) === "sap-het").length;
   const emptyStock = pantry.filter((p) => pantryStatus(p) === "het").length;
 
@@ -233,7 +235,7 @@ function renderOpsQueue({ planner, pantry, shoppingItems, mealBundles }) {
 }
 
 function renderShoppingFocus({ shoppingItems }) {
-  const pending = shoppingItems.filter((item) => !item.checked).slice(0, 8);
+  const pending = shoppingItems.filter((item) => !item.checked && (item.finalPurchaseQuantity ?? item.quantity) > 0).slice(0, 8);
   const categoryCounts = shoppingItems
     .filter((item) => !item.checked)
     .reduce((acc, item) => {
@@ -246,10 +248,58 @@ function renderShoppingFocus({ shoppingItems }) {
         .map(([category, count]) => `<span class="badge badge--secondary">${escapeHtml(SHOPPING_CATEGORY_LABELS[category] || category)}: ${count}</span>`)
         .join("")}</div>
       <ul class="shopping-focus__list">
-        ${pending.map((item) => `<li><span>${escapeHtml(item.name)}</span><strong>${escapeHtml(String(item.quantity))} ${escapeHtml(item.unit)}</strong></li>`).join("")}
+        ${pending.map((item) => `<li><span>${escapeHtml(item.name)}</span><strong>${escapeHtml(String(item.finalPurchaseQuantity ?? item.quantity))} ${escapeHtml(item.normalizedUnit || item.unit)}</strong></li>`).join("")}
       </ul>
       <a class="btn btn--primary btn--sm" href="shopping.html">Mở danh sách mua sắm</a>`
     : `<div class="state-block"><span class="state-block__icon">${icon("cart")}</span><p class="state-block__title">Không có món cần mua</p><p>Danh sách sẽ tự sinh khi planner có món.</p></div>`;
+}
+
+function recipesById(recipes) {
+  return Object.fromEntries(recipes.map((recipe) => [recipe.id, recipe]));
+}
+
+function plansForNutrition(planner, mealBundles) {
+  const byBundle = Object.fromEntries(mealBundles.map((bundle) => [bundle.id, bundle]));
+  return (planner?.days || []).map((day) => ({
+    ...day,
+    meals: ["dinner", "lunchNextDay"].map((slotKey) => byBundle[day[slotKey]?.mealBundleId]).filter(Boolean),
+  }));
+}
+
+function renderCostNutritionSummary({ planner, recipes, ingredients, mealBundles, sauces, broths, shoppingItems }) {
+  const pendingCost = shoppingItems.reduce((sum, item) => sum + (item.checked ? 0 : item.estimatedCost?.amount || 0), 0);
+  const recipeMap = recipesById(recipes);
+  const sauceMap = Object.fromEntries(sauces.map((sauce) => [sauce.id, sauce]));
+  const brothMap = Object.fromEntries(broths.map((broth) => [broth.id, broth]));
+  const plannedBundles = (planner?.days || [])
+    .flatMap((day) => [day.dinner, day.lunchNextDay])
+    .map((slot) => resolveMealSlot(slot, mealBundles))
+    .filter(Boolean);
+  const weeklyCost = plannedBundles.reduce((sum, bundle) => sum + estimateBundleCost(bundle, recipeMap, sauceMap, brothMap, ingredients).amount, 0);
+  const weeklyNutrition = estimateWeeklyNutrition(plansForNutrition(planner, mealBundles), recipeMap);
+  const firstCard = document.querySelector("#kitchen-command .kitchen-command-card:last-child");
+  if (!firstCard) return;
+  firstCard.insertAdjacentHTML(
+    "afterend",
+    `<article class="card kitchen-command-card">
+      <div class="kitchen-command-card__icon">${icon("chart")}</div>
+      <div>
+        <p class="text-xs text-muted">Chi phí tuần</p>
+        <strong class="kitchen-command-card__value">${escapeHtml(formatVnd(weeklyCost || pendingCost))}</strong>
+        <p class="text-sm text-muted">Cần mua còn lại ${escapeHtml(formatVnd(pendingCost))}</p>
+      </div>
+      <a class="btn btn--outline btn--sm" href="shopping.html">Xem mua sắm</a>
+    </article>
+    <article class="card kitchen-command-card">
+      <div class="kitchen-command-card__icon">${icon("heart")}</div>
+      <div>
+        <p class="text-xs text-muted">Dinh dưỡng tuần</p>
+        <strong class="kitchen-command-card__value">${Math.round(weeklyNutrition.proteinGrams || 0)}g đạm</strong>
+        <p class="text-sm text-muted">${Math.round(weeklyNutrition.fiberGrams || 0)}g xơ · ${Math.round(weeklyNutrition.sodiumMg || 0)}mg natri</p>
+      </div>
+      <a class="btn btn--outline btn--sm" href="health.html">Xem sức khỏe</a>
+    </article>`
+  );
 }
 
 function renderPantryAlerts(pantry) {
@@ -334,9 +384,10 @@ async function init() {
     const shopping = get("shopping", null);
     const progress = get("progress", null) || progressSeed;
 
-    const shoppingItems = activeShoppingItems(planner, shopping, recipes, ingredients, mealBundles, sauces, broths);
+    const shoppingItems = activeShoppingItems(planner, shopping, recipes, ingredients, mealBundles, sauces, broths, pantry);
 
     renderCommand({ pantry, planner, shoppingItems, mealBundles });
+    renderCostNutritionSummary({ planner, recipes, ingredients, mealBundles, sauces, broths, shoppingItems });
     renderTodayPlan({ planner, recipes, mealBundles });
     renderPrepFlow({ planner, recipes, mealBundles });
     renderOpsQueue({ planner, pantry, shoppingItems, mealBundles });
