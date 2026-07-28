@@ -1,8 +1,8 @@
 // localStorage wrapper: namespaced keys, safe JSON parsing, schema-checked import/export.
 const PREFIX = "hvmps.";
-export const CURRENT_DATA_VERSION = 6;
+export const CURRENT_DATA_VERSION = 7;
 export const DATA_VERSION = CURRENT_DATA_VERSION;
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 export const APP_VERSION = "1.0.0";
 
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
@@ -10,7 +10,7 @@ const ID_PATTERN = /^[a-z0-9-]{1,80}$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 export const VALID_SLOT_KEYS = ["breakfast", "lunch", "dinner", "snack", "lunchNextDay"];
 
-const KNOWN_KEYS = ["settings", "favorites", "planner", "generatedPlans", "goalProfile", "shopping", "pantry", "inventoryTransactions", "sauceBatches", "brothBatches", "progress"];
+const KNOWN_KEYS = ["settings", "favorites", "planner", "generatedPlans", "goalProfile", "householdProfiles", "feedbackEvents", "learningState", "shopping", "pantry", "inventoryTransactions", "sauceBatches", "brothBatches", "progress"];
 const ROOT_KEYS = new Set(["dataVersion", "schemaVersion", "appVersion", "exportedAt", ...KNOWN_KEYS]);
 
 function fullKey(key) {
@@ -168,6 +168,7 @@ export function validatePlanner(value) {
       "constraints",
       "preferenceWeights",
       "explanations",
+      "learningExplanations",
       "estimatedCost",
       "nutritionSummary",
       "pantryCoverage",
@@ -200,6 +201,7 @@ export function validatePlanner(value) {
     constraints: isPlainObject(value.constraints) ? value.constraints : undefined,
     preferenceWeights: isPlainObject(value.preferenceWeights) ? value.preferenceWeights : undefined,
     explanations: Array.isArray(value.explanations) ? value.explanations.slice(0, 120) : undefined,
+    learningExplanations: Array.isArray(value.learningExplanations) ? value.learningExplanations.slice(0, 100).map((text) => assertString(text, "Planner.learningExplanations", { max: 300 })) : undefined,
     estimatedCost: isPlainObject(value.estimatedCost) ? value.estimatedCost : undefined,
     nutritionSummary: isPlainObject(value.nutritionSummary) ? value.nutritionSummary : undefined,
     pantryCoverage: isPlainObject(value.pantryCoverage) ? value.pantryCoverage : undefined,
@@ -526,6 +528,69 @@ function validateGoalProfile(value) {
   };
 }
 
+function validateHouseholdProfiles(value) {
+  if (value == null) return [];
+  if (!Array.isArray(value) || value.length > 20) throw new Error("HouseholdProfiles phải là mảng hợp lệ.");
+  return value.map((profile, index) => {
+    if (!isPlainObject(profile)) throw new Error(`HouseholdProfiles[${index}] phải là object.`);
+    hasOnlyKeys(profile, ["id", "name", "role", "servingsShare", "allergies", "dislikedIngredients", "preferredIngredients", "healthGoals", "notes", "updatedAt"], `HouseholdProfiles[${index}]`);
+    return {
+      id: assertString(profile.id, `HouseholdProfiles[${index}].id`, { pattern: ID_PATTERN }),
+      name: assertString(profile.name, `HouseholdProfiles[${index}].name`, { max: 120 }),
+      role: assertString(profile.role ?? "member", `HouseholdProfiles[${index}].role`, { max: 40 }),
+      servingsShare: assertNumber(profile.servingsShare ?? 1, `HouseholdProfiles[${index}].servingsShare`, { min: 0, max: 12 }),
+      allergies: Array.isArray(profile.allergies) ? profile.allergies.slice(0, 50).map((id) => assertString(id, `HouseholdProfiles[${index}].allergies`, { pattern: ID_PATTERN })) : [],
+      dislikedIngredients: Array.isArray(profile.dislikedIngredients) ? profile.dislikedIngredients.slice(0, 80).map((id) => assertString(id, `HouseholdProfiles[${index}].dislikedIngredients`, { pattern: ID_PATTERN })) : [],
+      preferredIngredients: Array.isArray(profile.preferredIngredients) ? profile.preferredIngredients.slice(0, 80).map((id) => assertString(id, `HouseholdProfiles[${index}].preferredIngredients`, { pattern: ID_PATTERN })) : [],
+      healthGoals: Array.isArray(profile.healthGoals) ? profile.healthGoals.slice(0, 40).map((id) => assertString(id, `HouseholdProfiles[${index}].healthGoals`, { max: 80 })) : [],
+      notes: assertString(profile.notes, `HouseholdProfiles[${index}].notes`, { optional: true, max: 400 }),
+      updatedAt: assertString(profile.updatedAt, `HouseholdProfiles[${index}].updatedAt`, { optional: true, max: 40 }) || new Date().toISOString(),
+    };
+  });
+}
+
+function validateFeedbackEvents(value) {
+  if (value == null) return [];
+  if (!Array.isArray(value) || value.length > 1000) throw new Error("FeedbackEvents phải là mảng hợp lệ.");
+  const allowedTypes = ["cooked", "skipped", "liked", "disliked", "leftovers", "waste", "rejected", "changed"];
+  return value.map((event, index) => {
+    if (!isPlainObject(event)) throw new Error(`FeedbackEvents[${index}] phải là object.`);
+    hasOnlyKeys(event, ["id", "type", "date", "mealBundleId", "recipeId", "memberId", "rating", "leftoverGrams", "wasteGrams", "reason", "createdAt"], `FeedbackEvents[${index}]`);
+    const type = assertString(event.type ?? "cooked", `FeedbackEvents[${index}].type`, { max: 40 });
+    if (!allowedTypes.includes(type)) throw new Error(`FeedbackEvents[${index}].type không được hỗ trợ.`);
+    return {
+      id: assertString(event.id, `FeedbackEvents[${index}].id`, { pattern: ID_PATTERN }),
+      type,
+      date: assertDate(event.date, `FeedbackEvents[${index}].date`),
+      mealBundleId: event.mealBundleId ? assertString(event.mealBundleId, `FeedbackEvents[${index}].mealBundleId`, { pattern: ID_PATTERN }) : null,
+      recipeId: event.recipeId ? assertString(event.recipeId, `FeedbackEvents[${index}].recipeId`, { pattern: ID_PATTERN }) : null,
+      memberId: event.memberId ? assertString(event.memberId, `FeedbackEvents[${index}].memberId`, { pattern: ID_PATTERN }) : null,
+      rating: event.rating == null ? null : assertNumber(event.rating, `FeedbackEvents[${index}].rating`, { min: 1, max: 5, integer: true }),
+      leftoverGrams: assertNumber(event.leftoverGrams ?? 0, `FeedbackEvents[${index}].leftoverGrams`, { min: 0, max: 100000 }),
+      wasteGrams: assertNumber(event.wasteGrams ?? 0, `FeedbackEvents[${index}].wasteGrams`, { min: 0, max: 100000 }),
+      reason: assertString(event.reason, `FeedbackEvents[${index}].reason`, { optional: true, max: 240 }),
+      createdAt: assertString(event.createdAt, `FeedbackEvents[${index}].createdAt`, { optional: true, max: 40 }) || `${event.date}T00:00:00.000Z`,
+    };
+  });
+}
+
+function validateLearningState(value) {
+  if (value == null) return null;
+  if (!isPlainObject(value)) throw new Error("LearningState phải là object.");
+  hasOnlyKeys(value, ["engineVersion", "eventCount", "householdMemberCount", "constraints", "preferenceWeights", "rejectedBundleIds", "bundleSignals", "ingredientSignals", "explanations"], "LearningState");
+  return {
+    engineVersion: assertString(value.engineVersion ?? "learning-v1", "LearningState.engineVersion", { max: 40 }),
+    eventCount: assertNumber(value.eventCount ?? 0, "LearningState.eventCount", { min: 0, max: 100000, integer: true }),
+    householdMemberCount: assertNumber(value.householdMemberCount ?? 0, "LearningState.householdMemberCount", { min: 0, max: 100, integer: true }),
+    constraints: isPlainObject(value.constraints) ? value.constraints : {},
+    preferenceWeights: isPlainObject(value.preferenceWeights) ? value.preferenceWeights : {},
+    rejectedBundleIds: Array.isArray(value.rejectedBundleIds) ? value.rejectedBundleIds.slice(0, 200).map((id) => assertString(id, "LearningState.rejectedBundleIds", { pattern: ID_PATTERN })) : [],
+    bundleSignals: isPlainObject(value.bundleSignals) ? value.bundleSignals : {},
+    ingredientSignals: isPlainObject(value.ingredientSignals) ? value.ingredientSignals : {},
+    explanations: Array.isArray(value.explanations) ? value.explanations.slice(0, 100).map((text) => assertString(text, "LearningState.explanations", { max: 300 })) : [],
+  };
+}
+
 function migratePayload(payload) {
   const version = payload.dataVersion ?? 1;
   if (!Number.isInteger(version) || version < 1) throw new Error("dataVersion không hợp lệ.");
@@ -547,6 +612,9 @@ export function validateImportPayload(payload) {
   if ("planner" in migrated) clean.planner = validatePlanner(migrated.planner);
   if ("generatedPlans" in migrated) clean.generatedPlans = validateGeneratedPlans(migrated.generatedPlans);
   if ("goalProfile" in migrated) clean.goalProfile = validateGoalProfile(migrated.goalProfile);
+  if ("householdProfiles" in migrated) clean.householdProfiles = validateHouseholdProfiles(migrated.householdProfiles);
+  if ("feedbackEvents" in migrated) clean.feedbackEvents = validateFeedbackEvents(migrated.feedbackEvents);
+  if ("learningState" in migrated) clean.learningState = validateLearningState(migrated.learningState);
   if ("shopping" in migrated) clean.shopping = validateShopping(migrated.shopping);
   if ("pantry" in migrated) clean.pantry = validatePantry(migrated.pantry);
   if ("inventoryTransactions" in migrated) clean.inventoryTransactions = validateTransactions(migrated.inventoryTransactions);
@@ -644,6 +712,37 @@ export function getGoalProfileSafe(fallback = null) {
   } catch (err) {
     console.warn("[storage] Invalid goal profile shape, using fallback.", err);
     remove("goalProfile");
+    return fallback;
+  }
+}
+
+export function getHouseholdProfilesSafe(fallback = []) {
+  try {
+    return validateHouseholdProfiles(get("householdProfiles", fallback) ?? fallback);
+  } catch (err) {
+    console.warn("[storage] Invalid household profiles shape, using fallback.", err);
+    remove("householdProfiles");
+    return fallback;
+  }
+}
+
+export function getFeedbackEventsSafe(fallback = []) {
+  try {
+    return validateFeedbackEvents(get("feedbackEvents", fallback) ?? fallback);
+  } catch (err) {
+    console.warn("[storage] Invalid feedback events shape, using fallback.", err);
+    remove("feedbackEvents");
+    return fallback;
+  }
+}
+
+export function getLearningStateSafe(fallback = null) {
+  try {
+    const raw = get("learningState", fallback);
+    return raw == null ? fallback : validateLearningState(raw);
+  } catch (err) {
+    console.warn("[storage] Invalid learning state shape, using fallback.", err);
+    remove("learningState");
     return fallback;
   }
 }

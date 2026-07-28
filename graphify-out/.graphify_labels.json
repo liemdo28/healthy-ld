@@ -40,5 +40,7 @@
   "38": "Planner Engine",
   "39": "content-scripts.test.mjs",
   "40": "validate-plan-quality.mjs",
-  "41": "sync-plan-quality.mjs"
+  "41": "sync-plan-quality.mjs",
+  "42": "learning-engine.js",
+  "43": "Adaptive Household Intelligence V3"
 }

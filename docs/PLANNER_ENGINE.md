@@ -53,3 +53,14 @@ Each bundle receives explainable sub-scores:
 - family suitability
 
 Plans are generated as paired kitchen sessions: dinner tonight plus tomorrow's lunch. Locked days are preserved during regeneration, and rejected bundles are excluded.
+
+## Adaptive Layer
+
+V3 adaptive household intelligence lives in `js/domain/learning-engine.js`. It does not create a second planner. It converts household profiles and meal feedback into deterministic planner inputs:
+
+- allergies become hard constraints
+- repeated negative feedback becomes `rejectedBundleIds`
+- liked, skipped, and waste feedback become explicit preference-weight deltas
+- adaptation of remaining days uses the existing `lockedDays` input
+
+See `docs/ADAPTIVE_HOUSEHOLD_INTELLIGENCE.md` for the behavior audit trail.

@@ -30,10 +30,12 @@ import {
   PANTRY_STATUS_LABELS,
   pantryStatus,
 } from "./data-service.js";
-import { get, set, exportAll, importAll, clearAll } from "./storage.js";
+import { get, set, exportAll, importAll, clearAll, getFeedbackEventsSafe, getHouseholdProfilesSafe } from "./storage.js";
 import { consumeBatch, createTransaction, findExpiringItems, findLowStockItems, mergeInventory, normalizeInventoryItem, prepareBatch, restoreInventory } from "./domain/pantry-engine.js";
 import { estimateWeeklyNutrition } from "./domain/nutrition-engine.js";
 import { buildPlanningContext, generatePlan, PLANNER_PRESETS, validateGeneratedPlan } from "./domain/planner-engine.js";
+import { applyLearningToPlannerInput, buildLearningState } from "./domain/learning-engine.js";
+import { summarizeHouseholdAnalytics } from "./domain/analytics-engine.js";
 import { createPlanner, getPlanner, loadSamplePlan, savePlanner, setSlot, clearSlot } from "./planner-store.js";
 import { isFavorite, toggleFavorite } from "./favorites.js";
 import { icon, formatVnd, toast, confirmDialog, getSettings, saveSettings, escapeHtml } from "./ui.js";
@@ -267,6 +269,8 @@ async function renderPlanner() {
   const sauces = sauceData.sauces || [];
   const broths = brothData.broths || [];
   const pantry = get("pantry", null) || pantrySeed.items;
+  const feedbackEvents = getFeedbackEventsSafe([]);
+  const householdProfiles = getHouseholdProfilesSafe([]);
   let planner = getPlanner();
 
   function renderSlot(day, slotKey) {
@@ -329,6 +333,13 @@ async function renderPlanner() {
           <button class="btn btn--primary" type="button" data-ai-generate>${icon("sparkles")}Tạo plan</button>
         </div>
         <div class="text-sm text-muted" data-ai-result>${planner?.planType === "generated" ? `Đang xem plan AI: ${escapeHtml(planner.name || planner.id)}` : "Chọn preset để tạo bản nháp có giải thích."}</div>
+        ${
+          planner?.learningExplanations?.length
+            ? `<ul class="text-sm u-mt-3">${planner.learningExplanations.map((reason) => `<li>${escapeHtml(reason)}</li>`).join("")}</ul>`
+            : feedbackEvents.length || householdProfiles.length
+              ? `<p class="text-sm text-muted u-mt-3">Learning đã có ${feedbackEvents.length} feedback và ${householdProfiles.length} hồ sơ gia đình.</p>`
+              : ""
+        }
       </section>
       ${
         planner
@@ -362,8 +373,11 @@ async function renderPlanner() {
         const preset = el("planner-region").querySelector("[data-ai-preset]").value;
         const durationDays = Number(el("planner-region").querySelector("[data-ai-duration]").value) || 7;
         const context = buildPlanningContext({ recipes, ingredients, mealBundles, sauces, broths, pantry });
-        const generated = generatePlan(context, { preset, durationDays, startDate: todayISO(), servings: 4, expiringBefore: addDaysISO(todayISO(), 7) });
+        const learningState = buildLearningState({ feedbackEvents, householdProfiles, context });
+        const input = applyLearningToPlannerInput({ preset, durationDays, startDate: todayISO(), servings: 4, expiringBefore: addDaysISO(todayISO(), 7) }, learningState);
+        const generated = { ...generatePlan(context, input), learningExplanations: learningState.explanations };
         validateGeneratedPlan(generated, context);
+        set("learningState", learningState);
         const generatedPlans = get("generatedPlans", []) || [];
         set("generatedPlans", [generated, ...generatedPlans.filter((plan) => plan.id !== generated.id)].slice(0, 30));
         planner = savePlanner(generated);
@@ -891,9 +905,39 @@ async function renderReference() {
 
 async function renderProgressPage() {
   const progress = get("progress", null) || (await loadProjectProgress());
+  const mealBundleData = await loadMealBundles();
+  const bundlesById = Object.fromEntries((mealBundleData.bundles || []).map((bundle) => [bundle.id, bundle]));
+  const planner = getPlanner();
+  const feedbackEvents = getFeedbackEventsSafe([]);
+  const behaviorAnalytics = summarizeHouseholdAnalytics({ feedbackEvents, inventoryTransactions: get("inventoryTransactions", []) || [] });
+  const feedbackSlots = (planner?.days || [])
+    .flatMap((day) => [
+      { date: day.date, slot: "dinner", mealBundleId: day.dinner?.mealBundleId },
+      { date: day.date, slot: "lunchNextDay", mealBundleId: day.lunchNextDay?.mealBundleId },
+    ])
+    .filter((item) => item.mealBundleId);
   el("progress-region").innerHTML = `
     <div class="page-header"><div><h1 class="page-header__title">Tiến độ dự án</h1><p class="page-header__subtitle">Theo dõi các volume xây dựng Healthy LD.</p></div></div>
     <div class="stack">
+      <section class="card settings-section">
+        <div class="settings-row">
+          <div><strong>Learning feedback</strong><p class="text-sm text-muted">Ghi nhận hành vi dùng bữa để planner điều chỉnh những ngày sau.</p></div>
+          <div class="shopping-toolbar">
+            <select class="select" data-feedback-slot aria-label="Bữa cần ghi nhận">
+              ${feedbackSlots.length ? feedbackSlots.map((item) => `<option value="${item.date}:${item.slot}:${item.mealBundleId}">${escapeHtml(formatDateVi(item.date))} · ${slotLabel(item.slot)} · ${escapeHtml(bundlesById[item.mealBundleId]?.name || item.mealBundleId)}</option>`).join("") : `<option value="">Chưa có bữa trong planner</option>`}
+            </select>
+            <select class="select" data-feedback-type aria-label="Loại feedback">
+              <option value="cooked">Đã nấu</option>
+              <option value="liked">Thích</option>
+              <option value="skipped">Bỏ qua</option>
+              <option value="waste">Có lãng phí</option>
+            </select>
+            <input class="input input--settings-number" type="number" min="0" max="5000" value="0" data-feedback-waste aria-label="Gram lãng phí">
+            <button class="btn btn--primary" type="button" data-feedback-save>${icon("check-circle")}Lưu</button>
+          </div>
+        </div>
+        <p class="text-sm text-muted">Đã ghi nhận ${feedbackEvents.length} sự kiện · Success ${behaviorAnalytics.feedback.mealSuccessPct ?? "chưa đủ dữ liệu"}% · Waste ${behaviorAnalytics.waste.wasteRatePct ?? "chưa đủ dữ liệu"}%. Khi không có feedback mới, cùng input sẽ tạo cùng plan.</p>
+      </section>
       ${progress.volumes
         .map((volume) => {
           const done = volume.milestones.filter((milestone) => milestone.status === "done").length;
@@ -919,15 +963,46 @@ async function renderProgressPage() {
     .forEach((bar) => {
       bar.style.width = `${Math.max(0, Math.min(100, Number(bar.dataset.progress) || 0))}%`;
     });
+  el("progress-region").querySelector("[data-feedback-save]")?.addEventListener("click", () => {
+    const slotValue = el("progress-region").querySelector("[data-feedback-slot]").value;
+    if (!slotValue) return toast("Chưa có bữa để ghi nhận", "warning");
+    const [date, slot, mealBundleId] = slotValue.split(":");
+    const type = el("progress-region").querySelector("[data-feedback-type]").value;
+    const wasteGrams = Number(el("progress-region").querySelector("[data-feedback-waste]").value) || 0;
+    const nextEvents = [
+      ...feedbackEvents,
+      {
+        id: `${date}-${slot}-${type}-${feedbackEvents.length + 1}`,
+        type,
+        date,
+        mealBundleId,
+        wasteGrams: type === "waste" ? wasteGrams : 0,
+        createdAt: `${todayISO()}T00:00:00.000Z`,
+      },
+    ];
+    set("feedbackEvents", nextEvents.slice(-500));
+    toast("Đã lưu feedback cho planner", "success");
+    renderProgressPage();
+  });
 }
 
 function renderSettings() {
   const settings = getSettings();
+  const householdProfiles = getHouseholdProfilesSafe([]);
+  const primaryProfile = householdProfiles[0] || { id: "family", name: "Gia đình", servingsShare: settings.defaultServings, allergies: [], healthGoals: [] };
   el("settings-region").innerHTML = `
     <div class="page-header"><div><h1 class="page-header__title">Cài đặt</h1><p class="page-header__subtitle">Tùy chỉnh mặc định và quản lý dữ liệu cục bộ.</p></div></div>
     <section class="card settings-section">
       <div class="settings-row"><div><strong>Khẩu phần mặc định</strong><p class="text-sm text-muted">Dùng khi thêm món vào kế hoạch; mặc định Healthy LD là gia đình 4 người.</p></div><input class="input input--settings-number" type="number" min="1" max="12" value="${settings.defaultServings}" data-setting="defaultServings" aria-label="Khẩu phần mặc định"></div>
       <div class="settings-row"><div><strong>Số ngày mặc định</strong><p class="text-sm text-muted">Dùng cho planner mới.</p></div><select class="select select--settings-duration" data-setting="defaultPlannerDuration" aria-label="Số ngày mặc định"><option value="7">7</option><option value="14">14</option><option value="30">30</option></select></div>
+    </section>
+    <section class="card settings-section">
+      <div class="settings-row"><div><strong>Hồ sơ gia đình</strong><p class="text-sm text-muted">Planner dùng dị ứng như ràng buộc cứng và mục tiêu sức khỏe như tín hiệu cá nhân hóa.</p></div></div>
+      <div class="settings-row"><div><strong>Tên hồ sơ</strong></div><input class="input" type="text" value="${escapeHtml(primaryProfile.name)}" data-profile-name aria-label="Tên hồ sơ"></div>
+      <div class="settings-row"><div><strong>Khẩu phần hồ sơ</strong></div><input class="input input--settings-number" type="number" min="1" max="12" value="${primaryProfile.servingsShare || settings.defaultServings}" data-profile-servings aria-label="Khẩu phần hồ sơ"></div>
+      <div class="settings-row"><div><strong>Nguyên liệu dị ứng</strong></div><input class="input" type="text" value="${escapeHtml((primaryProfile.allergies || []).join(", "))}" data-profile-allergies aria-label="Nguyên liệu dị ứng"></div>
+      <div class="settings-row"><div><strong>Mục tiêu sức khỏe</strong></div><input class="input" type="text" value="${escapeHtml((primaryProfile.healthGoals || []).join(", "))}" data-profile-goals aria-label="Mục tiêu sức khỏe"></div>
+      <div class="settings-row"><div><strong>Learning profile</strong><p class="text-sm text-muted">${householdProfiles.length} hồ sơ đang lưu.</p></div><button class="btn btn--primary" type="button" data-profile-save>${icon("check-circle")}Lưu hồ sơ</button></div>
     </section>
     <section class="card settings-section">
       <div class="settings-row"><div><strong>Xuất dữ liệu</strong><p class="text-sm text-muted">Tải toàn bộ dữ liệu localStorage thành JSON.</p></div><button class="btn btn--outline" type="button" data-export>${icon("download")}Xuất JSON</button></div>
@@ -940,6 +1015,25 @@ function renderSettings() {
       saveSettings({ [input.dataset.setting]: Number(input.value) });
       toast("Đã lưu cài đặt", "success");
     });
+  });
+  el("settings-region").querySelector("[data-profile-save]").addEventListener("click", () => {
+    const parseList = (value) =>
+      value
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean);
+    const profile = {
+      ...primaryProfile,
+      id: primaryProfile.id || "family",
+      name: el("settings-region").querySelector("[data-profile-name]").value.trim() || "Gia đình",
+      servingsShare: Math.max(1, Math.min(12, Number(el("settings-region").querySelector("[data-profile-servings]").value) || settings.defaultServings)),
+      allergies: parseList(el("settings-region").querySelector("[data-profile-allergies]").value),
+      healthGoals: parseList(el("settings-region").querySelector("[data-profile-goals]").value),
+      updatedAt: `${todayISO()}T00:00:00.000Z`,
+    };
+    set("householdProfiles", [profile, ...householdProfiles.filter((item) => item.id !== profile.id)].slice(0, 20));
+    toast("Đã lưu hồ sơ gia đình", "success");
+    renderSettings();
   });
   el("settings-region").querySelector("[data-export]").addEventListener("click", () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(exportAll(), null, 2)], { type: "application/json" }));

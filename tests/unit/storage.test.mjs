@@ -123,3 +123,41 @@ test("import schema preserves generated plans and editable goal profile", () => 
   assert.equal(result.data.generatedPlans[0].planType, "generated");
   assert.equal(result.data.generatedPlans[0].isProtected, false);
 });
+
+test("import schema preserves household learning data", () => {
+  const result = validateImportPayload({
+    dataVersion: 7,
+    householdProfiles: [
+      {
+        id: "family",
+        name: "Family",
+        servingsShare: 4,
+        allergies: ["peanut"],
+        healthGoals: ["lower-sodium"],
+      },
+    ],
+    feedbackEvents: [
+      {
+        id: "feedback-1",
+        type: "waste",
+        date: "2026-07-28",
+        mealBundleId: "dinner-chicken",
+        wasteGrams: 120,
+      },
+    ],
+    learningState: {
+      engineVersion: "learning-v1",
+      eventCount: 1,
+      householdMemberCount: 1,
+      constraints: { allergies: ["peanut"], excludedIngredients: ["peanut"] },
+      preferenceWeights: { expiryUtilization: 6 },
+      rejectedBundleIds: [],
+      bundleSignals: {},
+      ingredientSignals: {},
+      explanations: ["Waste feedback increases expiry-first and reheating priority."],
+    },
+  });
+  assert.equal(result.data.householdProfiles[0].allergies[0], "peanut");
+  assert.equal(result.data.feedbackEvents[0].type, "waste");
+  assert.equal(result.data.learningState.preferenceWeights.expiryUtilization, 6);
+});

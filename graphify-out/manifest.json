@@ -5,7 +5,7 @@
     "semantic_hash": ""
   },
   "data/ingredients.json": {
-    "mtime": 1785222885.3861635,
+    "mtime": 1785224712.535684,
     "ast_hash": "129c6552078108b12ef617ad9edcc32b",
     "semantic_hash": ""
   },
@@ -15,7 +15,7 @@
     "semantic_hash": ""
   },
   "data/meal-plans.json": {
-    "mtime": 1785222885.3961623,
+    "mtime": 1785224712.547683,
     "ast_hash": "5dc08fcfa45070af6206e1c9380ade5b",
     "semantic_hash": ""
   },
@@ -30,7 +30,7 @@
     "semantic_hash": ""
   },
   "data/recipes.json": {
-    "mtime": 1785222885.3891613,
+    "mtime": 1785224712.539687,
     "ast_hash": "137a9f16ca9ce8d37e4cf8b3a1f3a732",
     "semantic_hash": ""
   },
@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "js/data-service.js": {
-    "mtime": 1785222873.0269907,
-    "ast_hash": "59219c81d6028f62497d337819ca3774",
+    "mtime": 1785224437.0469007,
+    "ast_hash": "e65ad0987ffe429645f9588dd24ae7cb",
     "semantic_hash": ""
   },
   "js/favorites.js": {
@@ -65,8 +65,8 @@
     "semantic_hash": ""
   },
   "js/pages.js": {
-    "mtime": 1785221367.7119734,
-    "ast_hash": "c7b3b473f352b5f355347b35115e9322",
+    "mtime": 1785224637.8631756,
+    "ast_hash": "c49a79b799e1e4856cab3ef1672efa3a",
     "semantic_hash": ""
   },
   "js/planner-store.js": {
@@ -85,8 +85,8 @@
     "semantic_hash": ""
   },
   "js/storage.js": {
-    "mtime": 1785221616.4180093,
-    "ast_hash": "0dc82b6340488f6038effdbc8fe97787",
+    "mtime": 1785224531.8892918,
+    "ast_hash": "e1f57e41a6601f9f4a9c605c39bef4f4",
     "semantic_hash": ""
   },
   "js/ui.js": {
@@ -100,8 +100,8 @@
     "semantic_hash": ""
   },
   "sw.js": {
-    "mtime": 1785222873.0280015,
-    "ast_hash": "438c0b8068b382e7b08df501462a7595",
+    "mtime": 1785224437.0488975,
+    "ast_hash": "3f0a7b64fbe689de94cc9e8c1ed84546",
     "semantic_hash": ""
   },
   "tests/unit/data-service.test.mjs": {
@@ -270,8 +270,8 @@
     "semantic_hash": ""
   },
   "tests/unit/storage.test.mjs": {
-    "mtime": 1785220814.6082778,
-    "ast_hash": "d2f1625cdf50e0cb2156cd213cec9dfd",
+    "mtime": 1785224625.554017,
+    "ast_hash": "ac038be25f6525e708e81b87ead757e0",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
@@ -340,7 +340,7 @@
     "semantic_hash": ""
   },
   "data/meal-bundles.json": {
-    "mtime": 1785222885.395163,
+    "mtime": 1785224712.5466835,
     "ast_hash": "d8298c3bcd94975d42bd5c4f54cf85a0",
     "semantic_hash": ""
   },
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLANNER_ENGINE.md": {
-    "mtime": 1785220796.1019762,
-    "ast_hash": "98c3b43c98ec49db6d354b3276c76684",
+    "mtime": 1785224665.3690343,
+    "ast_hash": "30d4c7f69840ccbab0e1e5adcc7969fd",
     "semantic_hash": ""
   },
   "scripts/sync-plan-quality.mjs": {
@@ -472,6 +472,31 @@
   "tests/validate-plan-quality.mjs": {
     "mtime": 1785222765.1149883,
     "ast_hash": "297f63c1b28e74c7b1f37d29f2b0176c",
+    "semantic_hash": ""
+  },
+  "js/domain/analytics-engine.js": {
+    "mtime": 1785224681.1647153,
+    "ast_hash": "f650f7a484ea74e3b2afaac5923e339f",
+    "semantic_hash": ""
+  },
+  "js/domain/learning-engine.js": {
+    "mtime": 1785224545.9109182,
+    "ast_hash": "146d8d121e86661064b57e1dda25308a",
+    "semantic_hash": ""
+  },
+  "tests/unit/analytics-engine.test.mjs": {
+    "mtime": 1785224615.0517116,
+    "ast_hash": "de7c01e53d54b91c430e56c0b244279b",
+    "semantic_hash": ""
+  },
+  "tests/unit/learning-engine.test.mjs": {
+    "mtime": 1785224586.8918483,
+    "ast_hash": "63957d0a5551176f17ebcf68aa22408d",
+    "semantic_hash": ""
+  },
+  "docs/ADAPTIVE_HOUSEHOLD_INTELLIGENCE.md": {
+    "mtime": 1785224653.263367,
+    "ast_hash": "8f3eedc41e3d42c199d15693284b5044",
     "semantic_hash": ""
   }
 }
