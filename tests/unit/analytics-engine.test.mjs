@@ -56,7 +56,8 @@ test("household analytics calculates meal success and waste from hand fixtures",
       { id: "waste-2", type: "expired", quantity: 50, normalizedQuantity: 50 },
     ],
   });
-  assert.equal(result.feedback.mealSuccessPct, 50);
+  assert.equal(result.feedback.attemptCount, 3);
+  assert.equal(result.feedback.mealSuccessPct, 33);
   assert.equal(result.waste.totalWasteGrams, 150);
   assert.equal(result.waste.wasteRatePct, 14.3);
   assert.equal(result.waste.status, "watch");
@@ -74,4 +75,35 @@ test("cost forecast prefers shopping actuals and diversity uses planner bundles"
   assert.equal(result.cost.source, "shopping-actuals");
   assert.ok(result.diversity.uniqueBundleCount >= 2);
   assert.ok(result.diversity.proteinCategoryCount >= 1);
+});
+
+test("analytics distinguishes no data from observed zero values", () => {
+  const empty = summarizeHouseholdAnalytics({});
+  assert.equal(empty.feedback.mealSuccessPct, null);
+  assert.equal(empty.waste.totalWasteGrams, null);
+  assert.equal(empty.waste.consumedGrams, null);
+  assert.equal(empty.cost.actualTotal, null);
+  assert.equal(empty.cost.forecastNext4Weeks, null);
+  assert.equal(empty.cost.source, "insufficient-data");
+
+  const observedZero = summarizeHouseholdAnalytics({
+    feedbackEvents: [{ id: "cooked-1", type: "cooked", date: "2026-07-28", mealBundleId: "dinner-chicken", wasteGrams: 0 }],
+    inventoryTransactions: [{ id: "consume-1", type: "meal-consumption", quantity: 1000, normalizedQuantity: 1000 }],
+  });
+  assert.equal(observedZero.waste.totalWasteGrams, 0);
+  assert.equal(observedZero.waste.wasteRatePct, 0);
+  assert.equal(observedZero.waste.status, "healthy");
+});
+
+test("skipped and waste feedback for the same meal are not double-counted as attempts", () => {
+  const result = summarizeHouseholdAnalytics({
+    feedbackEvents: [
+      { id: "skip-1", type: "skipped", date: "2026-07-28", mealBundleId: "dinner-fish" },
+      { id: "waste-1", type: "waste", date: "2026-07-28", mealBundleId: "dinner-fish", wasteGrams: 80 },
+    ],
+  });
+  assert.equal(result.feedback.attemptCount, 1);
+  assert.equal(result.feedback.mealSuccessPct, 0);
+  assert.equal(result.feedback.totals.skipped, 1);
+  assert.equal(result.feedback.totals.waste, 1);
 });

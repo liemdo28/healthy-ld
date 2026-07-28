@@ -28,11 +28,18 @@ function slotIds(plan) {
 function summarizeFeedback(feedbackEvents = []) {
   const totals = { cooked: 0, skipped: 0, liked: 0, disliked: 0, waste: 0, wasteGrams: 0, leftoverGrams: 0 };
   const byWeek = {};
+  const attemptsByMeal = new Map();
   for (const event of asArray(feedbackEvents)) {
     const type = event.type || "cooked";
     if (type in totals) totals[type] += 1;
     totals.wasteGrams += Number(event.wasteGrams) || 0;
     totals.leftoverGrams += Number(event.leftoverGrams) || 0;
+    const mealKey = [event.date || event.createdAt || "undated", event.mealBundleId || event.recipeId || event.id || type].join(":");
+    const attempt = attemptsByMeal.get(mealKey) || { positive: false, negative: false };
+    const rating = Number(event.rating);
+    if (type === "cooked" || type === "liked" || (Number.isFinite(rating) && rating >= 4)) attempt.positive = true;
+    if (type === "skipped" || type === "disliked" || type === "waste" || (Number.isFinite(rating) && rating <= 2)) attempt.negative = true;
+    attemptsByMeal.set(mealKey, attempt);
     const key = isoWeekKey(event.date || event.createdAt);
     if (key) {
       byWeek[key] ||= { cooked: 0, skipped: 0, liked: 0, disliked: 0, waste: 0, wasteGrams: 0 };
@@ -40,16 +47,18 @@ function summarizeFeedback(feedbackEvents = []) {
       byWeek[key].wasteGrams += Number(event.wasteGrams) || 0;
     }
   }
-  const attempts = totals.cooked + totals.skipped + totals.liked + totals.disliked + totals.waste;
-  const positive = totals.cooked + totals.liked;
+  const attempts = [...attemptsByMeal.values()].filter((attempt) => attempt.positive || attempt.negative).length;
+  const positive = [...attemptsByMeal.values()].filter((attempt) => attempt.positive && !attempt.negative).length;
   return {
     totals,
     byWeek,
+    attemptCount: attempts,
     mealSuccessPct: attempts ? round((positive / attempts) * 100) : null,
   };
 }
 
 function summarizeWaste({ feedbackEvents = [], inventoryTransactions = [] } = {}) {
+  const hasWasteObservations = asArray(feedbackEvents).some((event) => "wasteGrams" in event || event.type === "waste") || asArray(inventoryTransactions).some((tx) => tx.type === "waste" || tx.type === "expired" || tx.reason === "waste" || tx.type === "meal-consumption" || tx.type === "batch-consumption" || tx.type === "consume");
   const feedbackWaste = asArray(feedbackEvents).reduce((sum, event) => sum + (Number(event.wasteGrams) || 0), 0);
   const inventoryWaste = asArray(inventoryTransactions)
     .filter((tx) => tx.type === "waste" || tx.type === "expired" || tx.reason === "waste")
@@ -60,8 +69,8 @@ function summarizeWaste({ feedbackEvents = [], inventoryTransactions = [] } = {}
   const totalWasteGrams = round(feedbackWaste + inventoryWaste);
   const wasteRatePct = consumed + totalWasteGrams ? round((totalWasteGrams / (consumed + totalWasteGrams)) * 100, 1) : null;
   return {
-    totalWasteGrams,
-    consumedGrams: round(consumed),
+    totalWasteGrams: hasWasteObservations ? totalWasteGrams : null,
+    consumedGrams: hasWasteObservations ? round(consumed) : null,
     wasteRatePct,
     status: wasteRatePct == null ? "insufficient-data" : wasteRatePct > ANALYTICS_TARGETS.highWasteRatePct ? "watch" : "healthy",
   };
@@ -76,9 +85,9 @@ function summarizeCost({ plans = [], shoppingHistory = [], context } = {}) {
   const estimatedWeeklyCosts = asArray(plans).map((plan) => calculatePlanCost(plan, context)).filter((value) => value > 0);
   const weeklyBaseline = actualCosts.length ? actualTotal : estimatedWeeklyCosts[0] || 0;
   return {
-    actualTotal: round(actualTotal),
-    estimatedWeeklyAverage: round(estimatedWeeklyCosts.length ? estimatedWeeklyCosts.reduce((sum, value) => sum + value, 0) / estimatedWeeklyCosts.length : 0),
-    forecastNext4Weeks: round((actualCosts.length ? actualTotal : weeklyBaseline) * ANALYTICS_TARGETS.forecastWeeks),
+    actualTotal: actualCosts.length ? round(actualTotal) : null,
+    estimatedWeeklyAverage: estimatedWeeklyCosts.length ? round(estimatedWeeklyCosts.reduce((sum, value) => sum + value, 0) / estimatedWeeklyCosts.length) : null,
+    forecastNext4Weeks: actualCosts.length || estimatedWeeklyCosts.length ? round((actualCosts.length ? actualTotal : weeklyBaseline) * ANALYTICS_TARGETS.forecastWeeks) : null,
     source: actualCosts.length ? "shopping-actuals" : estimatedWeeklyCosts.length ? "planner-estimate" : "insufficient-data",
   };
 }

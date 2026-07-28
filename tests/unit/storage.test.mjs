@@ -152,12 +152,26 @@ test("import schema preserves household learning data", () => {
       constraints: { allergies: ["peanut"], excludedIngredients: ["peanut"] },
       preferenceWeights: { expiryUtilization: 6 },
       rejectedBundleIds: [],
+      householdPreferenceConflicts: ["fish"],
       bundleSignals: {},
       ingredientSignals: {},
       explanations: ["Waste feedback increases expiry-first and reheating priority."],
+      stateSignature: "abc123",
     },
   });
   assert.equal(result.data.householdProfiles[0].allergies[0], "peanut");
   assert.equal(result.data.feedbackEvents[0].type, "waste");
   assert.equal(result.data.learningState.preferenceWeights.expiryUtilization, 6);
+  assert.equal(result.data.learningState.householdPreferenceConflicts[0], "fish");
+  assert.equal(result.data.learningState.stateSignature, "abc123");
+});
+
+test("v6 import preserves feedback and household profile fields during migration", () => {
+  const result = validateImportPayload({
+    dataVersion: 6,
+    householdProfiles: [{ id: "family", name: "Family", allergies: ["peanut"], servingsShare: 4 }],
+    feedbackEvents: [{ id: "feedback-legacy", type: "liked", date: "2026-07-28", mealBundleId: "dinner-chicken", rating: 5 }],
+  });
+  assert.equal(result.data.householdProfiles[0].id, "family");
+  assert.equal(result.data.feedbackEvents[0].id, "feedback-legacy");
 });

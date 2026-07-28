@@ -321,7 +321,7 @@ export function generatePlan(context, input = {}) {
   }
   const generatedAt = input.generatedAt || `${input.startDate || "2026-07-27"}T00:00:00.000Z`;
   const plan = {
-    id: input.id || `generated-${input.startDate || "2026-07-27"}-${durationDays}-${presetId}`,
+    id: input.id || `generated-${input.startDate || "2026-07-27"}-${durationDays}-${presetId}${input.inputSignature ? `-${input.inputSignature}` : ""}`,
     name: `Kế hoạch ${durationDays} ngày - ${PLANNER_PRESETS[presetId]?.label || "Balanced"}`,
     planType: "generated",
     isProtected: false,

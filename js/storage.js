@@ -577,7 +577,7 @@ function validateFeedbackEvents(value) {
 function validateLearningState(value) {
   if (value == null) return null;
   if (!isPlainObject(value)) throw new Error("LearningState phải là object.");
-  hasOnlyKeys(value, ["engineVersion", "eventCount", "householdMemberCount", "constraints", "preferenceWeights", "rejectedBundleIds", "bundleSignals", "ingredientSignals", "explanations"], "LearningState");
+  hasOnlyKeys(value, ["engineVersion", "eventCount", "householdMemberCount", "constraints", "preferenceWeights", "rejectedBundleIds", "householdPreferenceConflicts", "bundleSignals", "ingredientSignals", "explanations", "stateSignature"], "LearningState");
   return {
     engineVersion: assertString(value.engineVersion ?? "learning-v1", "LearningState.engineVersion", { max: 40 }),
     eventCount: assertNumber(value.eventCount ?? 0, "LearningState.eventCount", { min: 0, max: 100000, integer: true }),
@@ -585,9 +585,11 @@ function validateLearningState(value) {
     constraints: isPlainObject(value.constraints) ? value.constraints : {},
     preferenceWeights: isPlainObject(value.preferenceWeights) ? value.preferenceWeights : {},
     rejectedBundleIds: Array.isArray(value.rejectedBundleIds) ? value.rejectedBundleIds.slice(0, 200).map((id) => assertString(id, "LearningState.rejectedBundleIds", { pattern: ID_PATTERN })) : [],
+    householdPreferenceConflicts: Array.isArray(value.householdPreferenceConflicts) ? value.householdPreferenceConflicts.slice(0, 100).map((id) => assertString(id, "LearningState.householdPreferenceConflicts", { pattern: ID_PATTERN })) : [],
     bundleSignals: isPlainObject(value.bundleSignals) ? value.bundleSignals : {},
     ingredientSignals: isPlainObject(value.ingredientSignals) ? value.ingredientSignals : {},
     explanations: Array.isArray(value.explanations) ? value.explanations.slice(0, 100).map((text) => assertString(text, "LearningState.explanations", { max: 300 })) : [],
+    stateSignature: assertString(value.stateSignature, "LearningState.stateSignature", { optional: true, max: 80 }),
   };
 }
 

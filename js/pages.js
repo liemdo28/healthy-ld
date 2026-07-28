@@ -45,6 +45,26 @@ function el(id) {
   return document.getElementById(id);
 }
 
+function stableLocalSignature(value) {
+  const stringify = (item) => {
+    if (Array.isArray(item)) return `[${item.map(stringify).join(",")}]`;
+    if (item && typeof item === "object") {
+      return `{${Object.keys(item)
+        .sort()
+        .map((key) => `${JSON.stringify(key)}:${stringify(item[key])}`)
+        .join(",")}}`;
+    }
+    return JSON.stringify(item);
+  };
+  const text = stringify(value);
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(36);
+}
+
 function slotLabel(slot) {
   return slot === "dinner" ? "Bữa tối" : "Trưa hôm sau";
 }
@@ -374,7 +394,7 @@ async function renderPlanner() {
         const durationDays = Number(el("planner-region").querySelector("[data-ai-duration]").value) || 7;
         const context = buildPlanningContext({ recipes, ingredients, mealBundles, sauces, broths, pantry });
         const learningState = buildLearningState({ feedbackEvents, householdProfiles, context });
-        const input = applyLearningToPlannerInput({ preset, durationDays, startDate: todayISO(), servings: 4, expiringBefore: addDaysISO(todayISO(), 7) }, learningState);
+        const input = applyLearningToPlannerInput({ preset, durationDays, startDate: todayISO(), servings: 4, expiringBefore: addDaysISO(todayISO(), 7), inputSignature: `pantry-${stableLocalSignature(pantry)}` }, learningState);
         const generated = { ...generatePlan(context, input), learningExplanations: learningState.explanations };
         validateGeneratedPlan(generated, context);
         set("learningState", learningState);

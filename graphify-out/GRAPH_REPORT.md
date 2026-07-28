@@ -1,21 +1,20 @@
 # Graph Report - healthy-ld  (2026-07-28)
 
 ## Corpus Check
-- 74 files · ~150,621 words
+- 74 files · ~151,791 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 581 nodes · 1458 edges · 44 communities (27 shown, 17 thin omitted)
+- 588 nodes · 1471 edges · 43 communities (26 shown, 17 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.72)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `22ec06ff`
+- Built from commit: `843c689c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- data-service.js
 - ui.js
 - recipes.js
 - scripts
@@ -72,25 +71,21 @@
   js/dashboard.js → scripts/expand-daily-use-content.mjs
 - `buildShoppingItemsFromPlanner()` --indirect_call--> `bundle()`  [INFERRED]
   js/data-service.js → scripts/expand-daily-use-content.mjs
-- `filterEligibleBundles()` --indirect_call--> `bundle()`  [INFERRED]
-  js/domain/planner-engine.js → scripts/expand-daily-use-content.mjs
-- `generatePlan()` --indirect_call--> `bundle()`  [INFERRED]
-  js/domain/planner-engine.js → scripts/expand-daily-use-content.mjs
-- `calculatePlanRequirements()` --indirect_call--> `bundle()`  [INFERRED]
-  js/domain/planner-engine.js → scripts/expand-daily-use-content.mjs
+- `renderHealth()` --indirect_call--> `bundle()`  [INFERRED]
+  js/pages.js → scripts/expand-daily-use-content.mjs
+- `renderProgressPage()` --indirect_call--> `bundle()`  [INFERRED]
+  js/pages.js → scripts/expand-daily-use-content.mjs
+- `assertPlanQuality()` --calls--> `buildShoppingItemsFromPlanner()`  [EXTRACTED]
+  tests/validate-plan-quality.mjs → js/data-service.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (44 total, 17 thin omitted)
-
-### Community 0 - "data-service.js"
-Cohesion: 0.18
-Nodes (17): CATEGORY_LABELS, COST_TIER_LABELS, costTier(), filterRecipes(), METHOD_LABELS, getFavorites(), isFavorite(), toggleFavorite() (+9 more)
+## Communities (43 total, 17 thin omitted)
 
 ### Community 1 - "ui.js"
 Cohesion: 0.19
-Nodes (19): init(), initDataStatus(), initHeaderSearch(), initKeyboardShortcut(), initNetworkStatus(), registerServiceWorker(), linkHtml(), NAV_ITEMS (+11 more)
+Nodes (18): init(), initDataStatus(), initHeaderSearch(), initKeyboardShortcut(), initNetworkStatus(), registerServiceWorker(), linkHtml(), NAV_ITEMS (+10 more)
 
 ### Community 2 - "recipes.js"
 Cohesion: 0.29
@@ -101,8 +96,8 @@ Cohesion: 0.05
 Nodes (39): @axe-core/playwright, eslint, lighthouse, description, devDependencies, @axe-core/playwright, eslint, lighthouse (+31 more)
 
 ### Community 4 - "dashboard.js"
-Cohesion: 0.09
-Nodes (85): openAddToPlannerModal(), activeShoppingItems(), bundleComponentHtml(), el(), init(), plannedSlots(), recipesById(), renderCommand() (+77 more)
+Cohesion: 0.06
+Nodes (115): openAddToPlannerModal(), activeShoppingItems(), bundleComponentHtml(), el(), init(), plannedSlots(), recipesById(), renderCommand() (+107 more)
 
 ### Community 5 - "pages.js"
 Cohesion: 0.10
@@ -113,8 +108,8 @@ Cohesion: 0.15
 Nodes (47): addDaysISO(), assertBoolean(), assertDate(), assertNumber(), assertString(), backupCorruptKey(), clearAll(), exportAll() (+39 more)
 
 ### Community 7 - "recipes.js"
-Cohesion: 0.20
-Nodes (24): addDays(), applyPantryDeductionToShopping(), byId(), calculateAvailableQuantity(), calculateRequiredQuantity(), calculateShortage(), consumeBatch(), createTransaction() (+16 more)
+Cohesion: 0.21
+Nodes (23): addDays(), applyPantryDeductionToShopping(), byId(), calculateAvailableQuantity(), calculateRequiredQuantity(), calculateShortage(), consumeBatch(), createTransaction() (+15 more)
 
 ### Community 8 - "devDependencies"
 Cohesion: 0.50
@@ -134,11 +129,11 @@ Nodes (9): cacheFirstStatic(), DATA_ASSETS, isDataRequest(), isStaticRequest(), 
 
 ### Community 28 - "data-service.js"
 Cohesion: 0.08
-Nodes (45): ANALYTICS_TARGETS, asArray(), isoWeekKey(), slotIds(), summarizeCost(), summarizeFeedback(), summarizeHouseholdAnalytics(), summarizeNutritionDiversity() (+37 more)
+Nodes (47): ANALYTICS_TARGETS, asArray(), isoWeekKey(), slotIds(), summarizeCost(), summarizeFeedback(), summarizeHouseholdAnalytics(), summarizeNutritionDiversity() (+39 more)
 
 ### Community 35 - "validate-content.mjs"
 Cohesion: 0.05
-Nodes (75): collectBundleCostItems(), conversionForUnit(), estimateBundleCost(), estimateCost(), estimateRecipeCost(), FALLBACK_UNIT_CONVERSIONS, gramsFor(), ingredientsById() (+67 more)
+Nodes (74): collectBundleCostItems(), conversionForUnit(), estimateBundleCost(), estimateCost(), estimateRecipeCost(), FALLBACK_UNIT_CONVERSIONS, gramsFor(), ingredientsById() (+66 more)
 
 ### Community 36 - "Pantry Engine"
 Cohesion: 0.29
@@ -157,20 +152,20 @@ Cohesion: 0.40
 Nodes (3): cwd, root, tracked
 
 ### Community 40 - "validate-plan-quality.mjs"
-Cohesion: 0.12
-Nodes (21): aggregateShoppingItems(), buildShoppingItemsFromPlanner(), isCompleteMealBundle(), mealCompletenessIssues(), normalizeText(), pushRecipeItems(), pushSauceAndBrothItems(), pushSimpleComponentItems() (+13 more)
+Cohesion: 0.27
+Nodes (9): assertPlanQuality(), bundleForSlot(), bundlesById, componentLabel(), mainForBundle(), plannedBundles(), recipesById, report (+1 more)
 
 ### Community 41 - "sync-plan-quality.mjs"
 Cohesion: 0.60
 Nodes (4): appendMissing(), DATA, json(), main()
 
 ### Community 42 - "learning-engine.js"
-Cohesion: 0.20
-Nodes (17): adaptRemainingPlan(), addWeight(), applyLearningToPlannerInput(), asArray(), buildLearningState(), bundleMainCategory(), bundleRequirementIngredientIds(), byId() (+9 more)
+Cohesion: 0.16
+Nodes (22): adaptRemainingPlan(), addScaledWeight(), addWeight(), applyLearningToPlannerInput(), asArray(), buildLearningState(), bundleMainCategory(), bundleRequirementIngredientIds() (+14 more)
 
 ### Community 43 - "Adaptive Household Intelligence V3"
-Cohesion: 0.25
-Nodes (7): Adaptive Household Intelligence V3, Current Product Surface, Data Flow, Determinism, Hard Constraints, Open Boundaries, Soft Preferences
+Cohesion: 0.22
+Nodes (8): Adaptive Household Intelligence V3, Closed-Loop Validation, Current Product Surface, Data Flow, Determinism, Hard Constraints, Open Boundaries, Soft Preferences
 
 ## Knowledge Gaps
 - **183 isolated node(s):** `cache`, `VALID_PLANNER_SLOT_KEYS`, `DIFFICULTY_LABELS`, `SHOPPING_CATEGORY_BY_GROUP`, `FRACTION_SYMBOLS` (+178 more)
@@ -181,16 +176,16 @@ Nodes (7): Adaptive Household Intelligence V3, Current Product Surface, Data Flo
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `estimateBundleCost()` connect `validate-content.mjs` to `dashboard.js`, `data-service.js`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
-- **Why does `get()` connect `storage.js` to `data-service.js`, `ui.js`, `dashboard.js`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+- **Why does `generatePlan()` connect `data-service.js` to `learning-engine.js`, `dashboard.js`?**
   _High betweenness centrality (0.015) - this node is a cross-community bridge._
-- **Why does `icon()` connect `dashboard.js` to `data-service.js`, `ui.js`?**
+- **Why does `icon()` connect `dashboard.js` to `ui.js`?**
   _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **What connects `cache`, `VALID_PLANNER_SLOT_KEYS`, `DIFFICULTY_LABELS` to the rest of the system?**
   _183 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `scripts` be split into smaller, more focused modules?**
   _Cohesion score 0.05 - nodes in this community are weakly interconnected._
 - **Should `dashboard.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.09157509157509157 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0624516129032258 - nodes in this community are weakly interconnected._
 - **Should `pages.js` be split into smaller, more focused modules?**
   _Cohesion score 0.1 - nodes in this community are weakly interconnected._

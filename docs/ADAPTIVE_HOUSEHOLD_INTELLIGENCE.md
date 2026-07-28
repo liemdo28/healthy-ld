@@ -34,6 +34,15 @@ All deltas are capped by `LEARNING_SCORE_TARGETS.maxWeightDelta`.
 
 With the same pantry, profiles, feedback events, preset, and dates, V3 returns the same learning state, adjusted planner input, and adapted plan. Tests cover this directly.
 
+## Closed-Loop Validation
+
+- A single feedback event can only move a score by its named boost and is still capped by `maxWeightDelta`.
+- Feedback older than 30 days decays; feedback older than 90 days has only limited residual influence.
+- Removing feedback and household profiles removes the learning signature and returns planner output to the baseline deterministic result.
+- Profile/feedback changes create a learning state signature; pantry changes add a pantry signature at plan generation time.
+- Analytics count meal success by unique meal attempt so cooked+liked and skipped+waste do not double-count the same meal.
+- Analytics use `null` plus `insufficient-data` when there is no observation, and reserve `0` for observed zero values.
+
 ## Current Product Surface
 
 - Planner page: generated plans include learning explanations when feedback/profile data exists.
